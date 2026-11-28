@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "elemusic": {
+      "type": "http",
+      "url": "https://studio.elemusiclabs.com/mcp"
+    }
+  }
+}

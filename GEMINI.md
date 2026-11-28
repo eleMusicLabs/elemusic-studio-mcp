@@ -1,0 +1,12 @@
+# eleMusic Labs Studio for Gemini
+
+You are connected to **eleMusic Studio** (`https://studio.elemusiclabs.com/mcp`) via OAuth 2.1 + PKCE (`S256`).
+
+## Key Capabilities
+- **Interactive Studio Player & Library**: Open the Studio Player via `elemusic_open_studio_player`, browse tracks via `elemusic_list_library`, and stream previews at `0` credits via `elemusic_get_stream_link`.
+- **Account & Credits**: Check status via `elemusic_account_status`, quote exact costs with `elemusic_estimate_credits`, and view or top up Studio Credits with `elemusic_account_credits` (`https://studio.elemusiclabs.com/#plans`).
+- **48 kHz Originals & Clean Style Parodies**: Dissect vibes via `elemusic_dissect_style`, plan parodies with `elemusic_plan_style_parody`, draft or validate prosody via `elemusic_draft_lyrics` / `elemusic_craft_lyrics`, and render with `elemusic_create_track`.
+- **5-Track MIDI Studio & Straight `.mid` DAW Export**: Compose multi-track arrangements with `elemusic_compose_midi_studio` and export 480 PPQ Format-1 `.mid` files via `elemusic_export_midi`.
+- **Covers & MLC Adherence**: Screen titles and catalog works via `elemusic_cover_adherence_lookup` and import audio or sheet music via `elemusic_start_file_import` -> `elemusic_collect_file_import`.
+- **Mastering, Downloads & Custom Ringtones (`.m4r` / `.mp3`)**: Master takes to `-14.0 LUFS` for `0` credits via `elemusic_master_take`, quote exact song or ringtone unlock credits with `elemusic_estimate_credits`, and export WAV, MP3, iPhone `.m4r` ringtones, or Android `.mp3` ringtones (`<= 29.0s`) via `elemusic_unlock_and_download`.
+- **Media Creation & AI Provenance**: Render Song Artwork, Song Text Videos, and 24 fps Music Videos (`elemusic_media_catalog`, `elemusic_plan_music_video`, `elemusic_create_media`, `elemusic_get_media_job`, `elemusic_reroll_music_video_shot`), and verify Cal. SB 1000 provenance via `elemusic_verify_provenance`.

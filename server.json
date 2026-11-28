@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.elemusiclabs.studio/mcp",
+  "title": "eleMusic Studio",
+  "description": "Create 48 kHz studio Originals, custom iPhone .m4r and Android .mp3 Ringtones, Covers, 5-track MIDI arrangements with straight .mid DAW export, Song Artwork, Song Text Videos, and 24 fps Music Videos directly from Claude, ChatGPT, Gemini, and Copilot.",
+  "version": "1.2.0",
+  "websiteUrl": "https://studio.elemusiclabs.com/mcp-setup",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://studio.elemusiclabs.com/mcp"
+    }
+  ],
+  "documentationUrl": "https://studio.elemusiclabs.com/mcp-setup",
+  "privacyPolicyUrl": "https://studio.elemusiclabs.com/privacy",
+  "termsOfServiceUrl": "https://studio.elemusiclabs.com/terms",
+  "supportUrl": "https://studio.elemusiclabs.com/support"
+}
