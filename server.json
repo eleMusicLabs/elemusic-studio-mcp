@@ -3,7 +3,7 @@
   "name": "com.elemusiclabs.studio/mcp",
   "title": "eleMusic Studio",
   "description": "Make original songs, albums and EPs with cover art, covers, MIDI arrangements, and custom ringtones.",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "websiteUrl": "https://studio.elemusiclabs.com/mcp-setup",
   "remotes": [
     {

@@ -1,6 +1,6 @@
 {
   "name": "elemusic-studio",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Official eleMusic Labs Studio MCP extension for Gemini CLI and Antigravity: original songs, albums and EPs with cover art, custom iPhone .m4r and Android .mp3 Ringtones, Clean Style Parodies, 5-track MIDI Studio + straight .mid DAW export, MP3/PDF Covers, Song Artwork, and 24 fps Music Videos.",
   "contextFileName": "GEMINI.md",
   "mcpServers": {

@@ -1,7 +1,7 @@
 {
   "name": "elemusic-studio",
   "displayName": "eleMusic Studio",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Create original songs, albums and EPs with cover art, iPhone .m4r and Android .mp3 Ringtones, Clean Style Parodies, 5-track MIDI arrangements with .mid DAW export, zero-storage MP3/PDF Covers, and 24 fps Music Videos.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
