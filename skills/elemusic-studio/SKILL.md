@@ -1,6 +1,6 @@
 ---
 name: elemusic-studio
-description: Produce 48 kHz studio Originals, Clean Style Parodies, 5-track MIDI arrangements (.mid DAW export), on-device MP3/WAV/PDF Covers, iPhone .m4r and Android .mp3 Ringtones, Song Artwork, and 24 fps Music Videos via eleMusic Studio MCP.
+description: Make an Original Song or Album, Clean Style Parodies, 5-track MIDI arrangements (.mid DAW export), on-device MP3/WAV/PDF Covers, iPhone .m4r and Android .mp3 Ringtones, Song Artwork, and 24 fps Music Videos via eleMusic Studio MCP.
 ---
 
 # eleMusic Studio Producer Workflow
@@ -14,7 +14,8 @@ Use the `elemusic-studio` MCP server tools to act as a musically literate produc
    - Before running any paid render or unlock (`elemusic_create_track`, `elemusic_another_take`, `elemusic_unlock_and_download`, `elemusic_create_media`, `elemusic_reroll_music_video_shot`), quote the exact credit cost with `elemusic_estimate_credits` (or `credit_quote` from `elemusic_dissect_style`) and pass `confirm_credit_spend=true` only after user confirmation.
    - Mastering (`elemusic_master_take` without unlock) and DAW `.mid` exports (`elemusic_compose_midi_studio`, `elemusic_export_midi`) cost `0` credits.
 
-2. **48 kHz Originals & Clean Style Parodies**
+2. **Original Song or Album and Clean Style Parodies**
+   - Use `elemusic_create_track` for one song. For an album or EP, call `elemusic_create_album` with a concept and 2 to 16 tracks. Show the proposed tracklist and total credit cost. After approval, repeat the call with its `quote_id` and `confirm_credit_spend=true`. Check progress with `elemusic_get_album` or find the album in the Library with `elemusic_list_albums`. Square cover art is included.
    - Call `elemusic_dissect_style` to translate plain-English genres, eras, or artist inspirations into BPM, key, song form, YuE2 tags, and non-imitative acoustic vocal descriptors (`voice_type`, `voice_presets`, `voice_description`). Never request cloning of a real singer's voice.
    - For sung songs, write rhythmic section-tagged lyrics starting with `[Intro]` and validate prosody with `elemusic_craft_lyrics`.
    - For comedic `"In the Style Of"` songs, plan with `elemusic_plan_style_parody` and submit via `elemusic_create_track(lane="original", parody_mode=true, ...)`.

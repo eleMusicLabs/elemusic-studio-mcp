@@ -2,11 +2,11 @@
   "name": "elemusic-studio",
   "displayName": "eleMusic Studio",
   "version": "1.2.0",
-  "description": "Create 48 kHz studio Originals, iPhone .m4r and Android .mp3 Ringtones, Clean Style Parodies, 5-track MIDI arrangements with .mid DAW export, zero-storage MP3/PDF Covers, and 24 fps Music Videos.",
+  "description": "Create original songs, albums and EPs with cover art, iPhone .m4r and Android .mp3 Ringtones, Clean Style Parodies, 5-track MIDI arrangements with .mid DAW export, zero-storage MP3/PDF Covers, and 24 fps Music Videos.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
+    "Plan a four-track synth-pop EP about the last train home. Show me the tracklist and total credit cost before generating.",
     "Compose a 16-bar dark synthwave 5-track MIDI arrangement at 114 BPM and export a .mid file for Logic Pro",
-    "Dissect an early-2000s alt-rock vibe, craft prosody-checked lyrics, render a 48 kHz Original, and master Take 1",
     "Open my eleMusic Studio Player to browse mastered takes and export an iPhone .m4r ringtone"
   ],
   "author": {

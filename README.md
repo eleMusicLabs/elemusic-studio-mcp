@@ -4,6 +4,7 @@ Official **eleMusic Studio** (`https://studio.elemusiclabs.com/mcp`) Model Conte
 
 Connect your Studio account over OAuth 2.1 + PKCE (`S256`) with zero local server setup:
 
+- **Original Song or Album**. Make a single, or plan an EP or album of 2 to 16 original tracks with cover art. Try asking, “Plan a four-track synth-pop EP about the last train home. Show me the tracklist and total credit cost before generating.”
 - **48 kHz Originals & Clean Style Parodies**: Dissect plain-English vibes into BPM, key, instrumentation, and prosody-checked lyrics, then render lossless 48 kHz takes mastered to `-14.0 LUFS`.
 - **5-Track MIDI Studio & Straight `.mid` DAW Export**: Compose multi-section arrangements (`melody`, `counter`, `chords`, `bass`, `drums` at `480 PPQ`) and export Format-1 `.mid` files for Logic Pro, Ableton Live, FL Studio, Pro Tools, Reaper, and GarageBand.
 - **Zero-Storage On-Device MP3, WAV & PDF Covers**: Drop local audio or sheet music in the browser or inline MCP App dropzone (`ui://elemusic/file-importer`) with sealed zero-retention transcription.

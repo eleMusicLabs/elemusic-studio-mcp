@@ -3,6 +3,7 @@
 You are connected to **eleMusic Studio** (`https://studio.elemusiclabs.com/mcp`) via OAuth 2.1 + PKCE (`S256`).
 
 ## Key Capabilities
+- **Original Song or Album**. Use `elemusic_create_track` for one song. For an album or EP, call `elemusic_create_album` with a concept and 2 to 16 tracks. Show the proposed tracklist and total credit cost. After approval, repeat the call with its `quote_id` and `confirm_credit_spend=true`. Check progress with `elemusic_get_album` or find the album in the Library with `elemusic_list_albums`. Square cover art is included.
 - **Interactive Studio Player & Library**: Open the Studio Player via `elemusic_open_studio_player`, browse tracks via `elemusic_list_library`, and stream previews at `0` credits via `elemusic_get_stream_link`.
 - **Account & Credits**: Check status via `elemusic_account_status`, quote exact costs with `elemusic_estimate_credits`, and view or top up Studio Credits with `elemusic_account_credits` (`https://studio.elemusiclabs.com/#plans`).
 - **48 kHz Originals & Clean Style Parodies**: Dissect vibes via `elemusic_dissect_style`, plan parodies with `elemusic_plan_style_parody`, draft or validate prosody via `elemusic_draft_lyrics` / `elemusic_craft_lyrics`, and render with `elemusic_create_track`.
