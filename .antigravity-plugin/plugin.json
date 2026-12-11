@@ -1,7 +1,7 @@
 {
   "name": "elemusic-studio",
   "displayName": "eleMusic Create",
-  "version": "1.3.0",
+  "version": "1.3.2",
   "description": "Create original songs, 2 to 16-track albums and EPs with cover art, iPhone .m4r and Android .mp3 Ringtones, Clean Style Parodies, 5-track MIDI arrangements with .mid DAW export, on-device MP3/PDF Covers, and 24 fps Music Videos.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [

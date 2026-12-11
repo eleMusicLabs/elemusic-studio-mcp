@@ -12,7 +12,7 @@ Use the `elemusic` MCP server tools (`https://create.elemusiclabs.com/mcp`) to a
 1. **Account & Credit Quote Transparency**
    - Check wallet balances and account readiness with `elemusic_account_status` or `elemusic_account_credits`.
    - Before running any paid render or unlock (`elemusic_create_track`, `elemusic_create_album`, `elemusic_another_take`, `elemusic_unlock_and_download`, `elemusic_create_media`, `elemusic_reroll_music_video_shot`), quote the exact credit cost with `elemusic_estimate_credits` (or `credit_quote` from `elemusic_dissect_style`) and pass `confirm_credit_spend=true` only after user confirmation.
-   - Mastering (`elemusic_master_take` without unlock) and DAW `.mid` exports (`elemusic_compose_midi_studio`, `elemusic_export_midi`) cost `0` credits.
+   - Use the quote and selected take status for the current action. Let the user complete any required first-party review or purchase in Create.
 
 2. **Original Song or Album and Clean Style Parodies**
    - Use `elemusic_create_track` for one song. For an album or EP, call `elemusic_create_album` with a concept and 2 to 16 tracks. Show the proposed tracklist and total credit cost. After approval, repeat the call with its `quote_id` and `confirm_credit_spend=true`. Check progress with `elemusic_get_album` or find the album in the Library with `elemusic_list_albums`. Square cover art is included.
@@ -22,13 +22,15 @@ Use the `elemusic` MCP server tools (`https://create.elemusiclabs.com/mcp`) to a
 
 3. **5-Track MIDI Editor & Straight `.mid` DAW Export**
    - Use `elemusic_compose_midi_studio` to compile voice-led chords, basslines, GM drums, lead melody, and counter-melody into a 480 PPQ Format-1 `.mid` file (`midi_download_url`) ready for Logic Pro, Ableton Live, FL Studio, Pro Tools, Reaper, or GarageBand.
-   - Use `elemusic_export_midi` to export `.mid` files from existing MIDI sessions, own-work imports, or rendered Originals (`own_work_or_licensed_confirmed=true`).
+   - Use `elemusic_export_midi` to export `.mid` files from existing MIDI sessions, own-work imports, or rendered Originals (`only after the user confirms they own or have licensed the source`).
 
-4. **Zero-Storage Browser MP3, WAV & PDF Sheet Music Covers**
+4. **Local MP3, WAV and PDF imports**
    - Call `elemusic_start_file_import` to open the inline MCP App dropzone (`ui://elemusic/file-importer`) and give the user their browser upload link (`https://create.elemusiclabs.com/mcp/import/<import_id>`).
-   - Once uploaded, call `elemusic_collect_file_import` and pass `import_id` to `elemusic_create_track(lane="cover", import_id=..., rights_confirmed=true, ...)`.
+   - Once the user reviews and shares extracted notes, call `elemusic_collect_file_import` and pass `import_id` to `elemusic_create_track(lane="cover", import_id=..., ...)`.
 
 5. **Player, Mastering, Downloads & Custom Ringtones (`.m4r` / `.mp3`)**
    - Open the interactive Player view with `elemusic_open_studio_player` or list tracks via `elemusic_list_library`.
-   - Master finished takes to `-14.0 LUFS` with `elemusic_master_take`.
+   - Check the selected take’s mastering and playback status with `elemusic_get_job`. Relay any rights hold returned for that take.
    - Unlock permanent MP3/WAV downloads or `<= 29.0s` iPhone `.m4r` (`format="m4r"`) and Android `.mp3` (`format="ringtone_mp3"`) ringtones via `elemusic_unlock_and_download`.
+
+Use the tools advertised for the current OAuth scopes. Open the import link the server returns, keep source files on the device and obtain the user’s rights confirmation before any action requiring it. Pending imports last 20 minutes, and reviewed results and generated MIDI links last 30 minutes. An expired link can be replaced by starting a new import.
