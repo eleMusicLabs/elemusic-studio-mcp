@@ -1,0 +1,30 @@
+name: Verify connector source and package
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Check source manifests and configurations
+        run: node --test tests/connector.test.mjs
+      - name: Check the packaged download in a clean directory
+        shell: bash
+        run: |
+          set -euo pipefail
+          output=$(mktemp -d)
+          npm pack --offline --ignore-scripts --json --pack-destination "$output" > "$output/pack.json"
+          name=$(node -p "require(process.argv[1])[0].filename" "$output/pack.json")
+          tar -xzf "$output/$name" -C "$output"
+          cd "$output/package"
+          node --test tests/connector.test.mjs
