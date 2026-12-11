@@ -1,6 +1,6 @@
 {
   "name": "elemusic-studio",
-  "version": "1.3.0",
+  "version": "1.3.2",
   "description": "Official eleMusic Create MCP extension for Gemini CLI and Antigravity: original songs, 2 to 16-track albums and EPs with cover art, custom iPhone .m4r and Android .mp3 Ringtones, Clean Style Parodies, 5-track MIDI editor + straight .mid DAW export, MP3/PDF Covers, Song Artwork, and 24 fps Music Videos.",
   "contextFileName": "GEMINI.md",
   "mcpServers": {

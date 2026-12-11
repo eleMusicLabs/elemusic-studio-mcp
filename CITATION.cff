@@ -12,9 +12,9 @@ authors:
 repository-code: "https://github.com/eleMusicLabs/elemusic-studio-mcp"
 url: "https://create.elemusiclabs.com/mcp-setup"
 license: MIT
-version: "1.3.1"
-doi: "10.5281/zenodo.25079226"
-date-released: "2026-12-10"
+version: "1.3.2"
+doi: "10.5281/zenodo.25079225"
+date-released: "2026-12-11"
 keywords:
   - model-context-protocol
   - mcp-server

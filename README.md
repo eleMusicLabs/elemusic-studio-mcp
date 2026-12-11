@@ -1,6 +1,6 @@
 # eleMusic Create: Official Remote MCP Server & Connector (`com.elemusiclabs/mcp`)
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25079226.svg)](https://doi.org/10.5281/zenodo.25079226)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25079225.svg)](https://doi.org/10.5281/zenodo.25079225)
 [![npm @elemusic/mcp](https://img.shields.io/npm/v/%40elemusic%2Fmcp?style=flat-square&color=cb3837)](https://www.npmjs.com/package/@elemusic/mcp)
 [![Glama Verified MCP](https://img.shields.io/badge/Glama-Verified_Connector-0f766e?style=flat-square)](https://glama.ai/mcp/connectors/com.elemusiclabs/mcp)
 
@@ -14,19 +14,19 @@ Official **eleMusic Create** (`https://create.elemusiclabs.com/mcp`) Model Conte
 Connect your **eleMusic Create** account over **OAuth 2.1 + PKCE (`S256`)** Streamable HTTP with zero local server installation or static API keys:
 
 - **Original Song or 2 to 16-Track Album**: Make a single, or plan a cohesive EP or album of 2 to 16 original tracks with included 2K square cover art (`elemusic_create_track`, `elemusic_create_album`). Try asking: *"Plan a four-track synth-pop EP about the last train home. Show me the tracklist and total credit cost before generating."*
-- **48 kHz Masters, Brand Jingles & Clean Style Parodies**: Dissect plain-English briefs into exact `44-208 BPM`, key, instrumentation, and prosody-checked lyrics (`elemusic_dissect_style`, `elemusic_craft_lyrics`, `elemusic_plan_style_parody`), then render 48 kHz studio takes mastered to `-14.0 LUFS` (`elemusic_master_take` at `0` credits).
+- **48 kHz Masters, Brand Jingles & Clean Style Parodies**: Dissect plain-English briefs into exact `44-208 BPM`, key, instrumentation, and prosody-checked lyrics (`elemusic_dissect_style`, `elemusic_craft_lyrics`, `elemusic_plan_style_parody`), then render 48 kHz studio takes mastered to `-14.0 LUFS` (check the returned take status with `elemusic_get_job`).
 - **5-Track 480 PPQ DAW MIDI Export (`.mid`)**: Compose multi-section symbolic arrangements (`melody`, `counter`, `chords`, `bass`, `drums` at `480 PPQ`) and export Format-1 `.mid` files (`elemusic_compose_midi_studio`, `elemusic_export_midi`) ready for Logic Pro, Ableton Live, FL Studio, Pro Tools, Reaper, and GarageBand.
 - **On-Device Sheet Music (Scanned PDF / Photo OMR), MIDI & Audio Import**: Drop local sheet-music PDFs, photos, MusicXML, MIDI, or voice memos in the browser or inline MCP App dropzone (`ui://elemusic/file-importer`) to arrange your own composition or screen cover songs (`elemusic_cover_adherence_lookup`).
 - **Interactive Player & Custom Ringtones (`.m4r` / `.mp3`)**: Browse your Library inline (`ui://elemusic/studio-player`), verify `elemusic-provenance/1` SHA-256 receipts (`elemusic_verify_provenance`), and cut `<= 29.0s` iPhone `.m4r` and Android `.mp3` ringtones (`elemusic_unlock_and_download`).
 - **2K Song Artwork & 24 fps Music Videos**: Generate release artwork and beat-locked storyboarded 24 fps music videos with single-shot re-rolls (`elemusic_plan_music_video`, `elemusic_create_media`, `elemusic_reroll_music_video_shot`).
-- **Mandatory Human-in-the-Loop Spend Gate**: Every billable MCP action quotes exact Create Credits via `elemusic_estimate_credits` and refuses to spend credits unless `confirm_credit_spend=true` is explicitly approved by the user.
+- **Credit approval**. Show the exact quote and wait for the user to approve the amount before sending confirmation. A quote alone does not spend credits.
 
 ---
 
 ## 1-Minute Setup Across AI Assistants & IDEs
 
 - **Visual Setup Guide**: [https://create.elemusiclabs.com/mcp-setup](https://create.elemusiclabs.com/mcp-setup)
-- **Full 33-Tool Reference**: [https://elemusiclabs.com/mcp/](https://elemusiclabs.com/mcp/)
+- **MCP Tool Guide**: [https://elemusiclabs.com/mcp/](https://elemusiclabs.com/mcp/)
 - **Registry Manifest**: [https://create.elemusiclabs.com/.well-known/mcp.json](https://create.elemusiclabs.com/.well-known/mcp.json)
 
 ### Anthropic Claude (Web, Desktop, iOS & Android)
@@ -40,8 +40,10 @@ https://create.elemusiclabs.com/mcp
 claude mcp add --transport http elemusic https://create.elemusiclabs.com/mcp
 ```
 
+The optional Claude Code plugin also includes the music workflow skill. Install it with `/plugin install elemusic-studio --marketplace eleMusicLabs/elemusic-studio-mcp`.
+
 ### OpenAI ChatGPT & Codex CLI
-Open **Settings -> Apps & Connectors -> Create** and enter `https://create.elemusiclabs.com/mcp` with `OAuth`, or via Codex CLI:
+In ChatGPT, open **Plugins**, select **+**, then **Add custom MCP server**. Enter `https://create.elemusiclabs.com/mcp`, review the permissions, sign in and select the plugin in a chat. See [OpenAI’s connection guide](https://developers.openai.com/plugins/deploy/connect-chatgpt#add-the-mcp-server). The repository also includes a [portable plugin manifest](plugin.json) and [MCP configuration](mcp.json). The [OpenAI submission variant](examples/openai/mcp.json) additionally declares OAuth and dynamic client registration as required by the OpenAI uploader. In Codex CLI, run:
 ```bash
 codex mcp add elemusic --url https://create.elemusiclabs.com/mcp
 ```
@@ -53,18 +55,29 @@ gemini mcp add --transport http elemusic https://create.elemusiclabs.com/mcp
 gemini extensions install https://github.com/eleMusicLabs/elemusic-studio-mcp
 ```
 
-### VS Code, Cursor & Standard `mcp.json`
+### VS Code and GitHub Copilot in VS Code
+
+Add the [VS Code configuration](examples/vscode/mcp.json) to `.vscode/mcp.json`. Its top-level key is `servers`.
+
 ```json
-{
-  "mcpServers": {
-    "elemusic": {
-      "type": "http",
-      "url": "https://create.elemusiclabs.com/mcp"
-    }
-  }
-}
+{"servers":{"elemusic":{"type":"http","url":"https://create.elemusiclabs.com/mcp"}}}
 ```
-*(Legacy connector URL `https://studio.elemusiclabs.com/mcp` also remains supported for existing integrations.)*
+
+### Cursor
+
+Add the [Cursor configuration](examples/cursor/mcp.json) to `.cursor/mcp.json`. Its top-level key is `mcpServers`.
+
+```json
+{"mcpServers":{"elemusic":{"url":"https://create.elemusiclabs.com/mcp"}}}
+```
+
+The [Codex TOML example](examples/codex/config.toml), [Gemini extension](gemini-extension.json), [Claude plugin](.claude-plugin/plugin.json), and [Antigravity configuration](mcp_config.json) use the same remote endpoint. Existing Studio connections can continue using `https://studio.elemusiclabs.com/mcp`. Sign in on the same host your client connects to. Tokens from the two hosts have distinct audiences.
+
+### Tools, local imports and downloads
+
+Use `tools/list` after signing in. The same release returned 17 tools to the read-only QA connection and 38 with all seven approved scopes. The [capability reference](reference/capabilities.json) records both lists. Compatible clients can render the file importer, MIDI Studio and player inline. Clients without an inline renderer can use the browser link returned by the tool.
+
+When importing a local file, follow the link returned by `elemusic_start_file_import` and review the extracted notes before sharing them. The source file stays on the device. An unopened import lasts 20 minutes. A reviewed result or generated MIDI link lasts 30 minutes. An expired link requires a new request. Pass the selected recording’s take number when requesting playback or a download. If a recording is held, present the returned reason. Confirm a charge only after the user approves the quoted action and amount.
 
 ---
 
@@ -73,7 +86,7 @@ gemini extensions install https://github.com/eleMusicLabs/elemusic-studio-mcp
 | Surface | URL | Summary |
 |---|---|---|
 | **eleMusic Labs & Create Waitlist** | [https://elemusiclabs.com](https://elemusiclabs.com) | Research division, Create early-access waitlist, and technical guides |
-| **eleMusic Create & Remote MCP** | [https://create.elemusiclabs.com/login](https://create.elemusiclabs.com/login) | Multi-track original songs, 2 to 16-track albums, sheet-music/audio arrangements, and 33-tool OAuth 2.1 MCP |
+| **eleMusic Create & Remote MCP** | [https://create.elemusiclabs.com/login](https://create.elemusiclabs.com/login) | Multi-track original songs, 2 to 16-track albums, sheet-music/audio arrangements, and OAuth 2.1 MCP |
 | **eleMusic Free MIDI Studio** | [https://elemusic.studio](https://elemusic.studio) | Free, open-source MIT browser MIDI workstation, VexFlow grand staff, and scanned-PDF OMR ([source](https://github.com/eleMusicLabs/eleMusic-free-midi-studio)) |
 | **eleMusic.fm & Public OpenAPI** | [https://elemusic.fm](https://elemusic.fm) | Free public & commercial-venue streaming library, 24/7 genre radio, and zero-key [OpenAPI 3.1](https://elemusic.fm/developers) |
 

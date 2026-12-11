@@ -1,0 +1,17 @@
+{
+  "name": "elemusic",
+  "owner": {
+    "name": "eleMusic Inc.",
+    "url": "https://elemusiclabs.com"
+  },
+  "plugins": [
+    {
+      "name": "elemusic-studio",
+      "source": "./",
+      "description": "Use eleMusic Create with a signed-in remote MCP connection."
+    }
+  ],
+  "metadata": {
+    "description": "Signed-in music creation and Library tools from eleMusic."
+  }
+}
