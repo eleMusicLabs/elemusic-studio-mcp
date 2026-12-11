@@ -1,0 +1,39 @@
+{
+  "title": "eleMusic Create Official Remote MCP Server and Connector (@elemusic/mcp)",
+  "description": "<p>Official OAuth 2.1 + PKCE Remote Model Context Protocol (MCP) connector and 33-tool specification for <a href=\"https://create.elemusiclabs.com\">eleMusic Create</a> (<a href=\"https://create.elemusiclabs.com/mcp\">https://create.elemusiclabs.com/mcp</a>), enabling AI assistants and IDEs to compose original songs, orchestrate 2 to 16-track albums with cover art, import sheet-music PDFs and voice memos on-device, lock exact 44-208 BPM commercial jingles, and export 5-track 480 PPQ DAW MIDI files.</p>",
+  "upload_type": "software",
+  "license": "mit",
+  "creators": [
+    {
+      "name": "Nelson, Joshua Michael",
+      "affiliation": "eleMusic Inc."
+    }
+  ],
+  "keywords": [
+    "model context protocol",
+    "mcp",
+    "music generation",
+    "midi",
+    "daw",
+    "optical music recognition",
+    "oauth 2.1",
+    "elemusic"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://elemusiclabs.com",
+      "relation": "isPartOf",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://create.elemusiclabs.com/mcp-setup",
+      "relation": "isSupplementTo",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://www.npmjs.com/package/@elemusic/mcp",
+      "relation": "isIdenticalTo",
+      "resource_type": "software"
+    }
+  ]
+}
