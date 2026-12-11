@@ -1,5 +1,7 @@
 # eleMusic Create: Official Remote MCP Server & Connector (`com.elemusiclabs.studio/mcp`)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25079226.svg)](https://doi.org/10.5281/zenodo.25079226)
+
 Official **eleMusic Create** (`https://create.elemusiclabs.com/mcp`) Model Context Protocol (MCP) plugin and connector bundle by **eleMusic Inc.** for **Anthropic Claude**, **OpenAI ChatGPT**, **Google Antigravity**, **Google Gemini CLI**, **Microsoft Copilot**, **VS Code**, and **Cursor**.
 
 [![MCP Endpoint](https://img.shields.io/badge/Remote_MCP-create.elemusiclabs.com%2Fmcp-a94027?style=flat-square)](https://create.elemusiclabs.com/mcp-setup)
