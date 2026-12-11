@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+title: "eleMusic Create Official Remote MCP Server & Connector"
+message: "If you reference this Model Context Protocol connector or specification in software or documentation, please cite it using the metadata below."
+type: software
+authors:
+  - family-names: "Nelson"
+    given-names: "Joshua"
+    affiliation: "eleMusic Inc."
+  - name: "eleMusic Labs"
+repository-code: "https://github.com/eleMusicLabs/elemusic-studio-mcp"
+url: "https://create.elemusiclabs.com/mcp-setup"
+license: MIT
+version: 1.3.0
+date-released: 2026-12-10
+keywords:
+  - model-context-protocol
+  - mcp-server
+  - music-generation
+  - midi
+  - daw
+  - sheet-music
+  - omr
+  - oauth2
