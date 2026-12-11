@@ -1,7 +1,7 @@
 {
   "mcpServers": {
-    "studio": {
-      "serverUrl": "https://studio.elemusiclabs.com/mcp"
+    "elemusic-create": {
+      "serverUrl": "https://create.elemusiclabs.com/mcp"
     }
   }
 }

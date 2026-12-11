@@ -1,11 +1,11 @@
 {
   "name": "elemusic-studio",
-  "version": "1.2.1",
-  "description": "Compose original songs, albums and EPs with cover art, custom iPhone .m4r and Android .mp3 Ringtones, Clean Style Parodies, 5-track MIDI arrangements with straight .mid DAW files, MP3/PDF Covers, Song Artwork, and 24 fps Music Videos in eleMusic Studio.",
+  "version": "1.3.0",
+  "description": "Compose original songs, 2 to 16-track albums and EPs with cover art, custom iPhone .m4r and Android .mp3 Ringtones, Clean Style Parodies, 5-track MIDI arrangements with straight .mid DAW files, MP3/PDF Covers, Song Artwork, and 24 fps Music Videos in eleMusic Create.",
   "author": {
     "name": "eleMusic Inc.",
     "url": "https://elemusiclabs.com"
   },
-  "homepage": "https://studio.elemusiclabs.com/mcp-setup",
+  "homepage": "https://create.elemusiclabs.com/mcp-setup",
   "repository": "https://github.com/eleMusicLabs/elemusic-studio-mcp"
 }

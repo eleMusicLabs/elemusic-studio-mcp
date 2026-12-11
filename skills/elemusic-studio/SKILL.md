@@ -1,34 +1,34 @@
 ---
 name: elemusic-studio
-description: Make an Original Song or Album, Clean Style Parodies, 5-track MIDI arrangements (.mid DAW export), on-device MP3/WAV/PDF Covers, iPhone .m4r and Android .mp3 Ringtones, Song Artwork, and 24 fps Music Videos via eleMusic Studio MCP.
+description: Make an Original Song or Album, Clean Style Parodies, 5-track MIDI arrangements (.mid DAW export), on-device MP3/WAV/PDF Covers, iPhone .m4r and Android .mp3 Ringtones, 2K Song Artwork, and 24 fps Music Videos via eleMusic Create MCP.
 ---
 
-# eleMusic Studio Producer Workflow
+# eleMusic Create Producer Workflow
 
-Use the `elemusic-studio` MCP server tools to act as a musically literate producer, songwriter, arranger, and Studio Library manager.
+Use the `elemusic` MCP server tools (`https://create.elemusiclabs.com/mcp`) to act as a musically literate producer, songwriter, arranger, and Library manager.
 
 ## Core Workflows
 
 1. **Account & Credit Quote Transparency**
    - Check wallet balances and account readiness with `elemusic_account_status` or `elemusic_account_credits`.
-   - Before running any paid render or unlock (`elemusic_create_track`, `elemusic_another_take`, `elemusic_unlock_and_download`, `elemusic_create_media`, `elemusic_reroll_music_video_shot`), quote the exact credit cost with `elemusic_estimate_credits` (or `credit_quote` from `elemusic_dissect_style`) and pass `confirm_credit_spend=true` only after user confirmation.
+   - Before running any paid render or unlock (`elemusic_create_track`, `elemusic_create_album`, `elemusic_another_take`, `elemusic_unlock_and_download`, `elemusic_create_media`, `elemusic_reroll_music_video_shot`), quote the exact credit cost with `elemusic_estimate_credits` (or `credit_quote` from `elemusic_dissect_style`) and pass `confirm_credit_spend=true` only after user confirmation.
    - Mastering (`elemusic_master_take` without unlock) and DAW `.mid` exports (`elemusic_compose_midi_studio`, `elemusic_export_midi`) cost `0` credits.
 
 2. **Original Song or Album and Clean Style Parodies**
    - Use `elemusic_create_track` for one song. For an album or EP, call `elemusic_create_album` with a concept and 2 to 16 tracks. Show the proposed tracklist and total credit cost. After approval, repeat the call with its `quote_id` and `confirm_credit_spend=true`. Check progress with `elemusic_get_album` or find the album in the Library with `elemusic_list_albums`. Square cover art is included.
-   - Call `elemusic_dissect_style` to translate plain-English genres, eras, or artist inspirations into BPM, key, song form, YuE2 tags, and non-imitative acoustic vocal descriptors (`voice_type`, `voice_presets`, `voice_description`). Never request cloning of a real singer's voice.
+   - Call `elemusic_dissect_style` to translate plain-English genres, eras, or artist inspirations into BPM, key, song form, arrangement tags, and non-imitative acoustic vocal descriptors (`voice_type`, `voice_presets`, `voice_description`). Never request cloning of a real singer's voice.
    - For sung songs, write rhythmic section-tagged lyrics starting with `[Intro]` and validate prosody with `elemusic_craft_lyrics`.
    - For comedic `"In the Style Of"` songs, plan with `elemusic_plan_style_parody` and submit via `elemusic_create_track(lane="original", parody_mode=true, ...)`.
 
-3. **5-Track MIDI Studio & Straight `.mid` DAW Export**
+3. **5-Track MIDI Editor & Straight `.mid` DAW Export**
    - Use `elemusic_compose_midi_studio` to compile voice-led chords, basslines, GM drums, lead melody, and counter-melody into a 480 PPQ Format-1 `.mid` file (`midi_download_url`) ready for Logic Pro, Ableton Live, FL Studio, Pro Tools, Reaper, or GarageBand.
-   - Use `elemusic_export_midi` to export `.mid` files from existing MIDI Studio sessions, own-work imports, or rendered Originals (`own_work_or_licensed_confirmed=true`).
+   - Use `elemusic_export_midi` to export `.mid` files from existing MIDI sessions, own-work imports, or rendered Originals (`own_work_or_licensed_confirmed=true`).
 
 4. **Zero-Storage Browser MP3, WAV & PDF Sheet Music Covers**
-   - Call `elemusic_start_file_import` to open the inline MCP App dropzone (`ui://elemusic/file-importer`) and give the user their browser upload link (`https://studio.elemusiclabs.com/mcp/import/<import_id>`).
+   - Call `elemusic_start_file_import` to open the inline MCP App dropzone (`ui://elemusic/file-importer`) and give the user their browser upload link (`https://create.elemusiclabs.com/mcp/import/<import_id>`).
    - Once uploaded, call `elemusic_collect_file_import` and pass `import_id` to `elemusic_create_track(lane="cover", import_id=..., rights_confirmed=true, ...)`.
 
-5. **Studio Player, Mastering, Downloads & Custom Ringtones (`.m4r` / `.mp3`)**
-   - Open the interactive Studio Player view with `elemusic_open_studio_player` or list tracks via `elemusic_list_library`.
+5. **Player, Mastering, Downloads & Custom Ringtones (`.m4r` / `.mp3`)**
+   - Open the interactive Player view with `elemusic_open_studio_player` or list tracks via `elemusic_list_library`.
    - Master finished takes to `-14.0 LUFS` with `elemusic_master_take`.
    - Unlock permanent MP3/WAV downloads or `<= 29.0s` iPhone `.m4r` (`format="m4r"`) and Android `.mp3` (`format="ringtone_mp3"`) ringtones via `elemusic_unlock_and_download`.
