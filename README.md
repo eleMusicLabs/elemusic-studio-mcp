@@ -1,6 +1,6 @@
 # eleMusic Create: Official Remote MCP Server & Connector (`com.elemusiclabs/mcp`)
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25079226.svg)](https://doi.org/10.5281/zenodo.25079226)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25079225.svg)](https://doi.org/10.5281/zenodo.25079225)
 [![npm @elemusic/mcp](https://img.shields.io/npm/v/%40elemusic%2Fmcp?style=flat-square&color=cb3837)](https://www.npmjs.com/package/@elemusic/mcp)
 [![Glama Verified MCP](https://img.shields.io/badge/Glama-Verified_Connector-0f766e?style=flat-square)](https://glama.ai/mcp/connectors/com.elemusiclabs/mcp)
 
