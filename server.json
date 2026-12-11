@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "com.elemusiclabs.studio/mcp",
+  "name": "com.elemusiclabs/mcp",
   "title": "eleMusic Create",
   "description": "Make original songs, 2-16 track albums, sheet-music covers, 5-track DAW .mid, and ringtones.",
   "version": "1.3.0",

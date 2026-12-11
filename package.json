@@ -2,7 +2,7 @@
   "name": "@elemusic/mcp",
   "version": "1.3.0",
   "description": "Official eleMusic Create Remote MCP connector configuration & skill bundle for Claude, ChatGPT, Google Gemini, Copilot, VS Code, Cursor, and Antigravity (33 OAuth 2.1 music, album, OMR, and 5-track 480 PPQ DAW MIDI tools).",
-  "mcpName": "com.elemusiclabs.studio/mcp",
+  "mcpName": "com.elemusiclabs/mcp",
   "license": "MIT",
   "homepage": "https://create.elemusiclabs.com/mcp-setup",
   "repository": {
