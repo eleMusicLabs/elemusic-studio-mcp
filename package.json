@@ -1,7 +1,7 @@
 {
   "name": "@elemusic/mcp",
-  "version": "1.3.2",
-  "description": "Official remote eleMusic Create MCP connector, client configurations and music workflow guides. Sign in with OAuth to use the tools available to your account.",
+  "version": "1.3.3",
+  "description": "Official remote eleMusic Create OAuth 2.1 MCP connector (com.elemusiclabs/mcp) for original songs, 2-16 track albums, MP3-to-sheet-music scores across 93 instruments, 480 PPQ DAW MIDI, covers, and ringtones.",
   "mcpName": "com.elemusiclabs/mcp",
   "license": "MIT",
   "homepage": "https://create.elemusiclabs.com/mcp-setup",
@@ -27,7 +27,10 @@
     "chatgpt",
     "gemini",
     "copilot",
-    "elemusic"
+    "elemusic",
+    "mp3-to-sheet-music",
+    "musicxml",
+    "audio-to-midi"
   ],
   "files": [
     "README.md",

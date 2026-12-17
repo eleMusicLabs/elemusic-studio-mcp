@@ -1,6 +1,6 @@
 ---
 name: elemusic-studio
-description: Make an Original Song or Album, Clean Style Parodies, 5-track MIDI arrangements (.mid DAW export), on-device MP3/WAV/PDF Covers, iPhone .m4r and Android .mp3 Ringtones, 2K Song Artwork, and 24 fps Music Videos via eleMusic Create MCP.
+description: Make an Original Song or Album, MP3-to-sheet-music scores across 93 instruments, Clean Style Parodies, 5-track MIDI arrangements (.mid DAW export), on-device MP3/WAV/PDF Covers, iPhone .m4r and Android .mp3 Ringtones, and 2K Song Artwork via eleMusic Create MCP.
 ---
 
 # eleMusic Create Producer Workflow
@@ -11,7 +11,7 @@ Use the `elemusic` MCP server tools (`https://create.elemusiclabs.com/mcp`) to a
 
 1. **Account & Credit Quote Transparency**
    - Check wallet balances and account readiness with `elemusic_account_status` or `elemusic_account_credits`.
-   - Before running any paid render or unlock (`elemusic_create_track`, `elemusic_create_album`, `elemusic_another_take`, `elemusic_unlock_and_download`, `elemusic_create_media`, `elemusic_reroll_music_video_shot`), quote the exact credit cost with `elemusic_estimate_credits` (or `credit_quote` from `elemusic_dissect_style`) and pass `confirm_credit_spend=true` only after user confirmation.
+   - Before running any paid render or unlock (`elemusic_create_track`, `elemusic_create_album`, `elemusic_another_take`, `elemusic_unlock_and_download`, `elemusic_create_media`), quote the exact credit cost with `elemusic_estimate_credits` (or `credit_quote` from `elemusic_dissect_style`) and pass `confirm_credit_spend=true` only after user confirmation.
    - Use the quote and selected take status for the current action. Let the user complete any required first-party review or purchase in Create.
 
 2. **Original Song or Album and Clean Style Parodies**
