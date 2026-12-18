@@ -75,7 +75,7 @@ The [Codex TOML example](examples/codex/config.toml), [Gemini extension](gemini-
 
 ### Tools, local imports and downloads
 
-Use `tools/list` after signing in. The same release returned 17 tools to the read-only QA connection and 38 with all seven approved scopes. The [capability reference](reference/capabilities.json) records both lists. Compatible clients can render the file importer, MIDI Studio and player inline. Clients without an inline renderer can use the browser link returned by the tool.
+Use `tools/list` after signing in to see the tools available to your account. The [capability reference](reference/capabilities.json) lists 17 read-only tools and 36 with all seven scopes for a standard account with artwork access. Rehearsal Studio and owner permissions can add tools. Accounts without artwork access may have fewer. Compatible clients can render the file importer, MIDI Studio and player inline. Clients without an inline renderer can use the browser link returned by the tool.
 
 When importing a local file, follow the link returned by `elemusic_start_file_import` and review the extracted notes before sharing them. The source file stays on the device. An unopened import lasts 20 minutes. A reviewed result or generated MIDI link lasts 30 minutes. An expired link requires a new request. Pass the selected recording’s take number when requesting playback or a download. If a recording is held, present the returned reason. Confirm a charge only after the user approves the quoted action and amount.
 

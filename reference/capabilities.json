@@ -1,5 +1,5 @@
 {
-  "description": "Observed OAuth capabilities on Create and Studio. Negotiate with tools/list and resources/list for each connected account.",
+  "description": "Standard OAuth tool sets for a non-owner account with artwork access and without Rehearsal Studio. Use tools/list and resources/list for each connected account.",
   "readOnlyScope": [
     "studio:read"
   ],
@@ -62,10 +62,8 @@
     "elemusic_media_catalog",
     "elemusic_open_song_workspace",
     "elemusic_open_studio_player",
-    "elemusic_plan_music_video",
     "elemusic_plan_style_parody",
     "elemusic_rename_track",
-    "elemusic_reroll_music_video_shot",
     "elemusic_start_file_import",
     "elemusic_unlock_and_download",
     "elemusic_verify_provenance",
