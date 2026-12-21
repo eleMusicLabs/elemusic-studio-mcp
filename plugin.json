@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "elemusic-studio",
-  "version": "1.3.4",
-  "description": "Create original songs and albums, convert user-owned recordings to sheet music, work with symbolic scores, and open eligible Library recordings through your eleMusic account.",
+  "version": "1.4.0",
+  "description": "Turn a prompt into editable MIDI and synced WAV stems with eleMusic Create. Compose songs and albums, turn your recordings into sheet music, and open eligible Library tracks.",
   "author": {
     "name": "eleMusic Inc.",
     "url": "https://elemusiclabs.com"

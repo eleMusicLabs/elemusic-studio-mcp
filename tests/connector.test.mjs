@@ -8,11 +8,46 @@ test('release metadata, registry identity and existing host match', () => {
   const pkg = json('package.json');
   for (const name of ['.claude-plugin/plugin.json','.antigravity-plugin/plugin.json','gemini-extension.json']) assert.equal(json(name).version, pkg.version, name);
   // The hosted server and the connector package have independent release versions.
-  assert.equal(json('server.json').version, '1.3.3');
+  assert.equal(json('server.json').version, '1.4.0');
   assert.equal(json('server.json').name, pkg.mcpName);
   assert.equal(pkg.mcpName, 'com.elemusiclabs/mcp');
   assert.deepEqual(json('server.json').remotes, [{type:'streamable-http',url}]);
   assert.ok(read('CITATION.cff').includes('version: "'+pkg.version+'"'));
+});
+test('registry, installer listings and guides surface the saved MIDI and WAV workflow', () => {
+  const server = json('server.json');
+  assert.ok(server.description.length <= 100);
+  const pkg = json('package.json');
+  for (const tag of ['prompt-to-midi', 'multitrack-midi', 'wav-stems']) {
+    assert.ok(pkg.keywords.includes(tag), tag);
+  }
+  const listings = [
+    server, pkg, json('plugin.json'), json('gemini-extension.json'),
+    json('.claude-plugin/marketplace.json').plugins[0],
+    json('.claude-plugin/plugin.json'), json('.antigravity-plugin/plugin.json'),
+  ];
+  for (const listing of listings) {
+    assert.match(listing.description, /MIDI.*WAV stems/, listing.name);
+  }
+  const cap = json('reference/capabilities.json');
+  const session = cap.midiAndStems;
+  assert.equal(session.tool, 'elemusic_compose_midi_studio');
+  assert.ok(cap.fullTools.includes(session.tool) && !cap.readOnlyTools.includes(session.tool));
+  assert.equal(session.scope, 'studio:create');
+  assert.ok(cap.fullScopes.includes(session.scope));
+  assert.equal(session.guide, 'https://create.elemusiclabs.com/midi-stems');
+  assert.deepEqual(session.options, {stem_session:true, save_to_song_workspace:true, wait_for_screening:false});
+  assert.deepEqual(session.parts, ['melody', 'counter', 'chords', 'bass', 'drums']);
+  assert.equal(session.workspaceField, 'workspace_url');
+  for (const file of ['README.md', 'GEMINI.md', 'skills/elemusic-studio/SKILL.md']) {
+    const guide = read(file);
+    for (const text of [session.guide, session.tool, session.workspaceField, 'poll_after_seconds', 'WAV stems']) {
+      assert.ok(guide.includes(text), file+' missing '+text);
+    }
+    for (const [key, value] of Object.entries(session.options)) {
+      assert.ok(guide.includes(key+'='+value), file+' missing '+key);
+    }
+  }
 });
 test('each client reads its own configuration format', () => {
   assert.deepEqual(json('examples/vscode/mcp.json'), {servers:{elemusic:{type:'http',url}}});

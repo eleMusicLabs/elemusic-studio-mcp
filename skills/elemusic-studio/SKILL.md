@@ -1,6 +1,6 @@
 ---
 name: elemusic-studio
-description: Make an Original Song or Album, MP3-to-sheet-music scores across 93 instruments, Clean Style Parodies, 5-track MIDI arrangements (.mid DAW export), on-device MP3/WAV/PDF Covers, iPhone .m4r and Android .mp3 Ringtones, and 2K Song Artwork via eleMusic Create MCP.
+description: Use eleMusic Create MCP to turn a prompt into editable multitrack MIDI and synced WAV stems, compose original songs and albums, transcribe recordings to sheet music, arrange your own music, or create ringtones, style parodies and artwork.
 ---
 
 # eleMusic Create Producer Workflow
@@ -20,15 +20,20 @@ Use the `elemusic` MCP server tools (`https://create.elemusiclabs.com/mcp`) to a
    - For sung songs, write rhythmic section-tagged lyrics starting with `[Intro]` and validate prosody with `elemusic_craft_lyrics`.
    - For comedic `"In the Style Of"` songs, plan with `elemusic_plan_style_parody` and submit via `elemusic_create_track(lane="original", parody_mode=true, ...)`.
 
-3. **5-Track MIDI Editor & Straight `.mid` DAW Export**
+3. **Prompt to MIDI and WAV stems**
+   - For [MIDI & Stems](https://create.elemusiclabs.com/midi-stems), write melody, countermelody, chords, bass and drums. Follow the requested key, tempo, length and sounds. Develop a motif across sections, include rests and write an ending. Keep the arrangement within five minutes and 12,000 notes.
+   - Call `elemusic_compose_midi_studio` with the score, `stem_session=true`, `save_to_song_workspace=true` and `wait_for_screening=false`. While status is `checking`, wait `poll_after_seconds` and repeat exactly the same arguments. Respect any hold.
+   - Return the private `workspace_url` when available. The musician can preview parts and confirm ownership in Create before downloading the arrangement MIDI, individual MIDI and synchronized WAV stems, or the ZIP with a reference mix and session manifest. Exports have no additional charge. Each WAV starts at bar one. The instruments are rendered from notes. This tool does not isolate vocals or split an existing recording.
+
+4. **Standalone MIDI export**
    - Use `elemusic_compose_midi_studio` to compile voice-led chords, basslines, GM drums, lead melody, and counter-melody into a 480 PPQ Format-1 `.mid` file (`midi_download_url`) ready for Logic Pro, Ableton Live, FL Studio, Pro Tools, Reaper, or GarageBand.
    - Use `elemusic_export_midi` to export `.mid` files from existing MIDI sessions, own-work imports, or rendered Originals (`only after the user confirms they own or have licensed the source`).
 
-4. **Local MP3, WAV and PDF imports**
+5. **Local MP3, WAV and PDF imports**
    - Call `elemusic_start_file_import` to open the inline MCP App dropzone (`ui://elemusic/file-importer`) and give the user their browser upload link (`https://create.elemusiclabs.com/mcp/import/<import_id>`).
    - Once the user reviews and shares extracted notes, call `elemusic_collect_file_import` and pass `import_id` to `elemusic_create_track(lane="cover", import_id=..., ...)`.
 
-5. **Player, Mastering, Downloads & Custom Ringtones (`.m4r` / `.mp3`)**
+6. **Player, Mastering, Downloads & Custom Ringtones (`.m4r` / `.mp3`)**
    - Open the interactive Player view with `elemusic_open_studio_player` or list tracks via `elemusic_list_library`.
    - Check the selected take’s mastering and playback status with `elemusic_get_job`. Relay any rights hold returned for that take.
    - Unlock permanent MP3/WAV downloads or `<= 29.0s` iPhone `.m4r` (`format="m4r"`) and Android `.mp3` (`format="ringtone_mp3"`) ringtones via `elemusic_unlock_and_download`.

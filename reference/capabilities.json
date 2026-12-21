@@ -1,5 +1,5 @@
 {
-  "description": "Standard OAuth tool sets for a non-owner account with artwork access and without Rehearsal Studio. Use tools/list and resources/list for each connected account.",
+  "description": "Tools for a non-owner account with artwork access and without Rehearsal Studio. With copyrighted covers disabled, omit elemusic_app_submit_symbolic from fullTools. Check tools/list and resources/list for each connection.",
   "readOnlyScope": [
     "studio:read"
   ],
@@ -78,5 +78,24 @@
     "ui://elemusic/file-importer",
     "ui://elemusic/studio-player",
     "ui://elemusic/midi-studio"
-  ]
+  ],
+  "midiAndStems": {
+    "guide": "https://create.elemusiclabs.com/midi-stems",
+    "tool": "elemusic_compose_midi_studio",
+    "scope": "studio:create",
+    "options": {
+      "stem_session": true,
+      "save_to_song_workspace": true,
+      "wait_for_screening": false
+    },
+    "parts": [
+      "melody",
+      "counter",
+      "chords",
+      "bass",
+      "drums"
+    ],
+    "workspaceField": "workspace_url",
+    "description": "Add the five-part score to these options. While status is checking, wait poll_after_seconds and repeat the same arguments. Follow the private workspace_url and confirm ownership in Create to export aligned WAV stems, full and individual MIDI files, a reference mix and session metadata."
+  }
 }

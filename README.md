@@ -4,14 +4,34 @@
 [![npm @elemusic/mcp](https://img.shields.io/npm/v/%40elemusic%2Fmcp?style=flat-square&color=cb3837)](https://www.npmjs.com/package/@elemusic/mcp)
 [![Glama Verified MCP](https://img.shields.io/badge/Glama-Verified_Connector-0f766e?style=flat-square)](https://glama.ai/mcp/connectors/com.elemusiclabs/mcp)
 
-Official **eleMusic Create** (`https://create.elemusiclabs.com/mcp`) Model Context Protocol (MCP) plugin and connector bundle by **eleMusic Inc.** for **Anthropic Claude**, **OpenAI ChatGPT**, **Google Antigravity**, **Google Gemini CLI**, **Microsoft Copilot**, **VS Code**, and **Cursor**.
+Turn a text prompt into editable multitrack MIDI and synchronized WAV stems with **eleMusic Create**. This official Model Context Protocol (MCP) connector from **eleMusic Inc.** works with Claude, ChatGPT, Codex, Gemini CLI, Antigravity, Microsoft Copilot, VS Code and Cursor.
 
 [![MCP Endpoint](https://img.shields.io/badge/Remote_MCP-create.elemusiclabs.com%2Fmcp-a94027?style=flat-square)](https://create.elemusiclabs.com/mcp-setup)
 [![Free MIDI Studio](https://img.shields.io/badge/Free_MIDI_Studio-elemusic.studio-2563eb?style=flat-square)](https://elemusic.studio)
 [![eleMusic.fm](https://img.shields.io/badge/Stream_Originals-elemusic.fm-1e2420?style=flat-square)](https://elemusic.fm)
 [![License: MIT](https://img.shields.io/badge/Connector_License-MIT-16a34a?style=flat-square)](LICENSE)
 
-Connect your **eleMusic Create** account over **OAuth 2.1 + PKCE (`S256`)** Streamable HTTP with zero local server installation or static API keys:
+## How do I turn a prompt into MIDI and WAV stems?
+
+[Listen to the five parts](https://create.elemusiclabs.com/midi-stems) or [connect your Create account](https://create.elemusiclabs.com/mcp-setup) and try this request.
+
+> Write a 16-bar soul groove in D minor at 104 BPM. Let a flute answer a piano melody over electric piano chords, bass and drums. Save it as MIDI & Stems and send me the private link for the MIDI and WAV stems.
+
+Open the private song link to hear the mix or solo each instrument. These sounds come from newly written notes. MIDI & Stems does not extract vocals or instruments from a recording.
+
+Confirm in Create that the music is yours or in the public domain. MIDI and WAV exports have no extra fee. The five-part ZIP contains 13 files.
+
+| Files | How to use them |
+| --- | --- |
+| `Arrangement.mid` and five individual MIDI files | Edit all five tracks or play one part with your own instrument. |
+| Five stereo WAV stems (44.1 kHz, 16-bit) | Drop them all at bar one in your DAW. |
+| `Mix.wav` and `Session.json` | Use the mix for reference and the manifest for timing. Mute the mix when playing the stems. |
+
+**For MCP clients**, call `elemusic_compose_midi_studio` with the five-part score, `stem_session=true`, `save_to_song_workspace=true` and `wait_for_screening=false`. While status is `checking`, wait `poll_after_seconds` and repeat the same arguments. Return the private `workspace_url` when available. The [capability reference](reference/capabilities.json) lists the options and required permission.
+
+## Other ways to use eleMusic Create
+
+Connect over Streamable HTTP with OAuth 2.1 and PKCE (`S256`). No local server or static API key is required.
 
 - **Original Song or 2 to 16-Track Album**: Make a single, or plan a cohesive EP or album of 2 to 16 original tracks with included 2K square cover art (`elemusic_create_track`, `elemusic_create_album`). Try asking: *"Plan a four-track synth-pop EP about the last train home. Show me the tracklist and total credit cost before generating."*
 - **48 kHz Masters, Brand Jingles & Clean Style Parodies**: Dissect plain-English briefs into exact `44-208 BPM`, key, instrumentation, and prosody-checked lyrics (`elemusic_dissect_style`, `elemusic_craft_lyrics`, `elemusic_plan_style_parody`), then render 48 kHz studio takes mastered to `-14.0 LUFS` (check the returned take status with `elemusic_get_job`).
@@ -75,7 +95,7 @@ The [Codex TOML example](examples/codex/config.toml), [Gemini extension](gemini-
 
 ### Tools, local imports and downloads
 
-Use `tools/list` after signing in to see the tools available to your account. The [capability reference](reference/capabilities.json) lists 17 read-only tools and 36 with all seven scopes for a standard account with artwork access. Rehearsal Studio and owner permissions can add tools. Accounts without artwork access may have fewer. Compatible clients can render the file importer, MIDI Studio and player inline. Clients without an inline renderer can use the browser link returned by the tool.
+Use `tools/list` after signing in to see the tools available to your account. The [capability reference](reference/capabilities.json) lists 17 read-only tools and 36 with all seven scopes for a standard account with artwork access and copyrighted covers enabled. With copyrighted covers disabled, the same account sees 35 tools because `elemusic_app_submit_symbolic` is unavailable. Rehearsal Studio and owner permissions can add tools. Accounts without artwork access may have fewer. Compatible clients can render the file importer, MIDI Studio and player inline. Clients without an inline renderer can use the browser link returned by the tool.
 
 When importing a local file, follow the link returned by `elemusic_start_file_import` and review the extracted notes before sharing them. The source file stays on the device. An unopened import lasts 20 minutes. A reviewed result or generated MIDI link lasts 30 minutes. An expired link requires a new request. Pass the selected recording’s take number when requesting playback or a download. If a recording is held, present the returned reason. Confirm a charge only after the user approves the quoted action and amount.
 
@@ -86,7 +106,7 @@ When importing a local file, follow the link returned by `elemusic_start_file_im
 | Surface | URL | Summary |
 |---|---|---|
 | **eleMusic Labs & Create Waitlist** | [https://elemusiclabs.com](https://elemusiclabs.com) | Research division, Create early-access waitlist, and technical guides |
-| **eleMusic Create & Remote MCP** | [https://create.elemusiclabs.com/login](https://create.elemusiclabs.com/login) | Multi-track original songs, 2 to 16-track albums, sheet-music/audio arrangements, and OAuth 2.1 MCP |
+| **eleMusic Create & Remote MCP** | [https://create.elemusiclabs.com/login](https://create.elemusiclabs.com/login) | [MIDI & Stems](https://create.elemusiclabs.com/midi-stems), original songs, albums of 2 to 16 tracks, sheet music and OAuth 2.1 MCP |
 | **eleMusic Free MIDI Studio** | [https://elemusic.studio](https://elemusic.studio) | Free, open-source MIT browser MIDI workstation, VexFlow grand staff, and scanned-PDF OMR ([source](https://github.com/eleMusicLabs/eleMusic-free-midi-studio)) |
 | **eleMusic.fm & Public OpenAPI** | [https://elemusic.fm](https://elemusic.fm) | Free public & commercial-venue streaming library, 24/7 genre radio, and zero-key [OpenAPI 3.1](https://elemusic.fm/developers) |
 

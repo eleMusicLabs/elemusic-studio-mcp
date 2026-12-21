@@ -8,10 +8,10 @@
     {
       "name": "elemusic-studio",
       "source": "./",
-      "description": "Use eleMusic Create with a signed-in remote MCP connection."
+      "description": "Connect eleMusic Create to turn a prompt into editable MIDI and synced WAV stems, write songs or plan an album."
     }
   ],
   "metadata": {
-    "description": "Signed-in music creation and Library tools from eleMusic."
+    "description": "Music creation, MIDI and WAV stems, and Library tools for signed-in eleMusic users."
   }
 }

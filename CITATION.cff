@@ -12,14 +12,17 @@ authors:
 repository-code: "https://github.com/eleMusicLabs/elemusic-studio-mcp"
 url: "https://create.elemusiclabs.com/mcp-setup"
 license: MIT
-version: "1.3.4"
+version: "1.4.0"
 doi: "10.5281/zenodo.25079225"
-date-released: "2026-12-17"
+date-released: "2026-12-21"
 keywords:
   - model-context-protocol
   - mcp-server
   - music-generation
   - midi
+  - prompt-to-midi
+  - multitrack-midi
+  - wav-stems
   - daw
   - sheet-music
   - omr

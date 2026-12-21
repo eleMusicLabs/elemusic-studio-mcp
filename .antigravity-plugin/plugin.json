@@ -1,12 +1,12 @@
 {
   "name": "elemusic-studio",
   "displayName": "eleMusic Create",
-  "version": "1.3.4",
-  "description": "Create original songs, 2 to 16-track albums and EPs with cover art, MP3-to-sheet-music scores across 93 instruments, iPhone .m4r and Android .mp3 ringtones, Clean Style Parodies, 5-track MIDI arrangements with .mid DAW export, and on-device MP3/PDF covers.",
+  "version": "1.4.0",
+  "description": "Make editable multitrack MIDI and synced WAV stems from a prompt in eleMusic Create. Compose songs and albums, arrange your own music, turn an MP3 into sheet music, and make ringtones or cover art.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
     "Plan a four-track synth-pop EP about the last train home. Show me the tracklist and total credit cost before generating.",
-    "Compose a 16-bar dark synthwave 5-track MIDI arrangement at 114 BPM and export a .mid file for Logic Pro",
+    "Write a 16-bar soul groove in D minor at 104 BPM. Let a flute answer a piano melody over electric piano chords, bass and drums. Save it as MIDI & Stems and send me the private link for the MIDI and WAV stems.",
     "Open my eleMusic Create Player to browse mastered takes and export an iPhone .m4r ringtone"
   ],
   "author": {

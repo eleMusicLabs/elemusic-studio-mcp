@@ -2,6 +2,12 @@
 
 You are connected to **eleMusic Create** (`https://create.elemusiclabs.com/mcp`) via OAuth 2.1 + PKCE (`S256`).
 
+## Prompt to MIDI and WAV stems
+
+For [MIDI & Stems](https://create.elemusiclabs.com/midi-stems), write five original instrumental parts for the requested key, tempo, length and instruments. Use melody, countermelody, chords, bass and drums. Call `elemusic_compose_midi_studio` with the score, `stem_session=true`, `save_to_song_workspace=true` and `wait_for_screening=false`. While status is `checking`, wait `poll_after_seconds` and repeat exactly the same arguments.
+
+Return the private `workspace_url` when available. The musician can preview the parts and confirm ownership in Create to download the full MIDI, individual MIDI files, synced WAV stems or ZIP at no extra export cost. Respect any hold. These stems are rendered from notes. This tool does not isolate vocals or split a recording.
+
 ## Key Capabilities
 - **Original Song or Album**. Use `elemusic_create_track` for one song. For an album or EP, call `elemusic_create_album` with a concept and 2 to 16 tracks. Show the proposed tracklist and total credit cost. After approval, repeat the call with its `quote_id` and `confirm_credit_spend=true`. Check progress with `elemusic_get_album` or find the album in the Library with `elemusic_list_albums`. Square cover art is included.
 - **Interactive Player & Library**: Open the Create Player via `elemusic_open_studio_player`, browse tracks via `elemusic_list_library`, and stream previews at `0` credits via `elemusic_get_stream_link`.

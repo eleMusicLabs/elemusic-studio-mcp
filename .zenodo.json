@@ -1,6 +1,6 @@
 {
   "title": "eleMusic Create Official Remote MCP Server and Connector (@elemusic/mcp)",
-  "description": "<p>Official OAuth 2.1 + PKCE Remote Model Context Protocol (MCP) connector and client configuration bundle for <a href=\"https://create.elemusiclabs.com\">eleMusic Create</a> (<a href=\"https://create.elemusiclabs.com/mcp\">https://create.elemusiclabs.com/mcp</a>), enabling AI assistants and IDEs to compose original songs, orchestrate 2 to 16-track albums with cover art, convert user-owned MP3/WAV/M4A/FLAC recordings into PDF, MusicXML, and MIDI sheet music across 93 instruments, import sheet-music PDFs and voice memos on-device, lock exact 44-208 BPM commercial jingles, and export 5-track 480 PPQ DAW MIDI files.</p>",
+  "description": "<p>The official <a href=\"https://create.elemusiclabs.com/mcp-setup\">eleMusic Create MCP connector</a> lets assistants turn a text prompt into editable multitrack MIDI and synchronized WAV stems. <a href=\"https://create.elemusiclabs.com/midi-stems\">MIDI &amp; Stems</a> renders five instrumental parts from original notes. The private song workspace offers a full arrangement, individual MIDI and WAV parts, a reference mix and a session manifest.</p><p>The connector uses OAuth 2.1 with PKCE. Connected musicians can also compose songs, plan albums of 2 to 16 tracks, create artwork and turn their own recordings into sheet music, MusicXML and MIDI.</p>",
   "upload_type": "software",
   "license": "mit",
   "creators": [
@@ -14,6 +14,9 @@
     "mcp",
     "music generation",
     "midi",
+    "prompt to MIDI",
+    "multitrack MIDI",
+    "WAV stems",
     "daw",
     "optical music recognition",
     "oauth 2.1",
