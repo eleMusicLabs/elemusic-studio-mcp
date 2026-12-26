@@ -1,5 +1,5 @@
 {
-  "description": "Standard US account with public domain catalog and artwork access, without Rehearsal Studio. Third-party covers are unavailable. Check tools/list and resources/list for each connection.",
+  "description": "Standard US account with public domain catalog and artwork access, without Rehearsal Studio. Use eleSheet for Originals, your own arrangements and verified US catalog editions. Third-party covers are unavailable. Check tools/list and resources/list for each connection.",
   "readOnlyScope": [
     "studio:read"
   ],

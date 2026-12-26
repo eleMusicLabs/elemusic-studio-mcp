@@ -86,3 +86,13 @@ test('portable plugin declares the same OAuth endpoints and plugin roots', () =>
  assert.equal(json('.claude-plugin/marketplace.json').plugins[0].source,'./');
  assert.equal(json('.agents/plugins/marketplace.json').plugins[0].source.path,'./');
 });
+
+test('connector customers can go straight to Create and discover eleSheet', () => {
+  const text = read('README.md');
+  assert.match(text, /eleMusic Create is live/);
+  assert.match(text, /https:\/\/create\.elemusiclabs\.com\/login/);
+  for (const file of ['README.md', 'GEMINI.md', 'skills/elemusic-studio/SKILL.md', 'reference/capabilities.json']) {
+    assert.match(read(file), /eleSheet/, file);
+    assert.doesNotMatch(read(file), /waitlist|invite only|yue2/i, file);
+  }
+});

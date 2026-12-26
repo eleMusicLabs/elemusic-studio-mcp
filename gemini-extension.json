@@ -1,6 +1,6 @@
 {
   "name": "elemusic-studio",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "description": "Use eleMusic Create in Gemini CLI or Antigravity to turn a prompt into five editable MIDI parts and synced WAV stems. Compose songs and albums, arrange your own music, transcribe MP3s to sheet music, and make ringtones or cover art.",
   "contextFileName": "GEMINI.md",
   "mcpServers": {

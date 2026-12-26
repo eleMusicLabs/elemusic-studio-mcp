@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "elemusic-studio",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "description": "Turn a prompt into editable MIDI and synced WAV stems with eleMusic Create. Compose songs and albums, turn your recordings into sheet music, and open eligible Library tracks.",
   "author": {
     "name": "eleMusic Inc.",

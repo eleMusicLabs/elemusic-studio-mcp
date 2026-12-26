@@ -1,7 +1,7 @@
 {
   "name": "elemusic-studio",
   "displayName": "eleMusic Create",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "description": "Make editable multitrack MIDI and synced WAV stems from a prompt in eleMusic Create. Compose songs and albums, arrange your own music, turn an MP3 into sheet music, and make ringtones or cover art.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [

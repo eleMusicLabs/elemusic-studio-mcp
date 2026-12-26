@@ -4,6 +4,8 @@
 [![npm @elemusic/mcp](https://img.shields.io/npm/v/%40elemusic%2Fmcp?style=flat-square&color=cb3837)](https://www.npmjs.com/package/@elemusic/mcp)
 [![Glama Verified MCP](https://img.shields.io/badge/Glama-Verified_Connector-0f766e?style=flat-square)](https://glama.ai/mcp/connectors/com.elemusiclabs/mcp)
 
+**eleMusic Create is live.** [Sign up or sign in with Google](https://create.elemusiclabs.com/login), then [connect an assistant](https://create.elemusiclabs.com/mcp-setup). You can use the hosted server directly. A connected assistant uses your Create account and the same credits as the web and mobile apps.
+
 Turn a text prompt into editable multitrack MIDI and synchronized WAV stems with **eleMusic Create**. This official Model Context Protocol (MCP) connector from **eleMusic Inc.** works with Claude, ChatGPT, Codex, Gemini CLI, Antigravity, Microsoft Copilot, VS Code and Cursor.
 
 [![MCP Endpoint](https://img.shields.io/badge/Remote_MCP-create.elemusiclabs.com%2Fmcp-a94027?style=flat-square)](https://create.elemusiclabs.com/mcp-setup)
@@ -106,7 +108,7 @@ When importing a local file, follow the link returned by `elemusic_start_file_im
 
 | Surface | URL | Summary |
 |---|---|---|
-| **eleMusic Labs** | [https://elemusiclabs.com](https://elemusiclabs.com) | Research, optional email updates and technical guides |
+| **eleMusic Labs** | [https://elemusiclabs.com](https://elemusiclabs.com) | Research, direct Create signup and technical guides |
 | **eleMusic Create & Remote MCP** | [https://create.elemusiclabs.com/login](https://create.elemusiclabs.com/login) | [MIDI & Stems](https://create.elemusiclabs.com/midi-stems), original songs, albums of 2 to 16 tracks, sheet music and OAuth 2.1 MCP |
 | **eleMusic Free MIDI Studio** | [https://elemusic.studio](https://elemusic.studio) | Free, open-source MIT browser MIDI workstation, VexFlow grand staff, and scanned-PDF OMR ([source](https://github.com/eleMusicLabs/eleMusic-free-midi-studio)) |
 | **eleMusic.fm & Public OpenAPI** | [https://elemusic.fm](https://elemusic.fm) | Free public & commercial-venue streaming library, 24/7 genre radio, and zero-key [OpenAPI 3.1](https://elemusic.fm/developers) |
