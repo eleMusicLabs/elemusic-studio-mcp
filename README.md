@@ -90,6 +90,12 @@ agy plugin list --json
 
 Open `/plugin`, expand `elemusic-studio` under Installed and sign in. The bundled server is named `mcp` inside the plugin to keep tool names within Antigravity’s 64-character limit. If you previously connected `elemusic-create`, check that only one Create server is enabled. Start with “Show me the styles in my Create catalog.”
 
+### Kiro
+
+[![Add to Kiro](https://kiro.dev/images/add-to-kiro.svg)](https://kiro.dev/launch/mcp/add?name=elemusic&config=%7B%22url%22%3A%22https%3A%2F%2Fcreate.elemusiclabs.com%2Fmcp%22%7D)
+
+Review the remote server URL in Kiro, then sign in to eleMusic Create in your browser. Leave automatic approvals off. To try the connection without spending credits, ask for the estimated cost of one original instrumental take without starting a render.
+
 ### VS Code and GitHub Copilot in VS Code
 
 Add the [VS Code configuration](examples/vscode/mcp.json) to `.vscode/mcp.json`. Its top-level key is `servers`.
