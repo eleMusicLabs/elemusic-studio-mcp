@@ -111,3 +111,31 @@ test('connector customers can go straight to Create and discover eleSheet', () =
     assert.doesNotMatch(read(file), /waitlist|invite only|yue2/i, file);
   }
 });
+
+test('README install links carry only the public Create endpoint and client metadata', () => {
+  const doc = read('README.md');
+  const links = [...doc.matchAll(/\]\((https:\/\/[^)]+)\)/g)].map(([, href]) => new URL(href));
+  const params = route => {
+    const matches = links.filter(link => link.origin + link.pathname === route && link.search);
+    assert.equal(matches.length, 1, route);
+    assert.equal(matches[0].hash, '');
+    return [...matches[0].searchParams];
+  };
+  assert.deepEqual(params('https://claude.ai/customize/connectors'), [
+    ['modal', 'add-custom-connector'], ['connectorName', 'eleMusic Create'], ['connectorUrl', url],
+  ]);
+  const config = JSON.stringify({ url });
+  assert.deepEqual(params('https://cursor.com/install-mcp'), [
+    ['name', 'elemusic'], ['config', Buffer.from(config).toString('base64')],
+  ]);
+  assert.deepEqual(params('https://kiro.dev/launch/mcp/add'), [['name', 'elemusic'], ['config', config]]);
+  const vscode = { name: 'elemusic', type: 'http', url };
+  assert.deepEqual(params('https://vscode.dev/redirect'), [
+    ['url', 'vscode:mcp/install?' + encodeURIComponent(JSON.stringify(vscode))],
+  ]);
+  for (const href of ['https://chatgpt.com/plugins', 'https://www.perplexity.ai/plugins']) {
+    assert.ok(links.some(link => link.href === href));
+  }
+  assert.doesNotMatch(doc, /Glama.?Verified|Verified_Connector|cursor:\/\//i);
+  assert.ok(doc.includes('Save a second MIDI & Stems version'));
+});

@@ -2,11 +2,24 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25079225.svg)](https://doi.org/10.5281/zenodo.25079225)
 [![npm @elemusic/mcp](https://img.shields.io/npm/v/%40elemusic%2Fmcp?style=flat-square&color=cb3837)](https://www.npmjs.com/package/@elemusic/mcp)
-[![Glama Verified MCP](https://img.shields.io/badge/Glama-Verified_Connector-0f766e?style=flat-square)](https://glama.ai/mcp/connectors/com.elemusiclabs/mcp)
+[![MCP Registry](https://img.shields.io/badge/MCP_Registry-com.elemusiclabs%2Fmcp-0f766e?style=flat-square)](https://registry.modelcontextprotocol.io/v0.1/servers/com.elemusiclabs%2Fmcp/versions/latest)
 
 **eleMusic Create is live.** [Sign up or sign in with Google](https://create.elemusiclabs.com/login), then [connect an assistant](https://create.elemusiclabs.com/mcp-setup). You can use the hosted server directly. A connected assistant uses your Create account and the same credits as the web and mobile apps.
 
-Turn a text prompt into editable multitrack MIDI and synchronized WAV stems with **eleMusic Create**. This official Model Context Protocol (MCP) connector from **eleMusic Inc.** works with Claude, ChatGPT, Codex, Gemini CLI, Antigravity, Microsoft Copilot, VS Code and Cursor.
+Turn a text prompt into editable multitrack MIDI and synchronized WAV stems. **eleMusic Inc.** publishes this Model Context Protocol (MCP) connector. Custom connections depend on your client, plan and workspace policy.
+
+## Connect your assistant
+
+| Client | What to do |
+| --- | --- |
+| [Add to Claude](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=eleMusic%20Create&connectorUrl=https%3A%2F%2Fcreate.elemusiclabs.com%2Fmcp) | Review the prefilled custom connector, add it and select **Connect**. |
+| [Open ChatGPT Plugins](https://chatgpt.com/plugins) | Choose **+ → Add custom MCP server** and select OAuth. |
+| [Open Perplexity Plugins](https://www.perplexity.ai/plugins) | Choose **Add custom → Add MCP connector → Remote**, then OAuth and Streamable HTTP. |
+| [Add to Cursor](https://cursor.com/install-mcp?name=elemusic&config=eyJ1cmwiOiJodHRwczovL2NyZWF0ZS5lbGVtdXNpY2xhYnMuY29tL21jcCJ9) | Open the desktop editor and review the server before installing. |
+| [Add to VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522elemusic%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fcreate.elemusiclabs.com%252Fmcp%2522%257D) | Review and start the server, then enable its tools in Copilot Chat. |
+| [![Add to Kiro](https://kiro.dev/images/add-to-kiro.svg)](https://kiro.dev/launch/mcp/add?name=elemusic&config=%7B%22url%22%3A%22https%3A%2F%2Fcreate.elemusiclabs.com%2Fmcp%22%7D) | Check the URL before installing. Leave automatic approvals off. |
+
+Use **eleMusic Create** and `https://create.elemusiclabs.com/mcp` for manual setup. Check that the URL matches before you confirm. Sign in to Create and review the permissions, including **Make & manage songs** for MIDI composition. [Manual setup and command-line examples](#manual-setup-and-command-line-examples) are below. Adding a custom connector does not imply the client has reviewed it.
 
 [![MCP Endpoint](https://img.shields.io/badge/Remote_MCP-create.elemusiclabs.com%2Fmcp-a94027?style=flat-square)](https://create.elemusiclabs.com/mcp-setup)
 [![Free MIDI Studio](https://img.shields.io/badge/Free_MIDI_Studio-elemusic.studio-2563eb?style=flat-square)](https://elemusic.studio)
@@ -17,7 +30,13 @@ Turn a text prompt into editable multitrack MIDI and synchronized WAV stems with
 
 [Listen to the five parts](https://create.elemusiclabs.com/midi-stems) or [connect your Create account](https://create.elemusiclabs.com/mcp-setup) and try this request.
 
-> Write a 16-bar soul groove in D minor at 104 BPM. Let a flute answer a piano melody over electric piano chords, bass and drums. Save it as MIDI & Stems and send me the private link for the MIDI and WAV stems.
+> Use eleMusic Create to write an original 8-bar soul loop in D minor at 104 BPM. Give me a piano melody, flute replies, electric piano chords, bass and drums. Save it as MIDI & Stems and share the private preview link. Spend no credits.
+
+Compare a second version in the same chat.
+
+> Keep the melody, flute, chords, drums and tempo. Give just the bass a syncopated rhythm in bars 5 to 8. Save a second MIDI & Stems version and share its private link so I can compare. Spend no credits.
+
+MIDI composition through MCP uses no Studio Credits. Your assistant’s usage limits still apply. For paid actions, review the quoted cost before approving.
 
 Open the private song link to hear the mix or solo each instrument. These sounds come from newly written notes. MIDI & Stems does not extract vocals or instruments from a recording.
 
@@ -46,14 +65,15 @@ Connect over Streamable HTTP with OAuth 2.1 and PKCE (`S256`). No local server o
 
 ---
 
-## 1-Minute Setup Across AI Assistants & IDEs
+## Manual setup and command-line examples
 
 - **Visual Setup Guide**: [https://create.elemusiclabs.com/mcp-setup](https://create.elemusiclabs.com/mcp-setup)
 - **MCP Tool Guide**: [https://elemusiclabs.com/mcp/](https://elemusiclabs.com/mcp/)
 - **Registry Manifest**: [https://create.elemusiclabs.com/.well-known/mcp.json](https://create.elemusiclabs.com/.well-known/mcp.json)
 
-### Anthropic Claude (Web, Desktop, iOS & Android)
-Open **Settings -> Connectors -> Add custom connector**, name it **eleMusic Create**, and paste:
+### Anthropic Claude
+
+In [Claude on the web](https://claude.ai/customize/connectors) or desktop, open **Customize → Connectors → Add custom connector**. Name it **eleMusic Create** and paste the following address.
 ```text
 https://create.elemusiclabs.com/mcp
 ```
@@ -63,13 +83,19 @@ https://create.elemusiclabs.com/mcp
 claude mcp add --transport http elemusic https://create.elemusiclabs.com/mcp
 ```
 
-The optional Claude Code plugin also includes the music workflow skill. Install it with `/plugin install elemusic-studio --marketplace eleMusicLabs/elemusic-studio-mcp`.
+For the optional music workflow skill, choose the [Claude Code plugin route](https://code.claude.com/docs/en/discover-plugins) instead of adding the server twice. Review the repository before running `/plugin marketplace add eleMusicLabs/elemusic-studio-mcp` followed by `/plugin install elemusic-studio@elemusic`.
 
 ### OpenAI ChatGPT & Codex CLI
 In ChatGPT, open **Plugins**, select **+**, then **Add custom MCP server**. Enter `https://create.elemusiclabs.com/mcp`, review the permissions, sign in and select the plugin in a chat. See [OpenAI’s connection guide](https://developers.openai.com/plugins/deploy/connect-chatgpt#add-the-mcp-server). The repository also includes a [portable plugin manifest](plugin.json) and [MCP configuration](mcp.json). The [OpenAI submission variant](examples/openai/mcp.json) additionally declares OAuth and dynamic client registration as required by the OpenAI uploader. In Codex CLI, run:
 ```bash
 codex mcp add elemusic --url https://create.elemusiclabs.com/mcp
 ```
+
+### Perplexity, Raycast and Devin
+
+- [Perplexity](https://www.perplexity.ai/help-center/en/articles/13915507-adding-custom-remote-connectors) supports a personal remote connector. Enter the server name and address from the table above. Use individual sign-in for private projects.
+- In [Raycast](https://manual.raycast.com/ai/model-context-protocol), choose **Install MCP Server**, HTTP and Dynamic OAuth.
+- In [Devin](https://app.devin.ai/customize?tab=mcps), choose **New MCP** at personal scope. Select HTTP and automatic authentication. [Devin’s guide](https://docs.devin.ai/work-with-devin/mcp) explains how to connect and test the tools.
 
 ### Google Gemini CLI
 ```bash
@@ -92,13 +118,11 @@ Open `/plugin`, expand `elemusic-studio` under Installed and sign in. The bundle
 
 ### Kiro
 
-[![Add to Kiro](https://kiro.dev/images/add-to-kiro.svg)](https://kiro.dev/launch/mcp/add?name=elemusic&config=%7B%22url%22%3A%22https%3A%2F%2Fcreate.elemusiclabs.com%2Fmcp%22%7D)
-
-Review the remote server URL in Kiro, then sign in to eleMusic Create in your browser. Leave automatic approvals off. To try the connection without spending credits, ask for the estimated cost of one original instrumental take without starting a render.
+If the install link does not open Kiro, merge the `mcpServers` example under Cursor into [`.kiro/settings/mcp.json`](https://kiro.dev/docs/mcp/configuration/). Review the remote server URL in Kiro, then sign in to eleMusic Create in your browser. Leave automatic approvals off. To try the connection without spending credits, ask for the estimated cost of one original instrumental take without starting a render.
 
 ### VS Code and GitHub Copilot in VS Code
 
-Add the [VS Code configuration](examples/vscode/mcp.json) to `.vscode/mcp.json`. Its top-level key is `servers`.
+Merge the [VS Code configuration](examples/vscode/mcp.json) into `.vscode/mcp.json`. Its top-level key is `servers`.
 
 ```json
 {"servers":{"elemusic":{"type":"http","url":"https://create.elemusiclabs.com/mcp"}}}
@@ -106,7 +130,7 @@ Add the [VS Code configuration](examples/vscode/mcp.json) to `.vscode/mcp.json`.
 
 ### Cursor
 
-Add the [Cursor configuration](examples/cursor/mcp.json) to `.cursor/mcp.json`. Its top-level key is `mcpServers`.
+Merge the [Cursor configuration](examples/cursor/mcp.json) into `.cursor/mcp.json`. Its top-level key is `mcpServers`.
 
 ```json
 {"mcpServers":{"elemusic":{"url":"https://create.elemusiclabs.com/mcp"}}}
