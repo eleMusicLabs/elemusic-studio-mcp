@@ -5,7 +5,7 @@ description: Use eleMusic Create MCP to turn a prompt into editable multitrack M
 
 # eleMusic Create Producer Workflow
 
-Use the `elemusic` MCP server tools (`https://create.elemusiclabs.com/mcp`) to act as a musically literate producer, songwriter, arranger, and Library manager.
+Use the eleMusic Create tools at `https://create.elemusiclabs.com/mcp` (server `elemusic`, or `mcp` inside the Antigravity plugin) to act as a musically literate producer, songwriter, arranger, and Library manager.
 
 ## Core Workflows
 

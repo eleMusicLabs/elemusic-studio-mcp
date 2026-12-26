@@ -54,9 +54,24 @@ test('each client reads its own configuration format', () => {
   assert.equal(json('examples/cursor/mcp.json').mcpServers.elemusic.url,url);
   assert.equal(json('.mcp.json').mcpServers.elemusic.url,url);
   assert.equal(json('gemini-extension.json').mcpServers.elemusic.httpUrl,url);
-  assert.equal(json('mcp_config.json').mcpServers['elemusic-create'].serverUrl,url);
+  assert.deepEqual(json('mcp_config.json').mcpServers, {mcp:{serverUrl:url}});
   assert.match(read('examples/codex/config.toml'), /\[mcp_servers\.elemusic\]/);
   assert.ok(read('examples/codex/config.toml').includes('url = "'+url+'"'));
+});
+test('Antigravity keeps qualified tool names within its 64-character limit', () => {
+  const plugin = json('.antigravity-plugin/plugin.json');
+  const [server] = Object.keys(json('mcp_config.json').mcpServers);
+  const prefix = `mcp_${plugin.name}_${server}_`;
+  // Extra names cover gated, app-only and compatibility tools outside the standard grant.
+  const names = [...json('reference/capabilities.json').fullTools,
+    'elemusic_app_submit_symbolic', 'elemusic_breakdown_audio', 'elemusic_export_practice_mix',
+    'elemusic_master_take', 'elemusic_plan_music_video', 'elemusic_prepare_local_import_handoff',
+    'elemusic_reroll_music_video_shot', 'elemusic_set_media_settings'];
+  for (const name of names) {
+    assert.ok((prefix + name).length <= 64, prefix + name);
+  }
+  assert.equal(plugin.suggestedPrompts.length, 3);
+  assert.ok(plugin.suggestedPrompts.every(prompt => typeof prompt === 'string' && prompt.trim()));
 });
 test('documented tools and interactive resources match the standard account reference', () => {
   const cap = json('reference/capabilities.json');

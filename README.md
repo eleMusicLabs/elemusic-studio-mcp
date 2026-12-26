@@ -71,12 +71,24 @@ In ChatGPT, open **Plugins**, select **+**, then **Add custom MCP server**. Ente
 codex mcp add elemusic --url https://create.elemusiclabs.com/mcp
 ```
 
-### Google Gemini CLI & Antigravity
+### Google Gemini CLI
 ```bash
 gemini mcp add --transport http elemusic https://create.elemusiclabs.com/mcp
 # Or install the full Gemini extension bundle:
 gemini extensions install https://github.com/eleMusicLabs/elemusic-studio-mcp
 ```
+
+### Google Antigravity
+
+From a local checkout of this repository, use the [Antigravity CLI](https://antigravity.google/docs/build-plugins/) to review and install the native plugin.
+
+```bash
+agy plugin validate .
+agy plugin install .
+agy plugin list --json
+```
+
+Open `/plugin`, expand `elemusic-studio` under Installed and sign in. The bundled server is named `mcp` inside the plugin to keep tool names within Antigravity’s 64-character limit. If you previously connected `elemusic-create`, check that only one Create server is enabled. Start with “Show me the styles in my Create catalog.”
 
 ### VS Code and GitHub Copilot in VS Code
 
