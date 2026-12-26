@@ -31,7 +31,8 @@ Use the `elemusic` MCP server tools (`https://create.elemusiclabs.com/mcp`) to a
 
 5. **Local MP3, WAV and PDF imports**
    - Call `elemusic_start_file_import` to open the inline MCP App dropzone (`ui://elemusic/file-importer`) and give the user their browser upload link (`https://create.elemusiclabs.com/mcp/import/<import_id>`).
-   - Once the user reviews and shares extracted notes, call `elemusic_collect_file_import` and pass `import_id` to `elemusic_create_track(lane="cover", import_id=..., ...)`.
+   - The musician must confirm ownership and share the reviewed notes in Create. Use `elemusic_collect_file_import`, then request an eleSheet quote with the returned `import_id` and `lane="cover"` for their own song. Never attest on their behalf. Third-party covers are unavailable.
+   - **eleSheet**. Choose `model="eleSheet"` for an Original or your own arrangement. For a US public domain instrumental, call `elemusic_search_public_domain_songs` and use the exact edition and revision with `elemusic_create_track`. Confirm the rights and the quoted credit total with the musician before starting.
 
 6. **Player, Mastering, Downloads & Custom Ringtones (`.m4r` / `.mp3`)**
    - Open the interactive Player view with `elemusic_open_studio_player` or list tracks via `elemusic_list_library`.

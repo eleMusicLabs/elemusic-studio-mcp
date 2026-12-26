@@ -60,10 +60,13 @@ test('each client reads its own configuration format', () => {
 });
 test('documented tools and interactive resources match the standard account reference', () => {
   const cap = json('reference/capabilities.json');
-  assert.equal(new Set(cap.fullTools).size,36);
-  assert.equal(cap.fullTools.length,36);
+  assert.equal(new Set(cap.fullTools).size,37);
+  assert.equal(cap.fullTools.length,37);
   assert.ok(read('README.md').includes(cap.readOnlyTools.length+' read-only tools and '+cap.fullTools.length+' with all seven scopes'));
-  assert.equal(new Set(cap.readOnlyTools).size,17);
+  assert.equal(new Set(cap.readOnlyTools).size,18);
+  assert.ok(!cap.fullTools.includes('elemusic_app_submit_symbolic'));
+  assert.ok(cap.readOnlyTools.includes('elemusic_search_public_domain_songs'));
+  assert.ok(cap.fullTools.includes('elemusic_arrange_public_domain_song'));
   assert.ok(cap.readOnlyTools.every(t => cap.fullTools.includes(t)));
   assert.equal(cap.resources.filter(r => r.startsWith('ui://')).length,3);
   for (const file of ['README.md','GEMINI.md','skills/elemusic-studio/SKILL.md']) {

@@ -1,5 +1,5 @@
 {
-  "description": "Tools for a non-owner account with artwork access and without Rehearsal Studio. With copyrighted covers disabled, omit elemusic_app_submit_symbolic from fullTools. Check tools/list and resources/list for each connection.",
+  "description": "Standard US account with public domain catalog and artwork access, without Rehearsal Studio. Third-party covers are unavailable. Check tools/list and resources/list for each connection.",
   "readOnlyScope": [
     "studio:read"
   ],
@@ -20,6 +20,7 @@
     "elemusic_media_catalog",
     "elemusic_open_song_workspace",
     "elemusic_open_studio_player",
+    "elemusic_search_public_domain_songs",
     "elemusic_verify_provenance"
   ],
   "fullScopes": [
@@ -35,7 +36,7 @@
     "elemusic_account_credits",
     "elemusic_account_status",
     "elemusic_another_take",
-    "elemusic_app_submit_symbolic",
+    "elemusic_arrange_public_domain_song",
     "elemusic_collect_file_import",
     "elemusic_compose_midi_studio",
     "elemusic_cover_adherence_lookup",
@@ -64,6 +65,7 @@
     "elemusic_open_studio_player",
     "elemusic_plan_style_parody",
     "elemusic_rename_track",
+    "elemusic_search_public_domain_songs",
     "elemusic_start_file_import",
     "elemusic_unlock_and_download",
     "elemusic_verify_provenance",
