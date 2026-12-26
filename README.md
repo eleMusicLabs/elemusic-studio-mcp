@@ -14,6 +14,7 @@ Turn a text prompt into editable multitrack MIDI and synchronized WAV stems. **e
 | --- | --- |
 | [Add to Claude](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=eleMusic%20Create&connectorUrl=https%3A%2F%2Fcreate.elemusiclabs.com%2Fmcp) | Review the prefilled custom connector, add it and select **Connect**. |
 | [Open ChatGPT Plugins](https://chatgpt.com/plugins) | Choose **+ → Add custom MCP server** and select OAuth. |
+| [LM Studio, Cherry Studio and Raycast](https://elemusiclabs.com/mcp/#desktop) | Open the desktop setup links or download the URL-only JSON for Raycast. Review and sign in with OAuth. |
 | [Open Perplexity Plugins](https://www.perplexity.ai/plugins) | Choose **Add custom → Add MCP connector → Remote**, then OAuth and Streamable HTTP. |
 | [Add to Cursor](https://cursor.com/install-mcp?name=elemusic&config=eyJ1cmwiOiJodHRwczovL2NyZWF0ZS5lbGVtdXNpY2xhYnMuY29tL21jcCJ9) | Open the desktop editor and review the server before installing. |
 | [Add to VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522elemusic%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fcreate.elemusiclabs.com%252Fmcp%2522%257D) | Review and start the server, then enable its tools in Copilot Chat. |
