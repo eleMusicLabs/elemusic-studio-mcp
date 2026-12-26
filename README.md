@@ -3,6 +3,8 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25079225.svg)](https://doi.org/10.5281/zenodo.25079225)
 [![npm @elemusic/mcp](https://img.shields.io/npm/v/%40elemusic%2Fmcp?style=flat-square&color=cb3837)](https://www.npmjs.com/package/@elemusic/mcp)
 [![MCP Registry](https://img.shields.io/badge/MCP_Registry-com.elemusiclabs%2Fmcp-0f766e?style=flat-square)](https://registry.modelcontextprotocol.io/v0.1/servers/com.elemusiclabs%2Fmcp/versions/latest)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-elemusiclabs-elemusic-studio-mcp-0604bd2a/badge.svg)](https://www.tensorblock.co/mcp/servers/github-elemusiclabs-elemusic-studio-mcp-0604bd2a)
+
 
 **eleMusic Create is live.** [Sign up or sign in with Google](https://create.elemusiclabs.com/login), then [connect an assistant](https://create.elemusiclabs.com/mcp-setup). You can use the hosted server directly. A connected assistant uses your Create account and the same credits as the web and mobile apps.
 
