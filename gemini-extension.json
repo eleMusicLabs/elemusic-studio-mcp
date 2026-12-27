@@ -1,6 +1,6 @@
 {
   "name": "elemusic-studio",
-  "version": "1.4.1",
+  "version": "1.4.2",
   "description": "Make hosted songs and albums in eleMusic Create from Gemini CLI or Antigravity. Arrange verified public domain tunes, transcribe recordings, make ringtones and artwork or request editable MIDI and synced WAV stems.",
   "contextFileName": "GEMINI.md",
   "mcpServers": {

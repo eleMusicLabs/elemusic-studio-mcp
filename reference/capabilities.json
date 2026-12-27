@@ -92,7 +92,7 @@
     "albumTool": "elemusic_create_album",
     "minTracks": 2,
     "maxTracks": 16,
-    "approval": "Show the ordered tracklist, take count, one total credit cost and balance. Repeat the same request with quote_id and confirm_credit_spend=true only after approval. Requote changes.",
+    "approval": "For verified US catalog editions and source-free Originals, skip the ownership question and omit rights_confirmed. Choosing a title, length or style never approves a charge. Request one quote without spend confirmation. Show every track in order, the take count, one total credit cost and the available balance. Only after the musician approves the tracklist and total, repeat the same request with quote_id and confirm_credit_spend=true. Requote changes.",
     "automatic_polling": false,
     "progress": "Give one update and stop. The Player and Library show progress. Only if asked, use elemusic_get_album once for an album or elemusic_get_job once for a song.",
     "unavailable": "Explain the limitation and stop. Never substitute MIDI, local synthesis, a different song or an Original."
@@ -116,7 +116,7 @@
       "revision": "catalog_revision"
     },
     "editionSelection": "Use exact or explicitly selected US editions for private instrumental listening. Preserve each title and ask. Omit catalog_form for the longest reviewed performance. Use single only on request. Show lengths, repeats, short tunes and excerpts.",
-    "albumSelection": "Use one elemusic_create_album request with the ordered tracks. Never submit the songs separately. After the musician confirms rights for the editions, send rights_confirmed=true to request a quote."
+    "albumSelection": "Use one elemusic_create_album request with the ordered tracks for one album quote. Never submit the songs separately. Create verifies each edition, revision and requested form."
   },
   "catalogMidi": {
     "tool": "elemusic_arrange_public_domain_song",
@@ -143,6 +143,6 @@
       "drums"
     ],
     "workspaceField": "workspace_url",
-    "description": "Only on explicit request for editable MIDI or stems. Add the five-part score to these options. Only during MIDI screening, if status is checking, wait poll_after_seconds and repeat the same arguments. Follow the private workspace_url and confirm ownership in Create to export aligned WAV stems, full and individual MIDI files, a reference mix and session metadata."
+    "description": "Only on explicit request for editable MIDI or stems. Add the five-part score to these options. Only during MIDI screening, if status is checking, wait poll_after_seconds and repeat the same arguments. Create checks the source. Verified Studio compositions and catalog editions need no ownership statement for export. For uploads, edits or other unverified music, let the musician complete any required permission checks. Respect any hold. Follow the private workspace_url to export aligned WAV stems, full and individual MIDI files, a reference mix and session metadata."
   }
 }

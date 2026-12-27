@@ -36,7 +36,7 @@ A request to make music defaults to **hosted audio**. “Synth” describes a so
 1. **Choose the music.** For an Original, use `elemusic_create_track` for a song or `elemusic_create_album` for 2 to 16 tracks. For a US public domain selection, use `elemusic_search_public_domain_songs`. Choose exact results and keep the requested style and order. Check `hosted_audio_available` and the advertised tools for this connection. Catalog audio is instrumental and private. If the musician asks for singing, explain the limit before changing the request.
 2. **Review the editions.** Copy each result’s `edition_id` and `revision` into `catalog_edition_id` and `catalog_revision`. Use its exact title and put the musical direction in `ask`. Omit `catalog_form` for the longest reviewed performance. Use `catalog_form="single"` only on request. Show approximate lengths, including any short tunes, excerpts or repeats.
 3. **Keep the album together.** For one catalog song, follow the result’s `eleSheet` guidance for `elemusic_create_track` with `lane="midi_studio"`, `model="eleSheet"` and `takes=1`. That lane carries the verified score for hosted audio. For a catalog album use one `elemusic_create_album` request with `catalog_performance=true`, `model="eleSheet"`, `takes_per_track=1` and 2 to 16 distinct editions in the ordered `tracks` list. Never split an album into individual song requests or mix in Originals.
-4. **Confirm rights, then price.** Ask the musician to confirm the right to use the selected editions for private listening before sending `rights_confirmed=true`. Request the quote without spend confirmation. Show the tracklist, take count, one total credit cost and available balance. Only after the musician approves that total, repeat the same request with the returned `quote_id` and `confirm_credit_spend=true`. Changes need a fresh quote.
+4. **Review one quote.** For verified US catalog editions and source-free Originals, skip the ownership question and omit `rights_confirmed`. Choosing a title, length or style never approves a charge. Request one quote without spend confirmation. Show every track in order, the take count, one total credit cost and the available balance. Only after the musician approves the tracklist and total, repeat the same request with `quote_id` and `confirm_credit_spend=true`. Changes need a fresh quote.
 5. **Open Create.** Send one update and stop. The Player and Library show progress. Do not poll or submit the request again. Only when asked, check the entire album once with `elemusic_get_album` or a single song with `elemusic_get_job`.
 
 ### Need to switch accounts?
@@ -57,7 +57,7 @@ MIDI composition through MCP uses no Studio Credits. Your assistant’s usage li
 
 Open the private song link to hear the mix or solo each instrument. These sounds come from newly written notes. MIDI & Stems does not extract vocals or instruments from a recording.
 
-Confirm in Create that the music is yours or in the public domain. MIDI and WAV exports have no extra fee. The five-part ZIP contains 13 files.
+Create checks the source. Verified Studio compositions and catalog editions need no ownership statement for export. For uploads, edits or other unverified music, let the musician complete any required permission checks. Respect any hold. MIDI and WAV exports have no extra fee. The five-part ZIP contains 13 files.
 
 | Files | How to use them |
 | --- | --- |

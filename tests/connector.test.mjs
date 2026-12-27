@@ -64,7 +64,8 @@ test('catalog audio keeps one ordered album and one approved total across hosts'
   assert.deepEqual(catalog.editionFields, {edition_id:'catalog_edition_id', revision:'catalog_revision'});
   assert.equal(catalog.availabilityField, 'hosted_audio_available');
   assert.match(catalog.editionSelection, /Omit catalog_form for the longest reviewed/);
-  assert.match(catalog.albumSelection, /one elemusic_create_album.*ordered.*rights_confirmed=true/);
+  assert.match(catalog.albumSelection, /one elemusic_create_album.*ordered tracks.*one album quote/);
+  assert.match(catalog.albumSelection, /verifies each edition, revision and requested form/);
   for (const file of guides) {
     const guide = read(file);
     const tokens = [audio.trackTool, audio.albumTool, catalog.searchTool, catalog.availabilityField,
@@ -73,8 +74,27 @@ test('catalog audio keeps one ordered album and one approved total across hosts'
       'elemusic_get_album', 'Do not poll'];
     for (const token of tokens) assert.ok(guide.includes(token), file+' missing '+token);
     assert.match(guide, /Never split (an|the) album/i, file);
-    assert.match(guide, /rights_confirmed=true[\s\S]*one total credit cost[\s\S]*quote_id[\s\S]*confirm_credit_spend=true/, file);
   }
+  for (const file of [...guides, 'reference/capabilities.json']) {
+    const instructions = read(file);
+    assert.match(instructions, /verified US catalog editions and source-free Originals.*omit .?rights_confirmed/, file);
+    assert.doesNotMatch(instructions, /rights_confirmed\s*=\s*true|confirm rights, then price/i, file);
+    assert.match(instructions, /title, length or style never approves a charge/i, file);
+    assert.match(instructions, /one quote without spend confirmation.*every track in order.*one total credit cost.*approves the tracklist and total.*quote_id.*confirm_credit_spend=true/, file);
+  }
+});
+
+test('verified exports bypass only the ownership question and preserve import checks', () => {
+  for (const file of [...guides, 'reference/capabilities.json']) {
+    const instructions = read(file);
+    assert.match(instructions, /Verified Studio compositions and catalog editions need no ownership statement for export/, file);
+    assert.match(instructions, /uploads, edits or other unverified music.*permission checks.*Respect any hold/, file);
+    assert.doesNotMatch(instructions, /confirm in Create that the music is yours|confirm ownership in Create (?:to (?:download|export)|before downloading)/i, file);
+  }
+  for (const file of guides) {
+    assert.match(read(file), /confirm(?:s)? ownership.*Third-party covers are unavailable/i, file);
+  }
+  assert.match(read('skills/elemusic-studio/SKILL.md'), /unchanged Studio composition.*compose_token.*midi_rights_confirmation_required.*before retrying/);
 });
 
 test('MIDI requires an explicit choice, including for historical arrangements', () => {
