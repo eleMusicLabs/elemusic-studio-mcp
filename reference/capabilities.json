@@ -92,7 +92,7 @@
     "albumTool": "elemusic_create_album",
     "minTracks": 2,
     "maxTracks": 16,
-    "approval": "For verified US catalog editions and source-free Originals, skip the ownership question and omit rights_confirmed. Choosing a title, length or style never approves a charge. Request one quote without spend confirmation. Show every track in order, the take count, one total credit cost and the available balance. Only after the musician approves the tracklist and total, repeat the same request with quote_id and confirm_credit_spend=true. Requote changes.",
+    "approval": "For verified US catalog editions and source-free Originals, skip the ownership question and omit rights_confirmed. Choosing a title, length or style never approves a charge. Request one quote without spend confirmation (confirm_credit_spend=false). Show every track in order, the take count, one total credit cost and the available balance. Only after the musician approves the tracklist and total, submit once with the same selections, the returned quote_id, max_credits_approved equal to the approved total and confirm_credit_spend=true. Never resubmit if the outcome is unclear. Changes need a fresh quote and approval.",
     "automatic_polling": false,
     "progress": "Give one update and stop. The Player and Library show progress. Only if asked, use elemusic_get_album once for an album or elemusic_get_job once for a song.",
     "unavailable": "Explain the limitation and stop. Never substitute MIDI, local synthesis, a different song or an Original."
@@ -115,7 +115,8 @@
       "edition_id": "catalog_edition_id",
       "revision": "catalog_revision"
     },
-    "editionSelection": "Use exact or explicitly selected US editions for private instrumental listening. Preserve each title and ask. Omit catalog_form for the longest reviewed performance. Use single only on request. Show lengths, repeats, short tunes and excerpts.",
+    "editionSelection": "Use exact or explicitly selected US editions for private instrumental listening. Preserve each title and ask. Omit catalog_form to follow the complete reviewed performance order where available. Some pieces are short even in full. Use catalog_form=\"single\" only on explicit request. Show lengths, repeats, short tunes and excerpts.",
+    "pendingQuote": "Resume only a free catalog song or album quote before approval. Require confirm_credit_spend=false and no quote_id or max_credits_approved. The matching response must report ok=true, status=checking, job_started=false and credits_used=0, with no quote or job ID. Wait the advertised poll_after_seconds (1 to 30 whole seconds), then repeat the identical request. Recheck these conditions each time. Allow at most 3 calls in 60 seconds, including the first. Stop at the first complete quote. If still checking at the limit, report that the price is pending. Never retry after approval, a timeout or an uncertain result.",
     "albumSelection": "Use one elemusic_create_album request with the ordered tracks for one album quote. Never submit the songs separately. Create verifies each edition, revision and requested form."
   },
   "catalogMidi": {
@@ -143,6 +144,6 @@
       "drums"
     ],
     "workspaceField": "workspace_url",
-    "description": "Only on explicit request for editable MIDI or stems. Add the five-part score to these options. Only during MIDI screening, if status is checking, wait poll_after_seconds and repeat the same arguments. Create checks the source. Verified Studio compositions and catalog editions need no ownership statement for export. For uploads, edits or other unverified music, let the musician complete any required permission checks. Respect any hold. Follow the private workspace_url to export aligned WAV stems, full and individual MIDI files, a reference mix and session metadata."
+    "description": "Only on explicit request for editable MIDI or stems. Add the five-part score to these options. For MIDI screening, if status=checking, wait poll_after_seconds and repeat the same score and arguments. Create checks the source. Verified Studio compositions and catalog editions need no ownership statement for export. For uploads, edits or other unverified music, let the musician complete any required permission checks. Respect any hold. Follow the private workspace_url to export aligned stereo WAV stems (48 kHz, 24-bit), full and individual MIDI files, a reference mix and session metadata."
   }
 }

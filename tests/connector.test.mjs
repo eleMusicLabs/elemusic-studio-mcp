@@ -7,13 +7,15 @@ const url = 'https://create.elemusiclabs.com/mcp';
 const guides = ['README.md', 'GEMINI.md', 'skills/elemusic-studio/SKILL.md'];
 test('release metadata, registry identity and existing host match', () => {
   const pkg = json('package.json');
-  for (const name of ['.claude-plugin/plugin.json','.antigravity-plugin/plugin.json','gemini-extension.json']) assert.equal(json(name).version, pkg.version, name);
+  assert.equal(pkg.name, '@elemusic/mcp');
+  assert.match(pkg.version, /^\d+\.\d+\.\d+$/);
+  for (const name of ['plugin.json','.claude-plugin/plugin.json','.antigravity-plugin/plugin.json','gemini-extension.json']) assert.equal(json(name).version, pkg.version, name);
   // The hosted server and the connector package have independent release versions.
   assert.equal(json('server.json').version, '1.4.0');
   assert.equal(json('server.json').name, pkg.mcpName);
   assert.equal(pkg.mcpName, 'com.elemusiclabs/mcp');
   assert.deepEqual(json('server.json').remotes, [{type:'streamable-http',url}]);
-  assert.ok(read('CITATION.cff').includes('version: "'+pkg.version+'"'));
+  assert.equal(read('CITATION.cff').match(/^version: "([^"]+)"$/m)?.[1], pkg.version);
 });
 test('registry, installer listings and guides surface the saved MIDI and WAV workflow', () => {
   const server = json('server.json');
@@ -63,24 +65,50 @@ test('catalog audio keeps one ordered album and one approved total across hosts'
   assert.deepEqual(catalog.albumOptions, {catalog_performance:true, model:'eleSheet', takes_per_track:1});
   assert.deepEqual(catalog.editionFields, {edition_id:'catalog_edition_id', revision:'catalog_revision'});
   assert.equal(catalog.availabilityField, 'hosted_audio_available');
-  assert.match(catalog.editionSelection, /Omit catalog_form for the longest reviewed/);
   assert.match(catalog.albumSelection, /one elemusic_create_album.*ordered tracks.*one album quote/);
   assert.match(catalog.albumSelection, /verifies each edition, revision and requested form/);
   for (const file of guides) {
     const guide = read(file);
     const tokens = [audio.trackTool, audio.albumTool, catalog.searchTool, catalog.availabilityField,
       ...Object.values(catalog.editionFields), 'catalog_performance=true', 'model="eleSheet"', 'takes_per_track=1',
-      'longest reviewed', 'catalog_form="single"', '2 to 16', 'ordered', 'one total credit cost', 'quote_id',
+      '2 to 16', 'ordered', 'one total credit cost', 'quote_id',
       'elemusic_get_album', 'Do not poll'];
     for (const token of tokens) assert.ok(guide.includes(token), file+' missing '+token);
     assert.match(guide, /Never split (an|the) album/i, file);
   }
   for (const file of [...guides, 'reference/capabilities.json']) {
-    const instructions = read(file);
+    const instructions = file.endsWith('.json') ? audio.approval : read(file).replaceAll('`', '').replaceAll('\n', ' ');
     assert.match(instructions, /verified US catalog editions and source-free Originals.*omit .?rights_confirmed/, file);
-    assert.doesNotMatch(instructions, /rights_confirmed\s*=\s*true|confirm rights, then price/i, file);
+    assert.doesNotMatch(read(file), /rights_confirmed\s*=\s*true|confirm rights, then price/i, file);
     assert.match(instructions, /title, length or style never approves a charge/i, file);
-    assert.match(instructions, /one quote without spend confirmation.*every track in order.*one total credit cost.*approves the tracklist and total.*quote_id.*confirm_credit_spend=true/, file);
+    assert.match(instructions, /one quote without spend confirmation.*confirm_credit_spend=false.*every track in order.*one total credit cost.*approves the tracklist and total, submit once.*returned quote_id, max_credits_approved equal to the approved total and confirm_credit_spend=true/, file);
+    assert.match(instructions, /Never resubmit if the outcome is unclear.*fresh quote and approval/, file);
+  }
+  for (const selection of [catalog.editionSelection, ...guides.map(read)]) {
+    assert.match(selection, /instrumental/i);
+    assert.match(selection.replaceAll('`', ''), /Omit catalog_form.*complete reviewed performance order where available.*short even in full.*catalog_form="single" only on explicit request/);
+  }
+});
+
+test('only a matching free catalog check can resume before a single price review', () => {
+  const {catalogAudio: {pendingQuote}} = json('reference/capabilities.json');
+  assert.match(pendingQuote, /only a free catalog song or album quote before approval.*confirm_credit_spend=false and no quote_id or max_credits_approved/);
+  assert.match(pendingQuote, /matching response.*ok=true, status=checking, job_started=false and credits_used=0, with no quote or job ID/);
+  assert.match(pendingQuote, /Wait the advertised poll_after_seconds \(1 to 30 whole seconds\), then repeat the identical request/);
+  assert.match(pendingQuote, /Recheck these conditions each time.*at most 3 calls in 60 seconds, including the first.*Stop at the first complete quote/);
+  assert.match(pendingQuote, /report that the price is pending.*Never retry after approval, a timeout or an uncertain result/);
+  for (const file of guides) {
+    const text = read(file).replaceAll('`', '');
+    const checking = text.indexOf(pendingQuote);
+    assert.ok(checking > text.indexOf('Request one quote') && checking < text.indexOf('Show every track in order'), file);
+  }
+});
+
+test('the downloaded stereo WAV stems use the full export format', () => {
+  const {midiAndStems} = json('reference/capabilities.json');
+  for (const text of [midiAndStems.description, ...guides.map(read)]) {
+    assert.ok(text.includes('stereo WAV stems (48 kHz, 24-bit)'));
+    assert.doesNotMatch(text, /WAV stems \(44\.1 kHz|WAV stems \([^)]*16-bit/);
   }
 });
 
@@ -102,13 +130,15 @@ test('MIDI requires an explicit choice, including for historical arrangements', 
   assert.equal(cap.catalogMidi.tool, 'elemusic_arrange_public_domain_song');
   assert.deepEqual(cap.catalogMidi.options, {midi_requested:true});
   assert.match(cap.hostedAudio.unavailable, /Never substitute MIDI, local synthesis/);
+  const screening = 'For MIDI screening, if status=checking, wait poll_after_seconds and repeat the same score and arguments.';
+  assert.ok(cap.midiAndStems.description.includes(screening));
   for (const file of guides) {
     const guide = read(file);
     assert.ok(guide.indexOf('hosted audio') < guide.indexOf(cap.catalogMidi.tool), file);
     assert.match(guide, /[Nn]ever substitute MIDI, local synthesis/, file);
     assert.match(guide, /midi_requested=true` only (for an explicit|when the musician explicitly)/, file);
     assert.ok(guide.includes(cap.catalogMidi.tool), file);
-    assert.match(guide, /Only during MIDI screening,.*poll_after_seconds/, file);
+    assert.ok(guide.replaceAll('`', '').includes(screening), file);
   }
 });
 
@@ -165,8 +195,7 @@ test('documented tools and interactive resources match the standard account refe
   }
 });
 test('portable plugin declares the same OAuth endpoints and plugin roots', () => {
- const plugin = json('plugin.json'), server = json('mcp.json').mcpServers.elemusic;
- assert.equal(plugin.version,json('package.json').version);
+ const server = json('mcp.json').mcpServers.elemusic;
  assert.equal(server.url,url); assert.equal(server.type,'streamable-http');
  const upload=json('examples/openai/mcp.json').mcpServers.elemusic; assert.equal(upload.url,server.url); assert.equal(upload.type,server.type); const auth=upload.extensions['com.openai'].auth; assert.equal(auth.type,'oauth');
  assert.deepEqual(auth.client,{mode:'dcr'});
