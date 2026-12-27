@@ -90,6 +90,54 @@ test('catalog audio keeps one ordered album and one approved total across hosts'
   }
 });
 
+test('a completed lookup and the exact edition both gate catalog singing', () => {
+  const {catalogAudio: c} = json('reference/capabilities.json');
+  const {vocals: v} = c;
+  assert.equal(v.editionFlag, 'eleSheet_sung');
+  assert.match(c.lookup, /One search can match several songs.*Reuse completed matches.*only unresolved titles.*edition_next as offset only if present/);
+  assert.match(c.releaseTerms, /Keep the album private.*separately requests publication.*Studio clears it.*commercial_use/);
+  assert.match(c.lookup, /search_result.*status=complete.*job_started=false.*credits_used=0/);
+  assert.match(c.lookup, /hosted_audio_available=true.*eleSheet.*tools\/list.*missing, stop/);
+  assert.match(v.selection, /Default to voice=instrumental.*voice=sung only when requested.*exact edition.*eleSheet_sung=true/);
+  assert.match(v.selection, /Printed lyrics alone do not qualify.*missing or false.*stop.*Never substitute an instrumental/);
+  for (const file of guides) {
+    const guide = read(file).replaceAll('`', '');
+    for (const rule of [c.lookup, v.selection, c.releaseTerms]) assert.ok(guide.includes(rule), file+' search or release guidance');
+    assert.doesNotMatch(guide, /private instrumentals?|catalog audio is instrumental|wants catalog vocals, explain|request includes singing, explain the restriction/i, file);
+  }
+});
+
+test('mixed albums retain the chosen order, exact editions and numbered voices across clients', () => {
+  const {catalogAudio: c} = json('reference/capabilities.json');
+  assert.match(c.editionSelection, /original title, source edition, track order.*Never drop, substitute or reorder tracks/);
+  assert.match(c.vocals.mixedAlbum, /numbered choice to its original track.*voice on every track.*omit the album-level voice.*Ask about unclear/);
+  assert.match(c.vocals.mixedAlbum, /musical direction in ask.*Never supply lyrics, recordings or artist names/);
+  const {request, missingContext} = c.followupExample;
+  assert.match(request, /^For this holiday album, keep my eight songs in the order we chose.*marked for vocals.*before pricing/);
+  assert.match(missingContext, /selection is missing, ask.*numbered proposal based on verified results/);
+  assert.doesNotMatch(request, /[0-9]{4}|edition_id|quote_id|credits|lyrics_reviewed|confirm_credit_spend/);
+  for (const file of guides) {
+    const guide = read(file).replaceAll('`', '');
+    for (const rule of [c.vocals.mixedAlbum, request, missingContext]) assert.ok(guide.includes(rule), file+' selection guidance');
+    assert.match(guide, /never relabel a catalog song as an Original/i, file);
+    assert.match(guide, /elemusic_create_track.*lane="midi_studio".*takes=1.*elemusic_create_album.*catalog_performance=true/i, file);
+  }
+});
+
+test('full lyric review precedes the free price and remains distinct from payment', () => {
+  const {catalogAudio: c} = json('reference/capabilities.json');
+  const review = c.vocals.review;
+  assert.match(review, /confirm_credit_spend=false and omit lyrics_reviewed.*lyrics_review_required.*complete printed catalog_lyrics exactly as returned/);
+  assert.match(review, /incomplete or mismatched.*explicit review.*before requesting a price.*top-level lyrics_reviewed=true.*Omit it for instrumentals/);
+  assert.match(review, /new review.*never approves spending/);
+  for (const file of guides) {
+    const guide = read(file).replaceAll('`', '');
+    const start = guide.indexOf(review);
+    assert.ok(start > guide.indexOf(c.vocals.selection) && start < guide.indexOf('Request one quote'), file+' review order');
+    assert.ok(guide.indexOf('Request one quote') < guide.indexOf('confirm_credit_spend=true'), file+' payment order');
+  }
+});
+
 test('only a matching free catalog check can resume before a single price review', () => {
   const {catalogAudio: {pendingQuote}} = json('reference/capabilities.json');
   assert.match(pendingQuote, /only a free catalog song or album quote before approval.*confirm_credit_spend=false and no quote_id or max_credits_approved/);

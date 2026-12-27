@@ -115,9 +115,21 @@
       "edition_id": "catalog_edition_id",
       "revision": "catalog_revision"
     },
-    "editionSelection": "Use exact or explicitly selected US editions for private instrumental listening. Preserve each title and ask. Omit catalog_form to follow the complete reviewed performance order where available. Some pieces are short even in full. Use catalog_form=\"single\" only on explicit request. Show lengths, repeats, short tunes and excerpts.",
+    "editionSelection": "Use only exact, unambiguous matches or editions the musician chose. Keep the original title, source edition, track order and sung or instrumental choices through follow-ups. Report gaps and ambiguities together and ask before changing the selection. Never drop, substitute or reorder tracks. Keep a single song separate from an album and never relabel a catalog song as an Original. Omit catalog_form to follow the complete reviewed performance order where available. Some pieces are short even in full. Use catalog_form=\"single\" only on explicit request. Show lengths, repeats, short tunes and excerpts.",
     "pendingQuote": "Resume only a free catalog song or album quote before approval. Require confirm_credit_spend=false and no quote_id or max_credits_approved. The matching response must report ok=true, status=checking, job_started=false and credits_used=0, with no quote or job ID. Wait the advertised poll_after_seconds (1 to 30 whole seconds), then repeat the identical request. Recheck these conditions each time. Allow at most 3 calls in 60 seconds, including the first. Stop at the first complete quote. If still checking at the limit, report that the price is pending. Never retry after approval, a timeout or an uncertain result.",
-    "albumSelection": "Use one elemusic_create_album request with the ordered tracks for one album quote. Never submit the songs separately. Create verifies each edition, revision and requested form."
+    "albumSelection": "Use one elemusic_create_album request with the ordered tracks for one album quote. Never submit the songs separately. Create verifies each edition, revision and requested form.",
+    "lookup": "Use elemusic_search_public_domain_songs for US public domain music. One search can match several songs. Reuse completed matches. Look up only unresolved titles and use edition_next as offset only if present. Read search_result on its receipt with status=complete, job_started=false and credits_used=0. Require hosted_audio_available=true, the returned eleSheet guidance and the relevant creation tool in tools/list. If any are missing, stop and explain why.",
+    "vocals": {
+      "editionFlag": "eleSheet_sung",
+      "selection": "Default to voice=instrumental. Use voice=sung only when requested and the exact edition reports eleSheet_sung=true. Printed lyrics alone do not qualify. If singing was requested and this flag is missing or false, name the affected track and stop. Never substitute an instrumental for requested singing.",
+      "mixedAlbum": "For a mixed album, map each numbered choice to its original track. Set voice on every track and omit the album-level voice. Ask about unclear numbers or choices. Keep only musical direction in ask. Never supply lyrics, recordings or artist names for catalog tracks.",
+      "review": "For requested singing, start with confirm_credit_spend=false and omit lyrics_reviewed. On lyrics_review_required, show the complete printed catalog_lyrics exactly as returned, including any track numbers. Stop if the text is incomplete or mismatched. Wait for the musician’s explicit review of all the words before requesting a price. Only then repeat the same selection with top-level lyrics_reviewed=true. Omit it for instrumentals. Changes to the sung selections require a new review. Reviewing words never approves spending."
+    },
+    "releaseTerms": "Keep the album private unless the musician separately requests publication and Studio clears it. For commercial use, check commercial_use and the recording’s release terms on the selected take. A title alone cannot establish clearance.",
+    "followupExample": {
+      "request": "For this holiday album, keep my eight songs in the order we chose. Use a futuristic ’80s synth sound. Sing only the tracks I marked for vocals. Show me the words before pricing the album.",
+      "missingContext": "If that selection is missing, ask for it. For a new album, offer a numbered proposal based on verified results. Never invent an edition, eligibility or price."
+    }
   },
   "catalogMidi": {
     "tool": "elemusic_arrange_public_domain_song",
