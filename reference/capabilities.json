@@ -81,11 +81,56 @@
     "ui://elemusic/studio-player",
     "ui://elemusic/midi-studio"
   ],
+  "account": {
+    "tool": "elemusic_account_status",
+    "identity": "Compare library_label to the Library ID under Account, AI assistants. Check connection_type for a shared review Library.",
+    "switch": "Disconnect and reconnect in the host. Choose Use another account on the Create consent page. Refresh tools/list and check the account and balance before a new quote."
+  },
+  "hostedAudio": {
+    "defaultForCreation": true,
+    "trackTool": "elemusic_create_track",
+    "albumTool": "elemusic_create_album",
+    "minTracks": 2,
+    "maxTracks": 16,
+    "approval": "Show the ordered tracklist, take count, one total credit cost and balance. Repeat the same request with quote_id and confirm_credit_spend=true only after approval. Requote changes.",
+    "automatic_polling": false,
+    "progress": "Give one update and stop. The Player and Library show progress. Only if asked, use elemusic_get_album once for an album or elemusic_get_job once for a song.",
+    "unavailable": "Explain the limitation and stop. Never substitute MIDI, local synthesis, a different song or an Original."
+  },
+  "catalogAudio": {
+    "searchTool": "elemusic_search_public_domain_songs",
+    "availabilityField": "hosted_audio_available",
+    "trackOptions": {
+      "lane": "midi_studio",
+      "model": "eleSheet",
+      "takes": 1,
+      "voice": "instrumental"
+    },
+    "albumOptions": {
+      "catalog_performance": true,
+      "model": "eleSheet",
+      "takes_per_track": 1
+    },
+    "editionFields": {
+      "edition_id": "catalog_edition_id",
+      "revision": "catalog_revision"
+    },
+    "editionSelection": "Use exact or explicitly selected US editions for private instrumental listening. Preserve each title and ask. Omit catalog_form for the longest reviewed performance. Use single only on request. Show lengths, repeats, short tunes and excerpts.",
+    "albumSelection": "Use one elemusic_create_album request with the ordered tracks. Never submit the songs separately. After the musician confirms rights for the editions, send rights_confirmed=true to request a quote."
+  },
+  "catalogMidi": {
+    "tool": "elemusic_arrange_public_domain_song",
+    "options": {
+      "midi_requested": true
+    },
+    "description": "Only on explicit request for editable MIDI, stems or synthesized score playback. Use the exact edition_id and revision."
+  },
   "midiAndStems": {
     "guide": "https://create.elemusiclabs.com/midi-stems",
     "tool": "elemusic_compose_midi_studio",
     "scope": "studio:create",
     "options": {
+      "midi_requested": true,
       "stem_session": true,
       "save_to_song_workspace": true,
       "wait_for_screening": false
@@ -98,6 +143,6 @@
       "drums"
     ],
     "workspaceField": "workspace_url",
-    "description": "Add the five-part score to these options. While status is checking, wait poll_after_seconds and repeat the same arguments. Follow the private workspace_url and confirm ownership in Create to export aligned WAV stems, full and individual MIDI files, a reference mix and session metadata."
+    "description": "Only on explicit request for editable MIDI or stems. Add the five-part score to these options. Only during MIDI screening, if status is checking, wait poll_after_seconds and repeat the same arguments. Follow the private workspace_url and confirm ownership in Create to export aligned WAV stems, full and individual MIDI files, a reference mix and session metadata."
   }
 }

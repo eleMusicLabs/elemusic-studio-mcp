@@ -6,7 +6,7 @@
 
 **eleMusic Create is live.** [Sign up or sign in with Google](https://create.elemusiclabs.com/login), then [connect an assistant](https://create.elemusiclabs.com/mcp-setup). You can use the hosted server directly. A connected assistant uses your Create account and the same credits as the web and mobile apps.
 
-Turn a text prompt into editable multitrack MIDI and synchronized WAV stems. **eleMusic Inc.** publishes this Model Context Protocol (MCP) connector. Custom connections depend on your client, plan and workspace policy.
+Ask for a song, an EP or an album to get a quote for hosted audio. Ask for MIDI or stems when you want editable parts. **eleMusic Inc.** publishes this Model Context Protocol (MCP) connector. Custom connections depend on your client, plan and workspace policy.
 
 ## Connect your assistant
 
@@ -20,12 +20,28 @@ Turn a text prompt into editable multitrack MIDI and synchronized WAV stems. **e
 | [Add to VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522elemusic%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fcreate.elemusiclabs.com%252Fmcp%2522%257D) | Review and start the server, then enable its tools in Copilot Chat. |
 | [![Add to Kiro](https://kiro.dev/images/add-to-kiro.svg)](https://kiro.dev/launch/mcp/add?name=elemusic&config=%7B%22url%22%3A%22https%3A%2F%2Fcreate.elemusiclabs.com%2Fmcp%22%7D) | Check the URL before installing. Leave automatic approvals off. |
 
-Use **eleMusic Create** and `https://create.elemusiclabs.com/mcp` for manual setup. Check that the URL matches before you confirm. Sign in to Create and review the permissions, including **Make & manage songs** for MIDI composition. [Manual setup and command-line examples](#manual-setup-and-command-line-examples) are below. Adding a custom connector does not imply the client has reviewed it.
+Use **eleMusic Create** and `https://create.elemusiclabs.com/mcp` for manual setup. Check that the URL matches before you confirm. Sign in to Create and review the permissions, including **Make & manage songs** for audio creation and MIDI composition. [Manual setup and command-line examples](#manual-setup-and-command-line-examples) are below. Adding a custom connector does not imply the client has reviewed it.
 
 [![MCP Endpoint](https://img.shields.io/badge/Remote_MCP-create.elemusiclabs.com%2Fmcp-a94027?style=flat-square)](https://create.elemusiclabs.com/mcp-setup)
 [![Free MIDI Studio](https://img.shields.io/badge/Free_MIDI_Studio-elemusic.studio-2563eb?style=flat-square)](https://elemusic.studio)
 [![eleMusic.fm](https://img.shields.io/badge/Stream_Originals-elemusic.fm-1e2420?style=flat-square)](https://elemusic.fm)
 [![License: MIT](https://img.shields.io/badge/Connector_License-MIT-16a34a?style=flat-square)](LICENSE)
+
+## How do I make a song or an album?
+
+> Use eleMusic Create’s public domain library for an eight-track Christmas album in a futuristic 1980s synth style. Show me the songs, approximate lengths and total cost before starting.
+
+A request to make music defaults to **hosted audio**. “Synth” describes a sound. Searching the catalog, listening to a Library track and reviewing a quote each leave your credits untouched. If the requested song or format is unavailable, the assistant should explain what is missing and stop. It must never substitute MIDI, local synthesis, or a new Original for a selected tune.
+
+1. **Choose the music.** For an Original, use `elemusic_create_track` for a song or `elemusic_create_album` for 2 to 16 tracks. For a US public domain selection, use `elemusic_search_public_domain_songs`. Choose exact results and keep the requested style and order. Check `hosted_audio_available` and the advertised tools for this connection. Catalog audio is instrumental and private. If the musician asks for singing, explain the limit before changing the request.
+2. **Review the editions.** Copy each result’s `edition_id` and `revision` into `catalog_edition_id` and `catalog_revision`. Use its exact title and put the musical direction in `ask`. Omit `catalog_form` for the longest reviewed performance. Use `catalog_form="single"` only on request. Show approximate lengths, including any short tunes, excerpts or repeats.
+3. **Keep the album together.** For one catalog song, follow the result’s `eleSheet` guidance for `elemusic_create_track` with `lane="midi_studio"`, `model="eleSheet"` and `takes=1`. That lane carries the verified score for hosted audio. For a catalog album use one `elemusic_create_album` request with `catalog_performance=true`, `model="eleSheet"`, `takes_per_track=1` and 2 to 16 distinct editions in the ordered `tracks` list. Never split an album into individual song requests or mix in Originals.
+4. **Confirm rights, then price.** Ask the musician to confirm the right to use the selected editions for private listening before sending `rights_confirmed=true`. Request the quote without spend confirmation. Show the tracklist, take count, one total credit cost and available balance. Only after the musician approves that total, repeat the same request with the returned `quote_id` and `confirm_credit_spend=true`. Changes need a fresh quote.
+5. **Open Create.** Send one update and stop. The Player and Library show progress. Do not poll or submit the request again. Only when asked, check the entire album once with `elemusic_get_album` or a single song with `elemusic_get_job`.
+
+### Need to switch accounts?
+
+Check the account on the Create consent page. Choose **Use another account** before connecting if it is wrong. If already connected, disconnect eleMusic in your assistant and reconnect. Signing out in a browser alone does not switch an existing connection. Review the permissions, check `elemusic_account_status` and refresh `tools/list`. Start a new quote on that account. Never carry approvals or private links between accounts. Compare the Library ID from `elemusic_account_status` with the ID under Account, AI assistants on the eleMusic website. A shared review account is unsuitable for personal work.
 
 ## How do I turn a prompt into MIDI and WAV stems?
 
@@ -49,7 +65,7 @@ Confirm in Create that the music is yours or in the public domain. MIDI and WAV 
 | Five stereo WAV stems (44.1 kHz, 16-bit) | Drop them all at bar one in your DAW. |
 | `Mix.wav` and `Session.json` | Use the mix for reference and the manifest for timing. Mute the mix when playing the stems. |
 
-**For MCP clients**, call `elemusic_compose_midi_studio` with the five-part score, `stem_session=true`, `save_to_song_workspace=true` and `wait_for_screening=false`. While status is `checking`, wait `poll_after_seconds` and repeat the same arguments. Return the private `workspace_url` when available. The [capability reference](reference/capabilities.json) lists the options and required permission.
+**For MCP clients**, set `midi_requested=true` only for an explicit request for MIDI, editable parts, a synthesized score or stems. For a selected catalog edition use `elemusic_arrange_public_domain_song` with this flag and its exact `edition_id` and `revision`. For an Original call `elemusic_compose_midi_studio` with the five-part score, `midi_requested=true`, `stem_session=true`, `save_to_song_workspace=true` and `wait_for_screening=false`. Only during MIDI screening, if status is `checking`, wait `poll_after_seconds` and repeat the same arguments. Return the private `workspace_url` when available. The [capability reference](reference/capabilities.json) lists the options and required permission.
 
 ## Other ways to use eleMusic Create
 
@@ -59,7 +75,7 @@ Connect over Streamable HTTP with OAuth 2.1 and PKCE (`S256`). No local server o
 - **48 kHz Masters, Brand Jingles & Clean Style Parodies**: Dissect plain-English briefs into exact `44-208 BPM`, key, instrumentation, and prosody-checked lyrics (`elemusic_dissect_style`, `elemusic_craft_lyrics`, `elemusic_plan_style_parody`), then render 48 kHz studio takes mastered to `-14.0 LUFS` (check the returned take status with `elemusic_get_job`).
 - **5-Track 480 PPQ DAW MIDI Export (`.mid`)**: Compose multi-section symbolic arrangements (`melody`, `counter`, `chords`, `bass`, `drums` at `480 PPQ`) and export Format-1 `.mid` files (`elemusic_compose_midi_studio`, `elemusic_export_midi`) ready for Logic Pro, Ableton Live, FL Studio, Pro Tools, Reaper, and GarageBand.
 - **On-Device Sheet Music (Scanned PDF / Photo OMR), MIDI & Audio Import**: Drop local sheet-music PDFs, photos, MusicXML, MIDI, or voice memos in the browser or inline MCP App dropzone (`ui://elemusic/file-importer`) to arrange your own composition with **eleSheet**. The musician confirms ownership in Create. Third-party covers are unavailable.
-- **eleSheet**. Choose `model="eleSheet"` for an Original or your own arrangement. For a US public domain instrumental, call `elemusic_search_public_domain_songs` and use the exact edition and revision with `elemusic_create_track`. Confirm the rights and the quoted credit total with the musician before starting.
+- **eleSheet**. Choose `model="eleSheet"` for an Original or your own arrangement. For a US public domain instrumental or album, [review the editions and one total quote](#how-do-i-make-a-song-or-an-album).
 - **Interactive Player & Custom Ringtones (`.m4r` / `.mp3`)**: Browse your Library inline (`ui://elemusic/studio-player`), verify `elemusic-provenance/1` SHA-256 receipts (`elemusic_verify_provenance`), and cut `<= 29.0s` iPhone `.m4r` and Android `.mp3` ringtones (`elemusic_unlock_and_download`).
 - **MP3 to Sheet Music (93 Instruments) & 2K Song Artwork**: Arrange user-owned MP3, WAV, M4A, or FLAC recordings on-device (`elemusic_start_file_import`, `elemusic_collect_file_import`) into printable PDF, MusicXML, and MIDI scores across 93 transposing instruments ([guide](https://elemusiclabs.com/mp3-to-sheet-music/)), and generate 2K Song Artwork (`elemusic_create_media`).
 - **Credit approval**. Show the exact quote and wait for the user to approve the amount before sending confirmation. A quote alone does not spend credits.
@@ -152,7 +168,7 @@ When importing a local file, follow the link returned by `elemusic_start_file_im
 | Surface | URL | Summary |
 |---|---|---|
 | **eleMusic Labs** | [https://elemusiclabs.com](https://elemusiclabs.com) | Research, direct Create signup and technical guides |
-| **eleMusic Create & Remote MCP** | [https://create.elemusiclabs.com/login](https://create.elemusiclabs.com/login) | [MIDI & Stems](https://create.elemusiclabs.com/midi-stems), original songs, albums of 2 to 16 tracks, sheet music and OAuth 2.1 MCP |
+| **eleMusic Create & Remote MCP** | [https://create.elemusiclabs.com/login](https://create.elemusiclabs.com/login) | Hosted songs and albums of 2 to 16 tracks, [MIDI & Stems](https://create.elemusiclabs.com/midi-stems), sheet music and OAuth 2.1 MCP |
 | **eleMusic Free MIDI Studio** | [https://elemusic.studio](https://elemusic.studio) | Free, open-source MIT browser MIDI workstation, VexFlow grand staff, and scanned-PDF OMR ([source](https://github.com/eleMusicLabs/eleMusic-free-midi-studio)) |
 | **eleMusic.fm & Public OpenAPI** | [https://elemusic.fm](https://elemusic.fm) | Free public & commercial-venue streaming library, 24/7 genre radio, and zero-key [OpenAPI 3.1](https://elemusic.fm/developers) |
 

@@ -8,10 +8,10 @@
     {
       "name": "elemusic-studio",
       "source": "./",
-      "description": "Connect eleMusic Create to turn a prompt into editable MIDI and synced WAV stems, write songs or plan an album."
+      "description": "Make hosted songs and albums in eleMusic Create or request editable MIDI and synced WAV stems."
     }
   ],
   "metadata": {
-    "description": "Music creation, MIDI and WAV stems, and Library tools for signed-in eleMusic users."
+    "description": "Hosted songs and albums, optional MIDI and WAV stems, and Library tools for signed-in eleMusic users."
   }
 }

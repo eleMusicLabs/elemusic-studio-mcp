@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.elemusiclabs/mcp",
   "title": "eleMusic Create",
-  "description": "Prompt to MIDI and synced WAV stems. Make songs, albums, MP3-to-sheet-music scores and ringtones.",
+  "description": "Make hosted songs and albums. Request editable MIDI and synced WAV stems, sheet music or ringtones.",
   "version": "1.4.0",
   "websiteUrl": "https://create.elemusiclabs.com/mcp-setup",
   "repository": {

@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 const read = name => readFileSync(new URL('../'+name, import.meta.url), 'utf8');
 const json = name => JSON.parse(read(name));
 const url = 'https://create.elemusiclabs.com/mcp';
+const guides = ['README.md', 'GEMINI.md', 'skills/elemusic-studio/SKILL.md'];
 test('release metadata, registry identity and existing host match', () => {
   const pkg = json('package.json');
   for (const name of ['.claude-plugin/plugin.json','.antigravity-plugin/plugin.json','gemini-extension.json']) assert.equal(json(name).version, pkg.version, name);
@@ -27,7 +28,7 @@ test('registry, installer listings and guides surface the saved MIDI and WAV wor
     json('.claude-plugin/plugin.json'), json('.antigravity-plugin/plugin.json'),
   ];
   for (const listing of listings) {
-    assert.match(listing.description, /MIDI.*WAV stems/, listing.name);
+    assert.match(listing.description, /hosted songs and albums.*MIDI.*WAV stems/i, listing.name);
   }
   const cap = json('reference/capabilities.json');
   const session = cap.midiAndStems;
@@ -36,10 +37,10 @@ test('registry, installer listings and guides surface the saved MIDI and WAV wor
   assert.equal(session.scope, 'studio:create');
   assert.ok(cap.fullScopes.includes(session.scope));
   assert.equal(session.guide, 'https://create.elemusiclabs.com/midi-stems');
-  assert.deepEqual(session.options, {stem_session:true, save_to_song_workspace:true, wait_for_screening:false});
+  assert.deepEqual(session.options, {midi_requested:true, stem_session:true, save_to_song_workspace:true, wait_for_screening:false});
   assert.deepEqual(session.parts, ['melody', 'counter', 'chords', 'bass', 'drums']);
   assert.equal(session.workspaceField, 'workspace_url');
-  for (const file of ['README.md', 'GEMINI.md', 'skills/elemusic-studio/SKILL.md']) {
+  for (const file of guides) {
     const guide = read(file);
     for (const text of [session.guide, session.tool, session.workspaceField, 'poll_after_seconds', 'WAV stems']) {
       assert.ok(guide.includes(text), file+' missing '+text);
@@ -49,6 +50,58 @@ test('registry, installer listings and guides surface the saved MIDI and WAV wor
     }
   }
 });
+test('catalog audio keeps one ordered album and one approved total across hosts', () => {
+  const cap = json('reference/capabilities.json');
+  const {hostedAudio: audio, catalogAudio: catalog} = cap;
+  assert.equal(audio.defaultForCreation, true);
+  assert.equal(audio.automatic_polling, false);
+  assert.deepEqual([audio.trackTool, audio.albumTool], ['elemusic_create_track', 'elemusic_create_album']);
+  assert.deepEqual([audio.minTracks, audio.maxTracks], [2, 16]);
+  assert.equal(catalog.searchTool, 'elemusic_search_public_domain_songs');
+  assert.ok(cap.readOnlyTools.includes(catalog.searchTool));
+  assert.deepEqual(catalog.trackOptions, {lane:'midi_studio', model:'eleSheet', takes:1, voice:'instrumental'});
+  assert.deepEqual(catalog.albumOptions, {catalog_performance:true, model:'eleSheet', takes_per_track:1});
+  assert.deepEqual(catalog.editionFields, {edition_id:'catalog_edition_id', revision:'catalog_revision'});
+  assert.equal(catalog.availabilityField, 'hosted_audio_available');
+  assert.match(catalog.editionSelection, /Omit catalog_form for the longest reviewed/);
+  assert.match(catalog.albumSelection, /one elemusic_create_album.*ordered.*rights_confirmed=true/);
+  for (const file of guides) {
+    const guide = read(file);
+    const tokens = [audio.trackTool, audio.albumTool, catalog.searchTool, catalog.availabilityField,
+      ...Object.values(catalog.editionFields), 'catalog_performance=true', 'model="eleSheet"', 'takes_per_track=1',
+      'longest reviewed', 'catalog_form="single"', '2 to 16', 'ordered', 'one total credit cost', 'quote_id',
+      'elemusic_get_album', 'Do not poll'];
+    for (const token of tokens) assert.ok(guide.includes(token), file+' missing '+token);
+    assert.match(guide, /Never split (an|the) album/i, file);
+    assert.match(guide, /rights_confirmed=true[\s\S]*one total credit cost[\s\S]*quote_id[\s\S]*confirm_credit_spend=true/, file);
+  }
+});
+
+test('MIDI requires an explicit choice, including for historical arrangements', () => {
+  const cap = json('reference/capabilities.json');
+  assert.equal(cap.catalogMidi.tool, 'elemusic_arrange_public_domain_song');
+  assert.deepEqual(cap.catalogMidi.options, {midi_requested:true});
+  assert.match(cap.hostedAudio.unavailable, /Never substitute MIDI, local synthesis/);
+  for (const file of guides) {
+    const guide = read(file);
+    assert.ok(guide.indexOf('hosted audio') < guide.indexOf(cap.catalogMidi.tool), file);
+    assert.match(guide, /[Nn]ever substitute MIDI, local synthesis/, file);
+    assert.match(guide, /midi_requested=true` only (for an explicit|when the musician explicitly)/, file);
+    assert.ok(guide.includes(cap.catalogMidi.tool), file);
+    assert.match(guide, /Only during MIDI screening,.*poll_after_seconds/, file);
+  }
+});
+
+test('account changes require reconnecting and a new quote', () => {
+  const cap = json('reference/capabilities.json');
+  assert.equal(cap.account.tool, 'elemusic_account_status');
+  for (const guide of [...guides.map(read), cap.account.switch]) {
+    for (const token of ['disconnect', 'reconnect', 'use another account', 'new quote']) {
+      assert.ok(guide.toLowerCase().includes(token), 'missing '+token);
+    }
+  }
+});
+
 test('each client reads its own configuration format', () => {
   assert.deepEqual(json('examples/vscode/mcp.json'), {servers:{elemusic:{type:'http',url}}});
   assert.equal(json('examples/cursor/mcp.json').mcpServers.elemusic.url,url);
@@ -84,7 +137,7 @@ test('documented tools and interactive resources match the standard account refe
   assert.ok(cap.fullTools.includes('elemusic_arrange_public_domain_song'));
   assert.ok(cap.readOnlyTools.every(t => cap.fullTools.includes(t)));
   assert.equal(cap.resources.filter(r => r.startsWith('ui://')).length,3);
-  for (const file of ['README.md','GEMINI.md','skills/elemusic-studio/SKILL.md']) {
+  for (const file of guides) {
     const s = read(file);
     for (const t of s.match(/\belemusic_[a-z_]+\b/g) || []) assert.ok(cap.fullTools.includes(t),file+' names unknown tool '+t);
     for (const r of s.match(/ui:\/\/elemusic\/[\w-]+/g) || []) assert.ok(cap.resources.includes(r),file+' names unknown resource '+r);
@@ -106,7 +159,7 @@ test('connector customers can go straight to Create and discover eleSheet', () =
   const text = read('README.md');
   assert.match(text, /eleMusic Create is live/);
   assert.match(text, /https:\/\/create\.elemusiclabs\.com\/login/);
-  for (const file of ['README.md', 'GEMINI.md', 'skills/elemusic-studio/SKILL.md', 'reference/capabilities.json']) {
+  for (const file of [...guides, 'reference/capabilities.json']) {
     assert.match(read(file), /eleSheet/, file);
     assert.doesNotMatch(read(file), /waitlist|invite only|yue2/i, file);
   }

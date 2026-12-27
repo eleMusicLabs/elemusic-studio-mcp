@@ -1,7 +1,7 @@
 {
   "name": "elemusic-studio",
   "version": "1.4.1",
-  "description": "Turn a prompt into five editable MIDI parts and synced WAV stems with eleMusic Create. Compose songs and albums, arrange your own music, transcribe MP3s to sheet music, and make ringtones or cover art.",
+  "description": "Make hosted songs and albums in eleMusic Create. Arrange your music or verified public domain tunes, transcribe MP3s, create ringtones and artwork or request editable MIDI and synced WAV stems.",
   "author": {
     "name": "eleMusic Inc.",
     "url": "https://elemusiclabs.com"

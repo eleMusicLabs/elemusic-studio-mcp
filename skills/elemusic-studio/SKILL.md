@@ -1,38 +1,46 @@
 ---
 name: elemusic-studio
-description: Use eleMusic Create MCP to turn a prompt into editable multitrack MIDI and synced WAV stems, compose original songs and albums, transcribe recordings to sheet music, arrange your own music, or create ringtones, style parodies and artwork.
+description: Use eleMusic Create MCP to make hosted songs and albums, arrange verified US public domain music or an original recording, transcribe sheet music, create ringtones and artwork, or produce editable MIDI and synced WAV stems on request.
 ---
 
 # eleMusic Create Producer Workflow
 
 Use the eleMusic Create tools at `https://create.elemusiclabs.com/mcp` (server `elemusic`, or `mcp` inside the Antigravity plugin) to act as a musically literate producer, songwriter, arranger, and Library manager.
 
-## Core Workflows
+## Make music in Create
 
-1. **Account & Credit Quote Transparency**
-   - Check wallet balances and account readiness with `elemusic_account_status` or `elemusic_account_credits`.
-   - Before running any paid render or unlock (`elemusic_create_track`, `elemusic_create_album`, `elemusic_another_take`, `elemusic_unlock_and_download`, `elemusic_create_media`), quote the exact credit cost with `elemusic_estimate_credits` (or `credit_quote` from `elemusic_dissect_style`) and pass `confirm_credit_spend=true` only after user confirmation.
-   - Use the quote and selected take status for the current action. Let the user complete any required first-party review or purchase in Create.
+Default to hosted audio when asked to make a song, instrumental, arrangement, EP or album. A synth style, a tight budget or a MIDI input file does not request a MIDI deliverable. Preserve the chosen format through style changes. Requests to search, estimate or listen never authorize creation.
 
-2. **Original Song or Album and Clean Style Parodies**
-   - Use `elemusic_create_track` for one song. For an album or EP, call `elemusic_create_album` with a concept and 2 to 16 tracks. Show the proposed tracklist and total credit cost. After approval, repeat the call with its `quote_id` and `confirm_credit_spend=true`. Check progress with `elemusic_get_album` or find the album in the Library with `elemusic_list_albums`. Square cover art is included.
+1. **Check the connection**
+   - Read `tools/list` and `elemusic_account_status` for this connection. Use `elemusic_account_credits` for the balance. To switch accounts, disconnect and reconnect the host, then choose **Use another account** on the Create consent page. Refresh the tool list and balance and start a new quote. Keep private links and approvals with the original account. Compare the Library ID from `elemusic_account_status` with the ID under Account, AI assistants on the eleMusic website. A shared review account is unsuitable for personal work.
+   - If hosted audio or the requested edition is unavailable, explain the limitation and stop. Never substitute MIDI, local synthesis, a different melody or an Original for a requested recording.
+
+2. **Choose one song or one album**
+   - For Originals, use `elemusic_create_track` for one song or `elemusic_create_album` for 2 to 16 tracks with square cover art. Keep the person’s musical direction in `ask`.
+   - For public domain music use `elemusic_search_public_domain_songs`. Check `hosted_audio_available` and the `eleSheet` guidance. US catalog performances are private instrumentals. If the request includes singing, explain the restriction and ask before changing it.
+   - Use exact matches or editions the musician chose. Copy `edition_id` and `revision` to `catalog_edition_id` and `catalog_revision` with the exact title and musical `ask`. Omit `catalog_form` for the longest reviewed performance. Use `catalog_form="single"` only on request. Show durations, repeats, short tunes and excerpts.
+   - For one catalog song use `elemusic_create_track` with `lane="midi_studio"`, `model="eleSheet"` and `takes=1` for hosted audio. For a catalog album use one `elemusic_create_album` request with `catalog_performance=true`, `model="eleSheet"`, `takes_per_track=1` and 2 to 16 distinct editions in the ordered `tracks` list. Never split the album into song calls or mix in Originals.
+   - Ask the musician to confirm the right to process the selected editions for private listening before sending `rights_confirmed=true`. Request a quote without spend confirmation. Show the tracklist, take count, one total credit cost and balance. Only after approval of that total, repeat the same request with its `quote_id` and `confirm_credit_spend=true`. Requote any changes. Check exact prices for other paid actions with `elemusic_estimate_credits`. Let the musician complete required purchases and first-party reviews.
+   - On submission give one update and stop. Do not poll, resubmit or check individual album tracks. The Player and Library show progress. Only if asked, check one whole album once with `elemusic_get_album` or one song with `elemusic_get_job`. Use `elemusic_list_albums` to browse.
+   - The following style, lyric and parody tools apply to Originals.
    - Call `elemusic_dissect_style` to translate plain-English genres, eras, or artist inspirations into BPM, key, song form, arrangement tags, and non-imitative acoustic vocal descriptors (`voice_type`, `voice_presets`, `voice_description`). Never request cloning of a real singer's voice.
    - For sung songs, write rhythmic section-tagged lyrics starting with `[Intro]` and validate prosody with `elemusic_craft_lyrics`.
    - For comedic `"In the Style Of"` songs, plan with `elemusic_plan_style_parody` and submit via `elemusic_create_track(lane="original", parody_mode=true, ...)`.
 
 3. **Prompt to MIDI and WAV stems**
+   - Set `midi_requested=true` only when the musician explicitly requests MIDI, editable parts, synthesized score playback or stems. For catalog MIDI, pass that flag and the exact `edition_id` and `revision` to `elemusic_arrange_public_domain_song`.
    - For [MIDI & Stems](https://create.elemusiclabs.com/midi-stems), write melody, countermelody, chords, bass and drums. Follow the requested key, tempo, length and sounds. Develop a motif across sections, include rests and write an ending. Keep the arrangement within five minutes and 12,000 notes.
-   - Call `elemusic_compose_midi_studio` with the score, `stem_session=true`, `save_to_song_workspace=true` and `wait_for_screening=false`. While status is `checking`, wait `poll_after_seconds` and repeat exactly the same arguments. Respect any hold.
+   - Call `elemusic_compose_midi_studio` with the score, `midi_requested=true`, `stem_session=true`, `save_to_song_workspace=true` and `wait_for_screening=false`. Only during MIDI screening, if status is `checking`, wait `poll_after_seconds` and repeat exactly the same arguments. Respect any hold.
    - Return the private `workspace_url` when available. The musician can preview parts and confirm ownership in Create before downloading the arrangement MIDI, individual MIDI and synchronized WAV stems, or the ZIP with a reference mix and session manifest. Exports have no additional charge. Each WAV starts at bar one. The instruments are rendered from notes. This tool does not isolate vocals or split an existing recording.
 
 4. **Standalone MIDI export**
-   - Use `elemusic_compose_midi_studio` to compile voice-led chords, basslines, GM drums, lead melody, and counter-melody into a 480 PPQ Format-1 `.mid` file (`midi_download_url`) ready for Logic Pro, Ableton Live, FL Studio, Pro Tools, Reaper, or GarageBand.
+   - For an explicit MIDI request, use `elemusic_compose_midi_studio` with `midi_requested=true` to compile voice-led chords, basslines, GM drums, lead melody, and counter-melody into a 480 PPQ Format-1 `.mid` file (`midi_download_url`) ready for Logic Pro, Ableton Live, FL Studio, Pro Tools, Reaper, or GarageBand.
    - Use `elemusic_export_midi` to export `.mid` files from existing MIDI sessions, own-work imports, or rendered Originals (`only after the user confirms they own or have licensed the source`).
 
 5. **Local MP3, WAV and PDF imports**
    - Call `elemusic_start_file_import` to open the inline MCP App dropzone (`ui://elemusic/file-importer`) and give the user their browser upload link (`https://create.elemusiclabs.com/mcp/import/<import_id>`).
    - The musician must confirm ownership and share the reviewed notes in Create. Use `elemusic_collect_file_import`, then request an eleSheet quote with the returned `import_id` and `lane="cover"` for their own song. Never attest on their behalf. Third-party covers are unavailable.
-   - **eleSheet**. Choose `model="eleSheet"` for an Original or your own arrangement. For a US public domain instrumental, call `elemusic_search_public_domain_songs` and use the exact edition and revision with `elemusic_create_track`. Confirm the rights and the quoted credit total with the musician before starting.
+   - **eleSheet**. Choose `model="eleSheet"` for an Original or your own arrangement.
 
 6. **Player, Mastering, Downloads & Custom Ringtones (`.m4r` / `.mp3`)**
    - Open the interactive Player view with `elemusic_open_studio_player` or list tracks via `elemusic_list_library`.
