@@ -1,5 +1,14 @@
 {
-  "description": "Standard US account with public domain catalog and artwork access, without Rehearsal Studio. Use eleSheet for Originals, your own arrangements and verified US catalog editions. Third-party covers are unavailable. Check tools/list and resources/list for each connection.",
+  "description": "Standard US account with public domain catalog and artwork access, without Rehearsal Studio. Use eleSheet for Originals, your own arrangements and verified US catalog editions. Third-party covers are unavailable in self-service creation. Check tools/list and resources/list for each connection.",
+  "customCoverReferral": {
+    "tool": "elemusic_custom_cover_form",
+    "scope": "studio:read",
+    "requiresListing": true,
+    "emailFallback": "mailto:hello@elemusiclabs.com",
+    "input": {},
+    "service": "https://elemusiclabs.com/custom-covers/",
+    "description": "Only for someone asking how to commission a cover, personalized comedy song or parody for public release. Returns the separate US web form when intake is open. Free inquiry, individual quote, invoice only after the team checks approval. No creation, payment or submission in chat."
+  },
   "readOnlyScope": [
     "studio:read"
   ],

@@ -7,6 +7,10 @@ description: Use eleMusic Create MCP to make hosted songs and albums, arrange ve
 
 Use the eleMusic Create tools at `https://create.elemusiclabs.com/mcp` (server `elemusic`, or `mcp` inside the Antigravity plugin) to act as a musically literate producer, songwriter, arranger, and Library manager.
 
+## Custom covers and comedy songs for public release
+
+For a question about commissioning a custom cover, personalized comedy song or parody, check `tools/list`. Only if listed, use `elemusic_custom_cover_form` with empty arguments and share the returned link. This is a separate US service for a public eleMusic release. Inquiries are free. The customer submits details directly. Our team reviews each request, provides an individual quote and verifies approval of the quote and public release before sending an invoice. The confirmation email copies hello@elemusiclabs.com. Replies go to the team. Never promise new lyrics to a protected hit. The team can suggest an original song or a verified public-domain tune. Never collect lyrics, files or a brief for this service in chat. Never claim a request was placed or route it to self-service creation. If the tool is absent, explain that the form is unavailable on this connection. Offer [email](mailto:hello@elemusiclabs.com) as a fallback. Never send a request on the person’s behalf or promise a release date or platform.
+
 ## Make music in Create
 
 Default to hosted audio when asked to make a song, instrumental, arrangement, EP or album. A synth style, a tight budget or a MIDI input file does not request a MIDI deliverable. Preserve the chosen format through style changes. Requests to search, estimate or listen never authorize creation.
@@ -46,7 +50,7 @@ Default to hosted audio when asked to make a song, instrumental, arrangement, EP
 
 5. **Local MP3, WAV and PDF imports**
    - Call `elemusic_start_file_import` to open the inline MCP App dropzone (`ui://elemusic/file-importer`) and give the user their browser upload link (`https://create.elemusiclabs.com/mcp/import/<import_id>`).
-   - The musician must confirm ownership and share the reviewed notes in Create. Use `elemusic_collect_file_import`, then request an eleSheet quote with the returned `import_id` and `lane="cover"` for their own song. Never attest on their behalf. Third-party covers are unavailable.
+   - The musician must confirm ownership and share the reviewed notes in Create. Use `elemusic_collect_file_import`, then request an eleSheet quote with the returned `import_id` and `lane="cover"` for their own song. Never attest on their behalf. Third-party covers are unavailable in self-service creation.
    - **eleSheet**. Choose `model="eleSheet"` for an Original or your own arrangement.
 
 6. **Player, Mastering, Downloads & Custom Ringtones (`.m4r` / `.mp3`)**

@@ -214,7 +214,7 @@ test('Antigravity keeps qualified tool names within its 64-character limit', () 
   const [server] = Object.keys(json('mcp_config.json').mcpServers);
   const prefix = `mcp_${plugin.name}_${server}_`;
   // Extra names cover gated, app-only and compatibility tools outside the standard grant.
-  const names = [...json('reference/capabilities.json').fullTools,
+  const names = [...json('reference/capabilities.json').fullTools, json('reference/capabilities.json').customCoverReferral.tool,
     'elemusic_app_submit_symbolic', 'elemusic_breakdown_audio', 'elemusic_export_practice_mix',
     'elemusic_master_take', 'elemusic_plan_music_video', 'elemusic_prepare_local_import_handoff',
     'elemusic_reroll_music_video_shot', 'elemusic_set_media_settings'];
@@ -237,7 +237,7 @@ test('documented tools and interactive resources match the standard account refe
   assert.equal(cap.resources.filter(r => r.startsWith('ui://')).length,3);
   for (const file of guides) {
     const s = read(file);
-    for (const t of s.match(/\belemusic_[a-z_]+\b/g) || []) assert.ok(cap.fullTools.includes(t),file+' names unknown tool '+t);
+    for (const t of s.match(/\belemusic_[a-z_]+\b/g) || []) assert.ok(cap.fullTools.includes(t) || t === cap.customCoverReferral.tool,file+' names unknown tool '+t);
     for (const r of s.match(/ui:\/\/elemusic\/[\w-]+/g) || []) assert.ok(cap.resources.includes(r),file+' names unknown resource '+r);
     assert.ok(!s.includes('com.elemusiclabs.studio/mcp'));
   }
@@ -288,4 +288,24 @@ test('README install links carry only the public Create endpoint and client meta
   }
   assert.doesNotMatch(doc, /Glama.?Verified|Verified_Connector|cursor:\/\//i);
   assert.ok(doc.includes('Save a second MIDI & Stems version'));
+});
+
+test('custom cover referrals are link-only and outside the default tool set', () => {
+  const {customCoverReferral: ref, fullTools, readOnlyTools} = json('reference/capabilities.json');
+  assert.equal(ref.tool, 'elemusic_custom_cover_form');
+  assert.equal(ref.scope, 'studio:read');
+  assert.equal(ref.requiresListing, true);
+  assert.equal(ref.emailFallback, 'mailto:hello@elemusiclabs.com');
+  assert.deepEqual(ref.input, {});
+  assert.ok(![...fullTools, ...readOnlyTools].includes(ref.tool));
+  for (const file of guides) {
+    const text = read(file);
+    assert.ok(text.includes(ref.tool) && text.includes('tools/list'), file);
+    assert.ok(text.includes(ref.emailFallback) && text.includes('individual quote'), file);
+    assert.match(text, /invoice/i);
+    assert.match(text, /Replies go to the team/);
+    assert.doesNotMatch(text, /quoted credits|approves any credit charge|900 credits/i);
+    assert.match(text, /public (?:eleMusic )?release/i);
+  }
+  assert.ok(read('README.md').includes(ref.service));
 });
