@@ -1,0 +1,17 @@
+{
+  "name": "elemusic-studio",
+  "displayName": "eleMusic Create",
+  "version": "1.4.4",
+  "description": "Plan original songs, albums and bulk catalogs with vocals or instrumentals. Arrange eligible public domain music and export editable MIDI and synced WAV stems. Review credit quotes before paid work.",
+  "author": {
+    "name": "eleMusic Inc.",
+    "email": "hello@elemusiclabs.com"
+  },
+  "homepage": "https://create.elemusiclabs.com/mcp-setup",
+  "repository": "https://github.com/eleMusicLabs/elemusic-studio-mcp",
+  "license": "MIT",
+  "logo": "assets/logo.svg",
+  "keywords": ["music", "soundtrack", "vocals", "midi", "wav-stems", "sheet-music", "mcp"],
+  "skills": "./skills/",
+  "mcpServers": "./examples/cursor/mcp.json"
+}
