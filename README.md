@@ -255,6 +255,16 @@ These are the tools in the [bundled US catalog and artwork reference](https://gi
 - `elemusic_account_credits` - Read the credit balance and current rates.
 - `elemusic_estimate_credits` - Estimate the cost of a proposed action and the remaining balance.
 
+### Bulk catalogs and downloads
+
+The [current tool inventory on GitHub](https://github.com/eleMusicLabs/elemusic-studio-mcp/blob/main/reference/capabilities.json) lists these tools separately from the snapshot above. Use each tool only if it appears in `tools/list` for your connection. You may be able to plan and check a catalog without download access.
+
+- `elemusic_create_bulk_catalog` - Plan 2 to 500 distinct Originals for free. Start recording only after approval of the quoted total. (`studio:create`)
+- `elemusic_get_bulk_catalog` - List saved catalogs or check progress once for a specific `catalog_id`. (`studio:read`)
+- `elemusic_download_all` - Quote eligible Original MP3 exports. Get separate approval for any unlocks, even at zero cost. Open the returned ZIP link while signed in to Create. (`studio:download`)
+
+For one catalog, pass its `catalog_id` on every download request. Omit it only when the musician explicitly requests the whole Library. If the download tool is missing, use [Bulk catalogs in the Create Library](https://create.elemusiclabs.com/#library) with the same account.
+
 ### Local imports and downloads
 
 Compatible clients can render the file importer, MIDI Studio and player inline. Other clients can use the browser link returned by the tool.

@@ -114,6 +114,28 @@
     "progress": "Give one update and stop. The Player and Library show progress. Only if asked, use elemusic_get_album once for an album or elemusic_get_job once for a song.",
     "unavailable": "Explain the limitation and stop. Never substitute MIDI, local synthesis, a different song or an Original."
   },
+  "bulkCatalog": {
+    "requiresListing": true,
+    "availability": "Use each tool only if it appears in tools/list for your connection. You may be able to plan and check a catalog without download access.",
+    "tools": [
+      {
+        "tool": "elemusic_create_bulk_catalog",
+        "scope": "studio:create",
+        "description": "Plan 2 to 500 distinct Originals for free. Start recording only after approval of the quoted total."
+      },
+      {
+        "tool": "elemusic_get_bulk_catalog",
+        "scope": "studio:read",
+        "description": "List saved catalogs or check progress once for a specific catalog_id."
+      },
+      {
+        "tool": "elemusic_download_all",
+        "scope": "studio:download",
+        "description": "Quote eligible Original MP3 exports. Get separate approval for any unlocks, even at zero cost. Open the returned ZIP link while signed in to Create."
+      }
+    ],
+    "selection": "For one catalog, pass its catalog_id on every download request. Omit it only when the musician explicitly requests the whole Library."
+  },
   "catalogAudio": {
     "searchTool": "elemusic_search_public_domain_songs",
     "availabilityField": "hosted_audio_available",

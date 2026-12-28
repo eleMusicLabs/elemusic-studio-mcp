@@ -5,6 +5,7 @@ const read = name => readFileSync(new URL('../'+name, import.meta.url), 'utf8');
 const json = name => JSON.parse(read(name));
 const url = 'https://create.elemusiclabs.com/mcp';
 const guides = ['README.md', 'GEMINI.md', 'skills/elemusic-studio/SKILL.md'];
+const documentedTools = cap => [...cap.fullTools, cap.customCoverReferral.tool, ...cap.bulkCatalog.tools.map(t => t.tool)];
 test('release metadata, registry identity and existing host match', () => {
   const pkg = json('package.json');
   assert.equal(pkg.name, '@elemusic/mcp');
@@ -214,7 +215,7 @@ test('Antigravity keeps qualified tool names within its 64-character limit', () 
   const [server] = Object.keys(json('mcp_config.json').mcpServers);
   const prefix = `mcp_${plugin.name}_${server}_`;
   // Extra names cover gated, app-only and compatibility tools outside the standard grant.
-  const names = [...json('reference/capabilities.json').fullTools, json('reference/capabilities.json').customCoverReferral.tool,
+  const names = [...documentedTools(json('reference/capabilities.json')),
     'elemusic_app_submit_symbolic', 'elemusic_breakdown_audio', 'elemusic_export_practice_mix',
     'elemusic_master_take', 'elemusic_plan_music_video', 'elemusic_prepare_local_import_handoff',
     'elemusic_reroll_music_video_shot', 'elemusic_set_media_settings'];
@@ -230,17 +231,40 @@ test('documented tools and interactive resources match the standard account refe
   assert.equal(cap.fullTools.length,37);
   assert.ok(read('README.md').includes(cap.readOnlyTools.length+' read-only tools and '+cap.fullTools.length+' with all seven scopes'));
   assert.equal(new Set(cap.readOnlyTools).size,18);
+  assert.equal(cap.readOnlyTools.length,18);
   assert.ok(!cap.fullTools.includes('elemusic_app_submit_symbolic'));
   assert.ok(cap.readOnlyTools.includes('elemusic_search_public_domain_songs'));
   assert.ok(cap.fullTools.includes('elemusic_arrange_public_domain_song'));
   assert.ok(cap.readOnlyTools.every(t => cap.fullTools.includes(t)));
   assert.equal(cap.resources.filter(r => r.startsWith('ui://')).length,3);
+  const known = new Set(documentedTools(cap));
   for (const file of guides) {
     const s = read(file);
-    for (const t of s.match(/\belemusic_[a-z_]+\b/g) || []) assert.ok(cap.fullTools.includes(t) || t === cap.customCoverReferral.tool,file+' names unknown tool '+t);
+    for (const t of s.match(/\belemusic_[a-z_]+\b/g) || []) assert.ok(known.has(t),file+' names unknown tool '+t);
     for (const r of s.match(/ui:\/\/elemusic\/[\w-]+/g) || []) assert.ok(cap.resources.includes(r),file+' names unknown resource '+r);
     assert.ok(!s.includes('com.elemusiclabs.studio/mcp'));
   }
+});
+test('bulk tools are conditional and keep generation and download approvals separate', () => {
+  const {bulkCatalog: bulk, fullTools, readOnlyTools} = json('reference/capabilities.json');
+  assert.equal(bulk.requiresListing, true);
+  assert.deepEqual(bulk.tools.map(({tool, scope}) => [tool, scope]), [
+    ['elemusic_create_bulk_catalog', 'studio:create'],
+    ['elemusic_get_bulk_catalog', 'studio:read'],
+    ['elemusic_download_all', 'studio:download'],
+  ]);
+  const section = read('README.md').replaceAll('`', '').split(/^### /m).find(part => part.startsWith('Bulk catalogs and downloads\n'));
+  assert.ok(section, 'README missing conditional Bulk tools');
+  assert.ok(section.includes('https://github.com/eleMusicLabs/elemusic-studio-mcp/blob/main/reference/capabilities.json'));
+  assert.match(bulk.availability, /only if it appears in tools\/list/);
+  assert.match(bulk.selection, /catalog_id on every download request.*explicitly requests the whole Library/);
+  for (const rule of [bulk.availability, bulk.selection]) assert.ok(section.includes(rule));
+  for (const {tool, scope, description} of bulk.tools) {
+    assert.ok(!fullTools.includes(tool) && !readOnlyTools.includes(tool), tool);
+    assert.ok(section.includes(`- ${tool} - ${description} (${scope})`), tool);
+  }
+  assert.match(bulk.tools[0].description, /2 to 500.*only after approval of the quoted total/);
+  assert.match(bulk.tools[2].description, /separate approval.*unlocks.*zero cost.*ZIP link.*signed in/);
 });
 test('portable plugin declares the same OAuth endpoints and plugin roots', () => {
  const server = json('mcp.json').mcpServers.elemusic;
