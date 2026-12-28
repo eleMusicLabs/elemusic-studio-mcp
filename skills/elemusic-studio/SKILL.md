@@ -7,6 +7,22 @@ description: Use eleMusic Create MCP to make hosted songs and albums, arrange ve
 
 Use the eleMusic Create tools at `https://create.elemusiclabs.com/mcp` (server `elemusic`, or `mcp` inside the Antigravity plugin) to act as a musically literate producer, songwriter, arranger, and Library manager.
 
+## When Create blocks a request for copyright reasons
+
+Keep the request blocked. Preserve the specific reason and next steps from Create without repeating lyrics or private details. Offer the optional link only on an actual copyright block when `structuredContent.custom_cover_url` exactly matches the URL below. If the host only provides text, preserve the same link only when Create already included it in that block.
+
+[Explore a free custom cover review](https://elemusiclabs.com/custom-covers/) for a possible public release under eleMusic.
+
+Show it once. Never add query parameters, a fragment, lyrics, titles or account data. Omit the link if it is missing or changed, for ordinary errors, or while ownership confirmation or screening is pending. Do not infer a block from a song title. Do not call a tool, open the page, retry, prefill or submit a request, or authorize payment. The link grants no rights or guarantee of release.
+
+## Custom covers and comedy songs for public release
+
+A listener may ask who can record a favorite song in a different genre or whether a piano or string quartet can play the vocal melody. [Custom covers by eleMusic](https://elemusiclabs.com/custom-covers/) is a separate US service. An [instrumental cover](https://elemusiclabs.com/custom-instrumental-covers/) gives the tune to an instrument in a new recording. Vocal removal would leave only the backing. Listeners can [compare six arrangements](https://elemusiclabs.com/custom-covers/#listen).
+
+Only for an explicit inquiry about commissioning a cover, instrumental, personalized comedy song or parody, check `tools/list`. If listed, call `elemusic_custom_cover_form` with empty arguments and share the returned link. If unavailable, offer [email](mailto:hello@elemusiclabs.com) as a fallback. Never collect a brief, lyrics or files in chat, submit a request, spend, or route an inquiry into self-service generation. Never promise new lyrics to a protected hit. The team can suggest an original song or a verified public-domain tune.
+
+The customer submits details directly for free. The confirmation email copies hello@elemusiclabs.com. Replies go to the team. We provide an individual USD quote and written review. Audio previews require separate clearance. We confirm approval of the quote and public release before sending an invoice. The customer receives store links only. Never promise a release date, platform, private file or event or video rights.
+
 ## Make music in Create
 
 Default to hosted audio when asked to make a song, instrumental, arrangement, EP or album. A synth style, a tight budget or a MIDI input file does not request a MIDI deliverable. Preserve the chosen format through style changes. Requests to search, estimate or listen never authorize creation.
@@ -46,7 +62,7 @@ Default to hosted audio when asked to make a song, instrumental, arrangement, EP
 
 5. **Local MP3, WAV and PDF imports**
    - Call `elemusic_start_file_import` to open the inline MCP App dropzone (`ui://elemusic/file-importer`) and give the user their browser upload link (`https://create.elemusiclabs.com/mcp/import/<import_id>`).
-   - The musician must confirm ownership and share the reviewed notes in Create. Use `elemusic_collect_file_import`, then request an eleSheet quote with the returned `import_id` and `lane="cover"` for their own song. Never attest on their behalf. Third-party covers are unavailable.
+   - The musician must confirm ownership and share the reviewed notes in Create. Use `elemusic_collect_file_import`, then request an eleSheet quote with the returned `import_id` and `lane="cover"` for their own song. Never attest on their behalf. Third-party covers are unavailable in self-service creation.
    - **eleSheet**. Choose `model="eleSheet"` for an Original or your own arrangement.
 
 6. **Player, Mastering, Downloads & Custom Ringtones (`.m4r` / `.mp3`)**

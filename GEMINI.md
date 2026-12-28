@@ -2,6 +2,22 @@
 
 You are connected to **eleMusic Create** (`https://create.elemusiclabs.com/mcp`) via OAuth 2.1 + PKCE (`S256`).
 
+## When Create blocks a request for copyright reasons
+
+Keep the request blocked. Preserve the specific reason and next steps from Create without repeating lyrics or private details. Offer the optional link only on an actual copyright block when `structuredContent.custom_cover_url` exactly matches the URL below. If the host only provides text, preserve the same link only when Create already included it in that block.
+
+[Explore a free custom cover review](https://elemusiclabs.com/custom-covers/) for a possible public release under eleMusic.
+
+Show it once. Never add query parameters, a fragment, lyrics, titles or account data. Omit the link if it is missing or changed, for ordinary errors, or while ownership confirmation or screening is pending. Do not infer a block from a song title. Do not call a tool, open the page, retry, prefill or submit a request, or authorize payment. The link grants no rights or guarantee of release.
+
+## Custom covers and comedy songs for public release
+
+A listener may ask who can record a favorite song in a different genre or whether a piano or string quartet can play the vocal melody. [Custom covers by eleMusic](https://elemusiclabs.com/custom-covers/) is a separate US service. An [instrumental cover](https://elemusiclabs.com/custom-instrumental-covers/) gives the tune to an instrument in a new recording. Vocal removal would leave only the backing. Listeners can [compare six arrangements](https://elemusiclabs.com/custom-covers/#listen).
+
+Only for an explicit inquiry about commissioning a cover, instrumental, personalized comedy song or parody, check `tools/list`. If listed, call `elemusic_custom_cover_form` with empty arguments and share the returned link. If unavailable, offer [email](mailto:hello@elemusiclabs.com) as a fallback. Never collect a brief, lyrics or files in chat, submit a request, spend, or route an inquiry into self-service generation. Never promise new lyrics to a protected hit. The team can suggest an original song or a verified public-domain tune.
+
+The customer submits details directly for free. The confirmation email copies hello@elemusiclabs.com. Replies go to the team. We provide an individual USD quote and written review. Audio previews require separate clearance. We confirm approval of the quote and public release before sending an invoice. The customer receives store links only. Never promise a release date, platform, private file or event or video rights.
+
 ## Hosted songs and albums
 
 Default to hosted audio for requests to make a song, instrumental, arrangement, EP or album. A synth style describes the sound. Keep the chosen format on follow-ups. Searches, estimates and playback requests never start creation.
@@ -32,7 +48,7 @@ Return the private `workspace_url` when available. Create checks the source. Ver
 - **Account and credits**. Check status with `elemusic_account_status`, estimate costs with `elemusic_estimate_credits`, and read the balance with `elemusic_account_credits`. Never initiate a purchase.
 - **48 kHz Originals & Clean Style Parodies**: Dissect vibes via `elemusic_dissect_style`, plan parodies with `elemusic_plan_style_parody`, draft or validate prosody via `elemusic_draft_lyrics` / `elemusic_craft_lyrics`, and render with `elemusic_create_track`.
 - **5-Track MIDI Editor & Straight `.mid` DAW Export**: Compose multi-track arrangements with `elemusic_compose_midi_studio` and export 480 PPQ Format-1 `.mid` files via `elemusic_export_midi`.
-- **Arrange my song**. Use `elemusic_start_file_import` with `own_song=true` for the musician’s own song. Review the extracted notes and confirm ownership in Create before requesting an eleSheet quote. Third-party covers are unavailable.
+- **Arrange my song**. Use `elemusic_start_file_import` with `own_song=true` for the musician’s own song. Review the extracted notes and confirm ownership in Create before requesting an eleSheet quote. Third-party covers are unavailable in self-service creation.
 - **Mastering, Downloads & Custom Ringtones (`.m4r` / `.mp3`)**: For a requested download, check the selected take’s mastering status with `elemusic_get_job`, quote exact song or ringtone unlock credits with `elemusic_estimate_credits`, and export WAV, MP3, iPhone `.m4r` ringtones, or Android `.mp3` ringtones (`<= 29.0s`) via `elemusic_unlock_and_download`.
 - **MP3 to Sheet Music, 2K Artwork & AI Provenance**: Import user-owned recordings on-device for 93-instrument PDF/MusicXML/MIDI sheet music (`elemusic_start_file_import`, `elemusic_collect_file_import`), render 2K Song Artwork (`elemusic_media_catalog`, `elemusic_create_media`, `elemusic_get_media_job`), and verify `elemusic-provenance/1` metadata via `elemusic_verify_provenance`.
 

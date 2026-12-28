@@ -93,6 +93,24 @@ Yes. If your AI assistant can read MIDI attachments, share a riff you own and as
 
 Listen to each part in Create. After any required rights checks, download the editable MIDI, five synchronized 48 kHz, 24-bit stereo WAV stems and a reference mix. The assistant writes the arrangement. Create plays the notes with sampled and synthesized instruments. All five stems start together, ready to line up in your DAW.
 
+## What if Create blocks a song for copyright reasons?
+
+The request stays blocked. Follow the guidance in the result for that specific song. When free reviews are available, the result may also offer an optional link to [explore a free custom cover review](https://elemusiclabs.com/custom-covers/) for a possible public release under eleMusic. Nothing is sent or billed by this suggestion. A review grants no rights and does not guarantee a release.
+
+For clients, display the link once only on a copyright block when `structuredContent.custom_cover_url` is exactly `https://elemusiclabs.com/custom-covers/`. The same link appears in the text response for clients without structured results. Keep the original reason and instructions. Never attach a prompt, lyrics, identifiers or query parameters, or open the page or call a tool automatically. Omit this option if the result has no valid link.
+
+## Who can record my favorite song in a different genre?
+
+[Custom covers by eleMusic](https://elemusiclabs.com/custom-covers/) is a separate U.S. service. Ask for a pop anthem played by a swing trio or a dance track with fingerpicked guitar. [Compare one melody in six arrangements](https://elemusiclabs.com/custom-covers/#listen). Our team reviews each inquiry for free and provides an individual USD quote. You receive a written review. Audio previews require separate clearance.
+
+**Can an instrument play the vocal melody?** Yes. For an [instrumental cover](https://elemusiclabs.com/custom-instrumental-covers/), tell the team which instrument should sing the tune. A string quartet can give a rock song’s vocal line to the violin and its bass riff to the cello. Removing the voice alone would leave the backing track. You can also suggest a slower [wedding arrangement](https://elemusiclabs.com/custom-wedding-songs/).
+
+[Personalized comedy songs & parodies](https://elemusiclabs.com/personalized-comedy-songs/) use new words with a new tune in a broad style, or a melody from an edition we verify as public domain where released. We review unusual ideas individually. We can’t promise new lyrics to a hit. Use names and personal details only with permission. You review the exact lyrics and approve what can be released publicly.
+
+When intake is open, `tools/list` may include the optional read-only `elemusic_custom_cover_form` tool. It accepts no details and only returns a link. Send your inquiry through the [web form](https://create.elemusiclabs.com/custom-covers) or [email the team](mailto:hello@elemusiclabs.com). The form sends you a confirmation and copies hello@elemusiclabs.com. Replies go to the team.
+
+We aim to reply within 2 business days and share a first written review within 7 business days of acceptance. You can decline at no cost. We send an invoice only after our team verifies your approval of the quote and the public release. eleMusic will release it publicly and send you links when it’s available. No release date or platform is guaranteed. This service provides store links only, without a private file, ownership, royalties or permission for DJ, event, performance or video use.
+
 ## Other ways to use eleMusic Create
 
 Connect over Streamable HTTP with OAuth 2.1 and PKCE (`S256`). No local server or static API key is required.
@@ -100,7 +118,7 @@ Connect over Streamable HTTP with OAuth 2.1 and PKCE (`S256`). No local server o
 - **Original Song or 2 to 16-Track Album**: Make a single, or plan a cohesive EP or album of 2 to 16 original tracks with included 2K square cover art (`elemusic_create_track`, `elemusic_create_album`). Try asking: *"Plan a four-track synth-pop EP about the last train home. Show me the tracklist and total credit cost before generating."*
 - **48 kHz Masters, Brand Jingles & Clean Style Parodies**: Dissect plain-English briefs into exact `44-208 BPM`, key, instrumentation, and prosody-checked lyrics (`elemusic_dissect_style`, `elemusic_craft_lyrics`, `elemusic_plan_style_parody`), then render 48 kHz studio takes mastered to `-14.0 LUFS` (check the returned take status with `elemusic_get_job`).
 - **5-Track 480 PPQ DAW MIDI Export (`.mid`)**: Compose multi-section symbolic arrangements (`melody`, `counter`, `chords`, `bass`, `drums` at `480 PPQ`) and export Format-1 `.mid` files (`elemusic_compose_midi_studio`, `elemusic_export_midi`) ready for Logic Pro, Ableton Live, FL Studio, Pro Tools, Reaper, and GarageBand.
-- **On-Device Sheet Music (Scanned PDF / Photo OMR), MIDI & Audio Import**: Drop local sheet-music PDFs, photos, MusicXML, MIDI, or voice memos in the browser or inline MCP App dropzone (`ui://elemusic/file-importer`) to arrange your own composition with **eleSheet**. The musician confirms ownership in Create. Third-party covers are unavailable.
+- **On-Device Sheet Music (Scanned PDF / Photo OMR), MIDI & Audio Import**: Drop local sheet-music PDFs, photos, MusicXML, MIDI, or voice memos in the browser or inline MCP App dropzone (`ui://elemusic/file-importer`) to arrange your own composition with **eleSheet**. The musician confirms ownership in Create. Third-party covers are unavailable in self-service creation.
 - **eleSheet**. Choose `model="eleSheet"` for an Original or your own arrangement. For a US public domain song or album, [review the editions and one total quote](#how-do-i-make-a-song-or-an-album).
 - **Interactive Player & Custom Ringtones (`.m4r` / `.mp3`)**: Browse your Library inline (`ui://elemusic/studio-player`), verify `elemusic-provenance/1` SHA-256 receipts (`elemusic_verify_provenance`), and cut `<= 29.0s` iPhone `.m4r` and Android `.mp3` ringtones (`elemusic_unlock_and_download`).
 - **MP3 to Sheet Music (93 Instruments) & 2K Song Artwork**: Arrange user-owned MP3, WAV, M4A, or FLAC recordings on-device (`elemusic_start_file_import`, `elemusic_collect_file_import`) into printable PDF, MusicXML, and MIDI scores across 93 transposing instruments ([guide](https://elemusiclabs.com/mp3-to-sheet-music/)), and generate 2K Song Artwork (`elemusic_create_media`).
