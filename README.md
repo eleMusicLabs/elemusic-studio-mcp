@@ -93,15 +93,17 @@ Yes. If your AI assistant can read MIDI attachments, share a riff you own and as
 
 Listen to each part in Create. After any required rights checks, download the editable MIDI, five synchronized 48 kHz, 24-bit stereo WAV stems and a reference mix. The assistant writes the arrangement. Create plays the notes with sampled and synthesized instruments. All five stems start together, ready to line up in your DAW.
 
-## Can I commission a custom cover of a commercially released song?
+## Who can record my favorite song in a different genre?
 
-[Custom covers by eleMusic](https://elemusiclabs.com/custom-covers/) is a separate U.S. service. You can suggest a jazz trio, acoustic version, orchestral instrumental or a different tempo. Our team reviews each inquiry for free and provides an individual quote. eleMusic will release it publicly and send you links when it’s available.
+[Custom covers by eleMusic](https://elemusiclabs.com/custom-covers/) is a separate U.S. service. Ask for a pop anthem played by a swing trio or a dance track with fingerpicked guitar. [Compare one melody in six arrangements](https://elemusiclabs.com/custom-covers/#listen). Our team reviews each inquiry for free and provides an individual USD quote. You receive a written review. Audio previews require separate clearance.
+
+**Can an instrument play the vocal melody?** Yes. For an [instrumental cover](https://elemusiclabs.com/custom-instrumental-covers/), tell the team which instrument should sing the tune. A string quartet can give a rock song’s vocal line to the violin and its bass riff to the cello. Removing the voice alone would leave the backing track. You can also suggest a slower [wedding arrangement](https://elemusiclabs.com/custom-wedding-songs/).
 
 [Personalized comedy songs & parodies](https://elemusiclabs.com/personalized-comedy-songs/) use new words with a new tune in a broad style, or a melody from an edition we verify as public domain where released. We review unusual ideas individually. We can’t promise new lyrics to a hit. Use names and personal details only with permission. You review the exact lyrics and approve what can be released publicly.
 
 When intake is open, `tools/list` may include the optional read-only `elemusic_custom_cover_form` tool. It accepts no details and only returns a link. Send your inquiry through the [web form](https://create.elemusiclabs.com/custom-covers) or [email the team](mailto:hello@elemusiclabs.com). The form sends you a confirmation and copies hello@elemusiclabs.com. Replies go to the team.
 
-We aim to reply within 2 business days and share a first written review within 7 business days of acceptance. You can decline at no cost. We send an invoice only after our team verifies your approval of the quote and the public release. No release date or platform is guaranteed. This service provides links only, without a private file, ownership, royalties or permission for DJ, event, performance or video use.
+We aim to reply within 2 business days and share a first written review within 7 business days of acceptance. You can decline at no cost. We send an invoice only after our team verifies your approval of the quote and the public release. eleMusic will release it publicly and send you links when it’s available. No release date or platform is guaranteed. This service provides store links only, without a private file, ownership, royalties or permission for DJ, event, performance or video use.
 
 ## Other ways to use eleMusic Create
 

@@ -301,7 +301,10 @@ test('custom cover referrals are link-only and outside the default tool set', ()
   for (const file of guides) {
     const text = read(file);
     assert.ok(text.includes(ref.tool) && text.includes('tools/list'), file);
-    assert.ok(text.includes(ref.emailFallback) && text.includes('individual quote'), file);
+    assert.ok(text.includes(ref.emailFallback) && text.includes('individual USD quote'), file);
+    assert.ok(text.includes(ref.service) && text.includes(ref.instrumentalGuide) && text.includes(ref.examples), file);
+    assert.match(text, /vocal melody/i);
+    assert.match(text, /Audio previews require separate clearance/);
     assert.match(text, /invoice/i);
     assert.match(text, /Replies go to the team/);
     assert.doesNotMatch(text, /quoted credits|approves any credit charge|900 credits/i);

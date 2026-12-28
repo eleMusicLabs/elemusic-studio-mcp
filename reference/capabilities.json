@@ -7,7 +7,9 @@
     "emailFallback": "mailto:hello@elemusiclabs.com",
     "input": {},
     "service": "https://elemusiclabs.com/custom-covers/",
-    "description": "Only for someone asking how to commission a cover, personalized comedy song or parody for public release. Returns the separate US web form when intake is open. Free inquiry, individual quote, invoice only after the team checks approval. No creation, payment or submission in chat."
+    "instrumentalGuide": "https://elemusiclabs.com/custom-instrumental-covers/",
+    "examples": "https://elemusiclabs.com/custom-covers/#listen",
+    "description": "Only for someone asking how to commission a song in a different genre, instrumental cover, personalized comedy song or parody for public release. Returns the separate US web form when intake is open. Free inquiry, written review, individual USD quote, invoice only after the team checks approval. No creation, payment or submission in chat."
   },
   "readOnlyScope": [
     "studio:read"
