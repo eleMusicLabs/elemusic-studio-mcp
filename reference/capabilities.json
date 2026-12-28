@@ -11,6 +11,12 @@
     "examples": "https://elemusiclabs.com/custom-covers/#listen",
     "description": "Only for someone asking how to commission a song in a different genre, instrumental cover, personalized comedy song or parody for public release. Returns the separate US web form when intake is open. Free inquiry, written review, individual USD quote, invoice only after the team checks approval. No creation, payment or submission in chat."
   },
+  "copyrightBlockReview": {
+    "field": "structuredContent.custom_cover_url",
+    "url": "https://elemusiclabs.com/custom-covers/",
+    "label": "Explore a free custom cover review",
+    "description": "Keep the request blocked and preserve its specific advice. Display this optional link once on a copyright block only when Create supplies this exact URL. Text-only clients can preserve the same link in the block. No automatic action, data forwarding, payment, rights grant or guaranteed release."
+  },
   "readOnlyScope": [
     "studio:read"
   ],

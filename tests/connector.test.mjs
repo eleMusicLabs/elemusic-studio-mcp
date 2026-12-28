@@ -312,3 +312,27 @@ test('custom cover referrals are link-only and outside the default tool set', ()
   }
   assert.ok(read('README.md').includes(ref.service));
 });
+
+
+test('a copyright block keeps its guidance and permits only the exact optional public review link', () => {
+  const {copyrightBlockReview: review, customCoverReferral: referral} = json('reference/capabilities.json');
+  assert.equal(review.field, 'structuredContent.custom_cover_url');
+  assert.equal(review.url, 'https://elemusiclabs.com/custom-covers/');
+  assert.equal(review.url, referral.service);
+  assert.equal(review.label, 'Explore a free custom cover review');
+  const link = '[' + review.label + '](' + review.url + ')';
+  for (const file of guides) {
+    const section = read(file).split(/^## /m).find(part => part.includes(review.field));
+    assert.ok(section, file);
+    assert.equal(section.toLowerCase().split(link.toLowerCase()).length, 2, file);
+    assert.equal((section.match(/\]\(https?:\/\/[^)]+\)/g) || []).length, 1, file);
+    assert.match(section, /request (?:stays )?blocked/i);
+    assert.match(section, /query parameters/);
+    assert.doesNotMatch(section, /elemusic_custom_cover_form|\?via=|\?style=/);
+    if (file !== 'README.md') {
+      assert.match(section, /missing or changed/);
+      assert.match(section, /Do not call a tool/);
+      assert.match(section, /ownership confirmation or screening is pending/);
+    }
+  }
+});

@@ -93,6 +93,12 @@ Yes. If your AI assistant can read MIDI attachments, share a riff you own and as
 
 Listen to each part in Create. After any required rights checks, download the editable MIDI, five synchronized 48 kHz, 24-bit stereo WAV stems and a reference mix. The assistant writes the arrangement. Create plays the notes with sampled and synthesized instruments. All five stems start together, ready to line up in your DAW.
 
+## What if Create blocks a song for copyright reasons?
+
+The request stays blocked. Follow the guidance in the result for that specific song. When free reviews are available, the result may also offer an optional link to [explore a free custom cover review](https://elemusiclabs.com/custom-covers/) for a possible public release under eleMusic. Nothing is sent or billed by this suggestion. A review grants no rights and does not guarantee a release.
+
+For clients, display the link once only on a copyright block when `structuredContent.custom_cover_url` is exactly `https://elemusiclabs.com/custom-covers/`. The same link appears in the text response for clients without structured results. Keep the original reason and instructions. Never attach a prompt, lyrics, identifiers or query parameters, or open the page or call a tool automatically. Omit this option if the result has no valid link.
+
 ## Who can record my favorite song in a different genre?
 
 [Custom covers by eleMusic](https://elemusiclabs.com/custom-covers/) is a separate U.S. service. Ask for a pop anthem played by a swing trio or a dance track with fingerpicked guitar. [Compare one melody in six arrangements](https://elemusiclabs.com/custom-covers/#listen). Our team reviews each inquiry for free and provides an individual USD quote. You receive a written review. Audio previews require separate clearance.
