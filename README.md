@@ -10,6 +10,8 @@ Ask for a song, an EP or an album to get a quote for hosted audio. Ask for MIDI 
 
 ## Connect your assistant
 
+[Browse the tool list](#tools) or jump to [MIDI and WAV stems](#can-i-start-with-my-own-midi-riff) or [bulk catalogs](#how-do-i-create-a-bulk-catalog-of-original-songs).
+
 | Client | What to do |
 | --- | --- |
 | [Add to Claude](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=eleMusic%20Create&connectorUrl=https%3A%2F%2Fcreate.elemusiclabs.com%2Fmcp) | Review the prefilled custom connector, add it and select **Connect**. |
@@ -47,6 +49,14 @@ A request to make music defaults to **hosted audio**. “Synth” describes a so
 8. **Review the price.** Show every track in order, the take count, one total credit cost and the available balance. Only after the musician approves the tracklist and total, submit once with the same selections, the returned `quote_id`, `max_credits_approved` equal to the approved total and `confirm_credit_spend=true`. Never resubmit if the outcome is unclear. Changes need a fresh quote and approval.
 9. **Open Create.** After submission, send one update and stop. The Player and Library show progress. Do not poll or submit the request again. Only when asked, check the entire album once with `elemusic_get_album` or a single song with `elemusic_get_job`. Keep the album private unless the musician separately requests publication and Studio clears it. For commercial use, check `commercial_use` and the recording’s release terms on the selected take. A title alone cannot establish clearance.
 
+### How do I create a bulk catalog of original songs?
+
+> Plan 120 new songs for a shop. Make 60 instrumental and 60 with French vocals. Show the mix, usage terms and separate costs for recording and MP3 exports. Stop after the quote.
+
+When your connection offers **Create bulk catalog**, plan 2 to 500 distinct Originals in one request. Specify the styles, language and number of instrumentals. For vocals, give your current country when asked. Review restrictions and the exact credit total before approving a recording order. Use **Check bulk catalog** for progress. Download access varies by connection.
+
+If your assistant has **Download all**, choose one catalog or the whole Library. Otherwise, sign in to the same account in [Create](https://create.elemusiclabs.com/#library). Under **Library**, open **Bulk catalogs**, choose your catalog and select **Download all**. Check which tracks qualify and approve any unlock cost separately. The ZIP contains eligible MP3s, their releases and a list of skipped tracks. Check each recording’s release before using it commercially.
+
 ### Need to switch accounts?
 
 Check the account on the Create consent page. Choose **Use another account** before connecting if it is wrong. If already connected, disconnect eleMusic in your assistant and reconnect. Signing out in a browser alone does not switch an existing connection. Review the permissions, check `elemusic_account_status` and refresh `tools/list`. Start a new quote on that account. Never carry approvals or private links between accounts. Compare the Library ID from `elemusic_account_status` with the ID under Account, AI assistants on the eleMusic website. A shared review account is unsuitable for personal work.
@@ -75,6 +85,14 @@ Create checks the source. Verified Studio compositions and catalog editions need
 
 **For MCP clients**, set `midi_requested=true` only for an explicit request for MIDI, editable parts, a synthesized score or stems. For a selected catalog edition use `elemusic_arrange_public_domain_song` with this flag and its exact `edition_id` and `revision`. For an Original call `elemusic_compose_midi_studio` with the five-part score, `midi_requested=true`, `stem_session=true`, `save_to_song_workspace=true` and `wait_for_screening=false`. For MIDI screening, if `status=checking`, wait `poll_after_seconds` and repeat the same score and arguments. Return the private `workspace_url` when available. The [capability reference](reference/capabilities.json) lists the options and required permission.
 
+### Can I start with my own MIDI riff?
+
+Yes. If your AI assistant can read MIDI attachments, share a riff you own and ask it to arrange the other parts around your notes.
+
+> Keep the pitch, timing and length of every note in my melody. Add a countermelody, chords, bass and drums. Save a five-part MIDI & Stems session and give me the private preview link.
+
+Listen to each part in Create. After any required rights checks, download the editable MIDI, five synchronized 48 kHz, 24-bit stereo WAV stems and a reference mix. The assistant writes the arrangement. Create plays the notes with sampled and synthesized instruments. All five stems start together, ready to line up in your DAW.
+
 ## Other ways to use eleMusic Create
 
 Connect over Streamable HTTP with OAuth 2.1 and PKCE (`S256`). No local server or static API key is required.
@@ -94,7 +112,7 @@ Connect over Streamable HTTP with OAuth 2.1 and PKCE (`S256`). No local server o
 
 - **Visual Setup Guide**: [https://create.elemusiclabs.com/mcp-setup](https://create.elemusiclabs.com/mcp-setup)
 - **MCP Tool Guide**: [https://elemusiclabs.com/mcp/](https://elemusiclabs.com/mcp/)
-- **Registry Manifest**: [https://create.elemusiclabs.com/.well-known/mcp.json](https://create.elemusiclabs.com/.well-known/mcp.json)
+- **Hosted server manifest**: [https://create.elemusiclabs.com/.well-known/mcp.json](https://create.elemusiclabs.com/.well-known/mcp.json)
 
 ### Anthropic Claude
 
@@ -163,9 +181,65 @@ Merge the [Cursor configuration](examples/cursor/mcp.json) into `.cursor/mcp.jso
 
 The [Codex TOML example](examples/codex/config.toml), [Gemini extension](gemini-extension.json), [Claude plugin](.claude-plugin/plugin.json), and [Antigravity configuration](mcp_config.json) use the same remote endpoint. Existing Studio connections can continue using `https://studio.elemusiclabs.com/mcp`. Sign in on the same host your client connects to. Tokens from the two hosts have distinct audiences.
 
-### Tools, local imports and downloads
+## Tools
 
-The US catalog reference with artwork access lists 18 read-only tools and 37 with all seven scopes. Use `tools/list` after signing in to see what your account, location and granted permissions allow. Compatible clients can render the file importer, MIDI Studio and player inline. Other clients can use the browser link returned by the tool.
+These are the tools in the [bundled US catalog and artwork reference](https://github.com/eleMusicLabs/elemusic-studio-mcp/blob/v1.4.4/reference/capabilities.json). That snapshot lists 18 read-only tools and 37 with all seven scopes. Sign in with OAuth and call `tools/list` for the current names, descriptions and input schemas. Availability depends on the account, country, client and permissions.
+
+**Songs and albums**
+
+- `elemusic_list_styles` - Browse musical styles, vocal options and presets before choosing a sound.
+- `elemusic_dissect_style` - Turn a musical brief into style, tempo and arrangement suggestions.
+- `elemusic_draft_lyrics` - Draft original lyrics with labeled sections before recording.
+- `elemusic_craft_lyrics` - Check phrasing, line lengths and syllable timing against the tempo.
+- `elemusic_plan_style_parody` - Plan an original musical parody with a title, style and lyrics.
+- `elemusic_create_track` - Quote one vocal or instrumental recording and start it only after approval.
+- `elemusic_create_album` - Quote 2 to 16 tracks together and keep the chosen order and vocal settings.
+- `elemusic_another_take` - Request another performance of a finished song after approving the cost.
+- `elemusic_get_job` - Check a song’s progress, finished takes and download readiness.
+- `elemusic_get_album` - Check track progress, playable recordings and album artwork.
+
+**Sheet music, MIDI and WAV stems**
+
+- `elemusic_search_public_domain_songs` - Find verified US public domain editions and check performance options.
+- `elemusic_cover_adherence_lookup` - Check song information and arrangement restrictions before proceeding.
+- `elemusic_start_file_import` - Open a local picker for your own PDF, score image, audio or MIDI file.
+- `elemusic_collect_file_import` - Check an import and collect the reviewed arrangement summary.
+- `elemusic_import_score` - Read an attached MIDI, MusicXML or ABC score into an editable form.
+- `elemusic_verify_score` - Check the imported notes before starting a recording or spending credits.
+- `elemusic_arrange_public_domain_song` - Arrange a selected catalog edition when editable MIDI is requested.
+- `elemusic_compose_midi_studio` - Write or revise a five-part arrangement for MIDI and synchronized WAV stems.
+- `elemusic_open_song_workspace` - Reopen a saved MIDI song and inspect its current arrangement.
+- `elemusic_export_midi` - Export an eligible multitrack MIDI file for a DAW.
+
+**Library and playback**
+
+- `elemusic_list_library` - Find songs and individual takes in your private Library.
+- `elemusic_list_albums` - Browse saved albums and EPs with track progress and artwork.
+- `elemusic_open_studio_player` - Open the Library player in a compatible client.
+- `elemusic_get_stream_link` - Request a private playback link for an available take.
+- `elemusic_rename_track` - Rename a selected song or one take in your Library.
+- `elemusic_manage_job` - Resume a paused job or stop an active recording after confirmation.
+- `elemusic_delete_unmastered_takes` - Preview eligible unfinished takes and confirm before permanent deletion.
+- `elemusic_unlock_and_download` - Review any unlock cost before downloading eligible audio or a ringtone.
+- `elemusic_get_purchase_receipt` - Read the receipt and applicable release terms for an unlocked take.
+- `elemusic_verify_provenance` - Check an audio file for eleMusic provenance information.
+
+**Artwork**
+
+- `elemusic_media_catalog` - Check which artwork options are available to the account.
+- `elemusic_format_media_prompt` - Refine a visual brief for a song or album cover.
+- `elemusic_create_media` - Create artwork for a selected project after any required approval.
+- `elemusic_get_media_job` - Check artwork progress and retrieve available previews.
+
+**Account and estimates**
+
+- `elemusic_account_status` - Check the connected account, current terms and available services.
+- `elemusic_account_credits` - Read the credit balance and current rates.
+- `elemusic_estimate_credits` - Estimate the cost of a proposed action and the remaining balance.
+
+### Local imports and downloads
+
+Compatible clients can render the file importer, MIDI Studio and player inline. Other clients can use the browser link returned by the tool.
 
 When importing a local file, follow the link returned by `elemusic_start_file_import` and review the extracted notes before sharing them. The source file stays on the device. An unopened import lasts 20 minutes. A reviewed result or generated MIDI link lasts 30 minutes. An expired link requires a new request. Pass the selected recording’s take number when requesting playback or a download. If a recording is held, present the returned reason. Confirm a charge only after the user approves the quoted action and amount.
 
