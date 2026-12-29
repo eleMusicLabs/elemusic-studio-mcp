@@ -51,6 +51,7 @@
     "skills/",
     ".claude-plugin/",
     ".antigravity-plugin/",
+    ".cursor-plugin/",
     "examples/",
     "reference/",
     "plugin.json",

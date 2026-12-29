@@ -8,7 +8,7 @@
     {
       "name": "elemusic-studio",
       "source": "./",
-      "description": "Make hosted songs and albums in eleMusic Create or request editable MIDI and synced WAV stems."
+      "description": "Make hosted songs and albums in eleMusic Create, revise Library Originals or request editable MIDI and synced WAV stems."
     }
   ],
   "metadata": {

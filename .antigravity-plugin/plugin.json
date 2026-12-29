@@ -2,7 +2,7 @@
   "name": "elemusic-studio",
   "displayName": "eleMusic Create",
   "version": "1.5.0",
-  "description": "Make hosted songs and albums in eleMusic Create. Arrange your music or verified public domain tunes, transcribe MP3s, make ringtones and artwork or request editable MIDI and synced WAV stems.",
+  "description": "Make hosted songs and albums in eleMusic Create. Revise Library Originals with eleSheet. Arrange your music or verified public domain tunes, transcribe MP3s, make ringtones and artwork or request editable MIDI and synced WAV stems.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
     "Plan an eight-track Christmas album from the public domain catalog in a futuristic 1980s synth style. Show the tracklist, lengths and total credit cost before generating.",

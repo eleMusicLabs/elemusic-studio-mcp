@@ -10,7 +10,7 @@ test('release metadata, registry identity and existing host match', () => {
   const pkg = json('package.json');
   assert.equal(pkg.name, '@elemusic/mcp');
   assert.match(pkg.version, /^\d+\.\d+\.\d+$/);
-  for (const name of ['plugin.json','.claude-plugin/plugin.json','.antigravity-plugin/plugin.json','gemini-extension.json']) assert.equal(json(name).version, pkg.version, name);
+  for (const name of ['plugin.json','.claude-plugin/plugin.json','.antigravity-plugin/plugin.json','.cursor-plugin/plugin.json','gemini-extension.json']) assert.equal(json(name).version, pkg.version, name);
   // The hosted server and the connector package have independent release versions.
   assert.equal(json('server.json').version, '1.5.0');
   assert.equal(json('server.json').name, pkg.mcpName);
