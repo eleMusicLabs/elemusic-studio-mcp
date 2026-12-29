@@ -1,5 +1,22 @@
 {
   "description": "Standard US account with public domain catalog and artwork access, without Rehearsal Studio. Use eleSheet for Originals, your own arrangements and verified US catalog editions. Third-party covers are unavailable in self-service creation. Check tools/list and resources/list for each connection.",
+  "libraryRevisions": {
+    "tools": [
+      "elemusic_list_library",
+      "elemusic_get_job",
+      "elemusic_create_track"
+    ],
+    "source": [
+      "source_job_id",
+      "source_take"
+    ],
+    "model": "eleSheet",
+    "goal": "keep_melody",
+    "editLyrics": "edit_lyrics",
+    "pending": "score_preparing",
+    "requiresFreshQuote": true,
+    "overwritesSource": false
+  },
   "customCoverReferral": {
     "tool": "elemusic_custom_cover_form",
     "scope": "studio:read",

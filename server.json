@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.elemusiclabs/mcp",
   "title": "eleMusic Create",
-  "description": "Make hosted songs and albums. Request editable MIDI and synced WAV stems, sheet music or ringtones.",
-  "version": "1.4.0",
+  "description": "Make hosted songs and albums. Revise Library originals with eleSheet. Export MIDI and WAV stems.",
+  "version": "1.5.0",
   "websiteUrl": "https://create.elemusiclabs.com/mcp-setup",
   "repository": {
     "url": "https://github.com/eleMusicLabs/elemusic-studio-mcp",

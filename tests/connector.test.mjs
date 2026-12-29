@@ -12,7 +12,7 @@ test('release metadata, registry identity and existing host match', () => {
   assert.match(pkg.version, /^\d+\.\d+\.\d+$/);
   for (const name of ['plugin.json','.claude-plugin/plugin.json','.antigravity-plugin/plugin.json','gemini-extension.json']) assert.equal(json(name).version, pkg.version, name);
   // The hosted server and the connector package have independent release versions.
-  assert.equal(json('server.json').version, '1.4.0');
+  assert.equal(json('server.json').version, '1.5.0');
   assert.equal(json('server.json').name, pkg.mcpName);
   assert.equal(pkg.mcpName, 'com.elemusiclabs/mcp');
   assert.deepEqual(json('server.json').remotes, [{type:'streamable-http',url}]);
@@ -357,6 +357,18 @@ test('a copyright block keeps its guidance and permits only the exact optional p
       assert.match(section, /missing or changed/);
       assert.match(section, /Do not call a tool/);
       assert.match(section, /ownership confirmation or screening is pending/);
+    }
+  }
+});
+
+test('Library revisions preserve the source pair, lyric review and quote boundary', () => {
+  const flow = json('reference/capabilities.json').libraryRevisions;
+  assert.equal(flow.requiresFreshQuote, true);
+  assert.equal(flow.overwritesSource, false);
+  for (const path of guides) {
+    const doc = read(path);
+    for (const term of [...flow.tools, ...flow.source, flow.goal, flow.editLyrics, flow.pending, 'lyrics_reviewed=true']) {
+      assert.ok(doc.includes(term), path+' '+term);
     }
   }
 });

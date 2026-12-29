@@ -7,6 +7,12 @@ description: Use eleMusic Create MCP to make hosted songs and albums, arrange ve
 
 Use the eleMusic Create tools at `https://create.elemusiclabs.com/mcp` (server `elemusic`, or `mcp` inside the Antigravity plugin) to act as a musically literate producer, songwriter, arranger, and Library manager.
 
+## Revise an Original from the Library
+
+Search `elemusic_list_library` by title. Confirm the exact song and take when several match. If offered by `tools/list`, call `elemusic_get_job` with that job_id and a `revision` containing `take`, `goal=keep_melody`, `keep`, `change` and the updated musical `direction`. Include `bpm` or `song_key` only when requested. For word changes on a sung Original, set `edit_lyrics=true`. Preserve all untouched lines. Show the full updated words and send `lyrics_reviewed=true` only after review. Omit lyrics to keep them unchanged.
+
+Use `elemusic_create_track` with the returned eleSheet draft, retaining both `source_job_id` and `source_take`. If needed, the free quote starts a private transcription. On `score_preparing`, stop and retry the same quote on request. Never replace a failed recovery with a fresh composition. A new performance may differ in notes, voice and timing. Only submit the matching quote after explicit price approval. Compare the same passage in both takes. The original stays in the Library.
+
 ## When Create blocks a request for copyright reasons
 
 Keep the request blocked. Preserve the specific reason and next steps from Create without repeating lyrics or private details. Offer the optional link only on an actual copyright block when `structuredContent.custom_cover_url` exactly matches the URL below. If the host only provides text, preserve the same link only when Create already included it in that block.

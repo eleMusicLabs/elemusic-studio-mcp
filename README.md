@@ -61,6 +61,12 @@ If your assistant has **Download all**, choose one catalog or the whole Library.
 
 Check the account on the Create consent page. Choose **Use another account** before connecting if it is wrong. If already connected, disconnect eleMusic in your assistant and reconnect. Signing out in a browser alone does not switch an existing connection. Review the permissions, check `elemusic_account_status` and refresh `tools/list`. Start a new quote on that account. Never carry approvals or private links between accounts. Compare the Library ID from `elemusic_account_status` with the ID under Account, AI assistants on the eleMusic website. A shared review account is unsuitable for personal work.
 
+## Revise an Original from the Library
+
+Search `elemusic_list_library` by title. Confirm the exact song and take when several match. If offered by `tools/list`, call `elemusic_get_job` with that job_id and a `revision` containing `take`, `goal=keep_melody`, `keep`, `change` and the updated musical `direction`. Include `bpm` or `song_key` only when requested. For word changes on a sung Original, set `edit_lyrics=true`. Preserve all untouched lines. Show the full updated words and send `lyrics_reviewed=true` only after review. Omit lyrics to keep them unchanged.
+
+Use `elemusic_create_track` with the returned eleSheet draft, retaining both `source_job_id` and `source_take`. If needed, the free quote starts a private transcription. On `score_preparing`, stop and retry the same quote on request. Never replace a failed recovery with a fresh composition. A new performance may differ in notes, voice and timing. Only submit the matching quote after explicit price approval. Compare the same passage in both takes. The original stays in the Library.
+
 ## How do I turn a prompt into MIDI and WAV stems?
 
 [Listen to the five parts](https://create.elemusiclabs.com/midi-stems) or [connect your Create account](https://create.elemusiclabs.com/mcp-setup) and try this request.
@@ -201,7 +207,7 @@ The [Codex TOML example](examples/codex/config.toml), [Gemini extension](gemini-
 
 ## Tools
 
-These are the tools in the [bundled US catalog and artwork reference](https://github.com/eleMusicLabs/elemusic-studio-mcp/blob/v1.4.4/reference/capabilities.json). That snapshot lists 18 read-only tools and 37 with all seven scopes. Sign in with OAuth and call `tools/list` for the current names, descriptions and input schemas. Availability depends on the account, country, client and permissions.
+These are the tools in the [bundled US catalog and artwork reference](https://github.com/eleMusicLabs/elemusic-studio-mcp/blob/v1.5.0/reference/capabilities.json). That snapshot lists 18 read-only tools and 37 with all seven scopes. Sign in with OAuth and call `tools/list` for the current names, descriptions and input schemas. Availability depends on the account, country, client and permissions.
 
 **Songs and albums**
 
