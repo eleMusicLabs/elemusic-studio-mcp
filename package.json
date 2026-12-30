@@ -1,9 +1,12 @@
 {
   "name": "@elemusic/mcp",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "description": "Make hosted songs and albums in eleMusic Create, revise Library Originals, arrange your music or verified public domain tunes with eleSheet, and request editable MIDI and synced WAV stems.",
   "mcpName": "com.elemusiclabs/mcp",
   "license": "MIT",
+  "bin": {
+    "elemusic-mcp": "bin/elemusic-mcp.mjs"
+  },
   "homepage": "https://create.elemusiclabs.com/mcp-setup",
   "repository": {
     "type": "git",
@@ -40,6 +43,7 @@
     "public-domain-music"
   ],
   "files": [
+    "bin/",
     "README.md",
     "LICENSE",
     "server.json",

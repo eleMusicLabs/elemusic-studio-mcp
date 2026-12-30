@@ -14,6 +14,7 @@ Ask for a song, an EP or an album to get a quote for hosted audio. Ask for MIDI 
 
 | Client | What to do |
 | --- | --- |
+| `npx -y @elemusic/mcp setup` | Automatic CLI installer for Claude Code, Cursor, Windsurf, Codex and workspace `.mcp.json` / `.vscode/mcp.json` (`--open` launches the prefilled Claude connector). |
 | [Add to Claude](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=eleMusic%20Create&connectorUrl=https%3A%2F%2Fcreate.elemusiclabs.com%2Fmcp) | Review the prefilled custom connector, add it and select **Connect**. |
 | [Open ChatGPT Plugins](https://chatgpt.com/plugins) | Choose **+ → Add custom MCP server** and select OAuth. |
 | [LM Studio, Cherry Studio and Raycast](https://elemusiclabs.com/mcp/#desktop) | Open the desktop setup links or download the URL-only JSON for Raycast. Review and sign in with OAuth. |
@@ -207,7 +208,7 @@ The [Codex TOML example](examples/codex/config.toml), [Gemini extension](gemini-
 
 ## Tools
 
-These are the tools in the [bundled US catalog and artwork reference](https://github.com/eleMusicLabs/elemusic-studio-mcp/blob/v1.5.0/reference/capabilities.json). That snapshot lists 18 read-only tools and 37 with all seven scopes. Sign in with OAuth and call `tools/list` for the current names, descriptions and input schemas. Availability depends on the account, country, client and permissions.
+These are the tools in the [bundled US catalog and artwork reference](https://github.com/eleMusicLabs/elemusic-studio-mcp/blob/main/reference/capabilities.json). That snapshot lists 18 read-only tools and 37 with all seven scopes. Sign in with OAuth and call `tools/list` for the current names, descriptions and input schemas. Availability depends on the account, country, client and permissions.
 
 **Songs and albums**
 

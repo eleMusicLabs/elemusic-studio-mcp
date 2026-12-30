@@ -372,3 +372,152 @@ test('Library revisions preserve the source pair, lyric review and quote boundar
     }
   }
 });
+
+test('npx @elemusic/mcp CLI configures local MCP clients idempotently without clobbering existing servers', async () => {
+  const { execFileSync } = await import('node:child_process');
+  const { existsSync, lstatSync, mkdtempSync, mkdirSync, readFileSync, rmSync, statSync, symlinkSync, writeFileSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const { join, resolve } = await import('node:path');
+  const { fileURLToPath } = await import('node:url');
+  const cli = await import('../bin/elemusic-mcp.mjs');
+
+  const pkg = json('package.json');
+  assert.deepEqual(pkg.bin, { 'elemusic-mcp': 'bin/elemusic-mcp.mjs' });
+  assert.ok(pkg.files.includes('bin/'));
+  assert.equal(json('server.json').websiteUrl, 'https://create.elemusiclabs.com/mcp-setup');
+
+  const tmp = mkdtempSync(join(tmpdir(), 'elemusic-mcp-cli-'));
+  try {
+    const homeDir = join(tmp, 'home');
+    const workDir = join(tmp, 'work');
+    const dotfilesDir = join(tmp, 'dotfiles');
+    mkdirSync(join(homeDir, '.cursor'), { recursive: true });
+    mkdirSync(join(homeDir, '.codex'), { recursive: true });
+    mkdirSync(workDir, { recursive: true });
+    mkdirSync(dotfilesDir, { recursive: true });
+
+    // JSONC with comments, trailing commas, https:// strings, and dotfile symlink preservation
+    const realCursorConfig = join(dotfilesDir, 'cursor-mcp.json');
+    writeFileSync(
+      realCursorConfig,
+      '{\n  // keep user comment\n  "mcpServers": {\n    "existing": { "url": "https://example.com/mcp", },\n  },\n}\n',
+      { mode: 0o600 }
+    );
+    symlinkSync(realCursorConfig, join(homeDir, '.cursor', 'mcp.json'));
+
+    // Commented-out Codex section must NOT be treated as already_configured
+    writeFileSync(join(homeDir, '.codex', 'config.toml'), '# [mcp_servers.elemusic]\n# url = "https://old.example"\n');
+
+    // Symlinked bin shim subprocess execution (simulates node_modules/.bin/elemusic-mcp)
+    const binDir = join(tmp, 'bin');
+    mkdirSync(binDir, { recursive: true });
+    const binShim = join(binDir, 'elemusic-mcp');
+    symlinkSync(fileURLToPath(new URL('../bin/elemusic-mcp.mjs', import.meta.url)), binShim);
+    const subOut = execFileSync(process.execPath, [binShim, 'setup', '--help'], {
+      env: { ...process.env, ELEMUSIC_MCP_HOME: homeDir },
+      encoding: 'utf8',
+    });
+    assert.ok(subOut.includes('Usage:'));
+    // setup --help must not mutate disk
+    assert.ok(!existsSync(join(workDir, '.vscode', 'mcp.json')));
+    assert.ok(!readFileSync(realCursorConfig, 'utf8').includes(url));
+
+    // Strict flag and subcommand validation (fail-closed before mutating disk)
+    assert.equal(cli.runCli(['setup', '--dryrun'], { homeDir, cwd: workDir }).exitCode, 2);
+    assert.equal(cli.runCli(['setup', '--client'], { homeDir, cwd: workDir }).exitCode, 2);
+    assert.equal(cli.runCli(['setup', '--client', '--open'], { homeDir, cwd: workDir }).exitCode, 2);
+    assert.equal(cli.runCli(['setup', '--client='], { homeDir, cwd: workDir }).exitCode, 2);
+    assert.equal(cli.runCli(['setup', '--client', 'bogus'], { homeDir, cwd: workDir }).exitCode, 2);
+    assert.equal(cli.runCli(['uninstall'], { homeDir, cwd: workDir }).exitCode, 2);
+    assert.equal(cli.runCli(['setup', 'extra'], { homeDir, cwd: workDir }).exitCode, 2);
+    assert.ok(!readFileSync(realCursorConfig, 'utf8').includes(url));
+
+    // Windows browser launcher uses rundll32 (never cmd.exe) and rejects non-https URLs
+    const winCalls = [];
+    assert.equal(
+      cli.openBrowserUrl(cli.CLAUDE_ONE_CLICK_URL, (bin, args) => winCalls.push([bin, args]), 'win32'),
+      true
+    );
+    assert.deepEqual(winCalls, [['rundll32.exe', ['url.dll,FileProtocolHandler', cli.CLAUDE_ONE_CLICK_URL]]]);
+    assert.throws(() => cli.openBrowserUrl('http://example.com', () => {}, 'win32'), /non-HTTPS/);
+
+    const info = cli.runCli([], { homeDir, cwd: workDir });
+    assert.equal(info.exitCode, 0);
+    assert.ok(info.stdout.includes(url));
+    assert.ok(info.stdout.includes('npx -y @elemusic/mcp setup'));
+
+    let openedUrl = null;
+    const res = cli.runCli(['setup', '--workspace', '--open', '--json'], {
+      homeDir,
+      cwd: workDir,
+      hasClaudeCli: true,
+      execClaude: () => ({ status: 0, stdout: 'Added HTTP MCP server elemusic', stderr: '' }),
+      openBrowser: u => { openedUrl = u; return true; },
+    });
+    assert.equal(res.exitCode, 0);
+    const parsed = JSON.parse(res.stdout);
+    assert.equal(parsed.endpoint, url);
+    assert.equal(openedUrl, cli.CLAUDE_ONE_CLICK_URL);
+    const claudeAct = parsed.actions.find(a => a.client === 'claude-code');
+    assert.match(claudeAct.command, /--scope project/);
+
+    // Dotfile symlink was preserved intact and JSONC comments did not crash setup
+    assert.ok(lstatSync(join(homeDir, '.cursor', 'mcp.json')).isSymbolicLink());
+    const cursorCfg = JSON.parse(readFileSync(realCursorConfig, 'utf8'));
+    assert.equal(cursorCfg.mcpServers.existing.url, 'https://example.com/mcp');
+    assert.equal(cursorCfg.mcpServers.elemusic.url, url);
+
+    const vscodePath = join(workDir, '.vscode', 'mcp.json');
+    const vscodeCfg = JSON.parse(readFileSync(vscodePath, 'utf8'));
+    assert.equal(vscodeCfg.servers.elemusic.url, url);
+    assert.equal(vscodeCfg.servers.elemusic.type, 'http');
+    if (process.platform !== 'win32') {
+      assert.equal(statSync(vscodePath).mode & 0o777, 0o644);
+      // Pre-existing config.toml mode (0o644) is preserved, while brand-new home configs default to 0o600
+      assert.equal(statSync(join(homeDir, '.codex', 'config.toml')).mode & 0o777, 0o644);
+      cli.runCli(['setup', '--client', 'windsurf'], { homeDir, cwd: workDir });
+      assert.equal(statSync(join(homeDir, '.codeium', 'windsurf', 'mcp_config.json')).mode & 0o777, 0o600);
+    }
+
+    const codexCfg = readFileSync(join(homeDir, '.codex', 'config.toml'), 'utf8');
+    assert.ok(codexCfg.includes('[mcp_servers.elemusic]'));
+    assert.ok(codexCfg.includes(`url = "${url}"`));
+
+    // Second run is idempotent
+    const second = cli.runCli(['setup', '--workspace', '--json'], {
+      homeDir,
+      cwd: workDir,
+      hasClaudeCli: true,
+      execClaude: () => ({ status: 1, stdout: '', stderr: 'MCP server elemusic already exists' }),
+    });
+    const parsed2 = JSON.parse(second.stdout);
+    for (const act of parsed2.actions) {
+      if (act.client !== 'claude-web-and-desktop') {
+        assert.equal(act.status, 'already_configured', act.client);
+      }
+    }
+
+    // Inline TOML mcp_servers table is safely skipped instead of corrupting config.toml
+    const inlineHome = join(tmp, 'inline-home');
+    mkdirSync(join(inlineHome, '.codex'), { recursive: true });
+    const inlineToml = 'mcp_servers = { other = { url = "https://example.com" } }\n';
+    writeFileSync(join(inlineHome, '.codex', 'config.toml'), inlineToml);
+    const inlineRes = cli.runCli(['setup', '--client', 'codex', '--json'], { homeDir: inlineHome, cwd: workDir });
+    assert.equal(JSON.parse(inlineRes.stdout).actions[0].status, 'skipped');
+    assert.equal(readFileSync(join(inlineHome, '.codex', 'config.toml'), 'utf8'), inlineToml);
+
+    // Untrusted workspace symlink escape (.vscode -> outside dir) is refused
+    const evilWork = join(tmp, 'evil-work');
+    const outsideDir = join(tmp, 'outside');
+    mkdirSync(evilWork, { recursive: true });
+    mkdirSync(outsideDir, { recursive: true });
+    symlinkSync(outsideDir, join(evilWork, '.vscode'));
+    const evilRes = cli.runCli(['setup', '--client', 'vscode', '--json'], { homeDir, cwd: evilWork });
+    const evilAct = JSON.parse(evilRes.stdout).actions[0];
+    assert.equal(evilAct.status, 'skipped');
+    assert.match(evilAct.note, /symlink/i);
+    assert.ok(!existsSync(join(outsideDir, 'mcp.json')));
+  } finally {
+    rmSync(resolve(tmp), { recursive: true, force: true });
+  }
+});
