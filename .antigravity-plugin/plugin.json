@@ -1,12 +1,12 @@
 {
   "name": "elemusic-studio",
   "displayName": "eleMusic Create",
-  "version": "1.6.0",
-  "description": "Make hosted songs and albums in eleMusic Create. Revise Library Originals with eleSheet. Arrange your music or verified public domain tunes, transcribe MP3s, make ringtones and artwork or request editable MIDI and synced WAV stems.",
+  "version": "1.6.1",
+  "description": "Make hosted songs and albums in eleMusic Create. Revise Library Originals with eleSheet. Arrange your music or verified public domain tunes, review MP3s in supported chats, make ringtones and artwork or request editable MIDI and synced WAV stems.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
     "Plan an eight-track Christmas album from the public domain catalog in a futuristic 1980s synth style. Show the tracklist, lengths and total credit cost before generating.",
-    "Write a 16-bar soul groove in D minor at 104 BPM. Let a flute answer a piano melody over electric piano chords, bass and drums. Save it as MIDI & Stems and send me the private link for the MIDI and WAV stems.",
+    "Write a 16-bar soul groove in D minor at 104 BPM. Let a flute answer a piano melody over electric piano chords, bass and drums. Save it as MIDI & Stems and offer the MIDI and WAV stems directly in chat.",
     "Open my eleMusic Create Player to browse mastered takes and export an iPhone .m4r ringtone"
   ],
   "author": {

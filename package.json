@@ -1,6 +1,6 @@
 {
   "name": "@elemusic/mcp",
-  "version": "1.6.0",
+  "version": "1.6.1",
   "description": "Make hosted songs and albums in eleMusic Create, revise Library Originals, arrange your music or verified public domain tunes with eleSheet, and request editable MIDI and synced WAV stems.",
   "mcpName": "com.elemusiclabs/mcp",
   "license": "MIT",
@@ -35,7 +35,7 @@
     "gemini",
     "copilot",
     "elemusic",
-    "mp3-to-sheet-music",
+    "audio-transcription",
     "musicxml",
     "audio-to-midi",
     "song-arrangement",

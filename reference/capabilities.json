@@ -21,18 +21,14 @@
     "tool": "elemusic_custom_cover_form",
     "scope": "studio:read",
     "requiresListing": true,
-    "emailFallback": "mailto:hello@elemusiclabs.com",
     "input": {},
-    "service": "https://elemusiclabs.com/custom-covers/",
-    "instrumentalGuide": "https://elemusiclabs.com/custom-instrumental-covers/",
-    "examples": "https://elemusiclabs.com/custom-covers/#listen",
-    "description": "Only for someone asking how to commission a song in a different genre, instrumental cover, personalized comedy song or parody for public release. Returns the separate US web form when intake is open. Free inquiry, written review, individual USD quote, invoice only after the team checks approval. No creation, payment or submission in chat."
+    "returnsLink": false,
+    "submitted": false,
+    "description": "Check availability only on explicit commission inquiries. No intake, approval or payment in chat."
   },
   "copyrightBlockReview": {
-    "field": "structuredContent.custom_cover_url",
-    "url": "https://elemusiclabs.com/custom-covers/",
-    "label": "Explore a free custom cover review",
-    "description": "Keep the request blocked and preserve its specific advice. Display this optional link once on a copyright block only when Create supplies this exact URL. Text-only clients can preserve the same link in the block. No automatic action, data forwarding, payment, rights grant or guaranteed release."
+    "returnsLink": false,
+    "description": "Keep the request blocked. Preserve its specific guidance. No automatic actions, retries, referrals, data forwarding, payment or rights grants."
   },
   "readOnlyScope": [
     "studio:read"
@@ -117,7 +113,7 @@
   ],
   "account": {
     "tool": "elemusic_account_status",
-    "identity": "Compare library_label to the Library ID under Account, AI assistants. Check connection_type for a shared review Library.",
+    "identity": "Use library_label and connection_type from elemusic_account_status to identify the Library and flag a shared review account in chat.",
     "switch": "Disconnect and reconnect in the host. Choose Use another account on the Create consent page. Refresh tools/list and check the account and balance before a new quote."
   },
   "hostedAudio": {
@@ -195,7 +191,6 @@
     "description": "Only on explicit request for editable MIDI, stems or synthesized score playback. Use the exact edition_id and revision."
   },
   "midiAndStems": {
-    "guide": "https://create.elemusiclabs.com/midi-stems",
     "tool": "elemusic_compose_midi_studio",
     "scope": "studio:create",
     "options": {
@@ -211,7 +206,24 @@
       "bass",
       "drums"
     ],
-    "workspaceField": "workspace_url",
-    "description": "Only on explicit request for editable MIDI or stems. Add the five-part score to these options. For MIDI screening, if status=checking, wait poll_after_seconds and repeat the same score and arguments. Create checks the source. Verified Studio compositions and catalog editions need no ownership statement for export. For uploads, edits or other unverified music, let the musician complete any required permission checks. Respect any hold. Follow the private workspace_url to export aligned stereo WAV stems (48 kHz, 24-bit), full and individual MIDI files, a reference mix and session metadata."
+    "description": "Only on explicit request for editable MIDI or stems. Add the five-part score to these options. For MIDI screening, if status=checking, wait poll_after_seconds and repeat the same score and arguments. Create checks the source. Verified Studio compositions and catalog editions need no ownership statement for export. For uploads, edits or other unverified music, let the musician complete any required permission checks. Respect any hold. Offer the returned MIDI and cleared stem_files downloads in chat. The package includes synchronized stereo WAV stems (48 kHz, 24-bit), full and individual MIDI files, a reference mix and session metadata.",
+    "directFiles": [
+      "midi_download_url",
+      "stem_files"
+    ]
+  },
+  "attachmentReview": {
+    "start": "elemusic_start_file_import",
+    "collect": "elemusic_collect_file_import",
+    "existing": {
+      "attachment_in_chat": true
+    },
+    "alternativeSources": [
+      "file",
+      "attached_score"
+    ],
+    "inChat": true,
+    "requiresUserReview": true,
+    "description": "Use the existing host attachment or real locally extracted notes from that same recording. When a host cannot share the file or display the review card, explain the limitation in chat. Never ask for another upload or send the user to a web page. Only the musician can approve sharing. A recording requires separate price approval."
   }
 }

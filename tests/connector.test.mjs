@@ -39,13 +39,13 @@ test('registry, installer listings and guides surface the saved MIDI and WAV wor
   assert.ok(cap.fullTools.includes(session.tool) && !cap.readOnlyTools.includes(session.tool));
   assert.equal(session.scope, 'studio:create');
   assert.ok(cap.fullScopes.includes(session.scope));
-  assert.equal(session.guide, 'https://create.elemusiclabs.com/midi-stems');
+  assert.ok(!('guide' in session || 'workspaceField' in session));
   assert.deepEqual(session.options, {midi_requested:true, stem_session:true, save_to_song_workspace:true, wait_for_screening:false});
   assert.deepEqual(session.parts, ['melody', 'counter', 'chords', 'bass', 'drums']);
-  assert.equal(session.workspaceField, 'workspace_url');
+  assert.deepEqual(session.directFiles, ['midi_download_url', 'stem_files']);
   for (const file of guides) {
     const guide = read(file);
-    for (const text of [session.guide, session.tool, session.workspaceField, 'poll_after_seconds', 'WAV stems']) {
+    for (const text of [session.tool, ...session.directFiles, 'poll_after_seconds', 'WAV stems']) {
       assert.ok(guide.includes(text), file+' missing '+text);
     }
     for (const [key, value] of Object.entries(session.options)) {
@@ -322,50 +322,70 @@ test('README install links carry only the public Create endpoint and client meta
   assert.ok(doc.includes('Save a second MIDI & Stems version'));
 });
 
-test('custom cover referrals are link-only and outside the default tool set', () => {
+test('commissions are conditional and never open intake or accept payment', () => {
   const {customCoverReferral: ref, fullTools, readOnlyTools} = json('reference/capabilities.json');
   assert.equal(ref.tool, 'elemusic_custom_cover_form');
   assert.equal(ref.scope, 'studio:read');
   assert.equal(ref.requiresListing, true);
-  assert.equal(ref.emailFallback, 'mailto:hello@elemusiclabs.com');
+  assert.equal(ref.returnsLink, false);
+  assert.equal(ref.submitted, false);
   assert.deepEqual(ref.input, {});
   assert.ok(![...fullTools, ...readOnlyTools].includes(ref.tool));
   for (const file of guides) {
-    const text = read(file);
-    assert.ok(text.includes(ref.tool) && text.includes('tools/list'), file);
-    assert.ok(text.includes(ref.emailFallback) && text.includes('individual USD quote'), file);
-    assert.ok(text.includes(ref.service) && text.includes(ref.instrumentalGuide) && text.includes(ref.examples), file);
-    assert.match(text, /vocal melody/i);
-    assert.match(text, /Audio previews require separate clearance/);
-    assert.match(text, /invoice/i);
-    assert.match(text, /Replies go to the team/);
+    const text = read(file).replaceAll('`', '');
+    assert.match(text, /Only for an explicit commission inquiry.*tools\/list.*elemusic_custom_cover_form.*empty arguments.*availability only/, file);
+    assert.match(text, /Never collect.*submit an order.*send a link or email.*approve payment/, file);
+    assert.match(text, /vocal melody.*public release.*separate clearance.*individual USD quote.*invoice/i, file);
     assert.doesNotMatch(text, /quoted credits|approves any credit charge|900 credits/i);
-    assert.match(text, /public (?:eleMusic )?release/i);
   }
-  assert.ok(read('README.md').includes(ref.service));
 });
 
-
-test('a copyright block keeps its guidance and permits only the exact optional public review link', () => {
-  const {copyrightBlockReview: review, customCoverReferral: referral} = json('reference/capabilities.json');
-  assert.equal(review.field, 'structuredContent.custom_cover_url');
-  assert.equal(review.url, 'https://elemusiclabs.com/custom-covers/');
-  assert.equal(review.url, referral.service);
-  assert.equal(review.label, 'Explore a free custom cover review');
-  const link = '[' + review.label + '](' + review.url + ')';
+test('copyright blocks preserve the decision without referrals or retries', () => {
+  const {copyrightBlockReview: review} = json('reference/capabilities.json');
+  assert.equal(review.returnsLink, false);
+  assert.match(review.description, /Keep the request blocked/);
   for (const file of guides) {
-    const section = read(file).split(/^## /m).find(part => part.includes(review.field));
+    const section = read(file).split(/^## /m).find(part => part.startsWith('When Create blocks'));
     assert.ok(section, file);
-    assert.equal(section.toLowerCase().split(link.toLowerCase()).length, 2, file);
-    assert.equal((section.match(/\]\(https?:\/\/[^)]+\)/g) || []).length, 1, file);
-    assert.match(section, /request (?:stays )?blocked/i);
-    assert.match(section, /query parameters/);
-    assert.doesNotMatch(section, /elemusic_custom_cover_form|\?via=|\?style=/);
-    if (file !== 'README.md') {
-      assert.match(section, /missing or changed/);
-      assert.match(section, /Do not call a tool/);
-      assert.match(section, /ownership confirmation or screening is pending/);
+    assert.match(section, /Keep the request blocked.*specific reason.*pending review/i);
+    assert.match(section, /Do not call a tool, retry, send a link, collect details or authorize payment/);
+    assert.doesNotMatch(section, /https?:|mailto:|elemusic_custom_cover_form/);
+  }
+});
+
+test('existing attachments stay in the conversation and only the musician approves sharing', () => {
+  const cap = json('reference/capabilities.json');
+  const a = cap.attachmentReview;
+  assert.deepEqual(a.existing, {attachment_in_chat:true});
+  assert.deepEqual(a.alternativeSources, ['file', 'attached_score']);
+  assert.ok(a.inChat && a.requiresUserReview);
+  for (const tool of [a.start, a.collect]) assert.ok(cap.fullTools.includes(tool));
+  for (const file of guides) {
+    const text = read(file).replaceAll('`', '');
+    for (const token of [a.start, a.collect, 'attachment_in_chat=true', 'own_song=true', 'file_id', 'download_url',
+      'attached_score', 'studio-local-score/1', 'ready=true', 'import_id', 'lane="cover"', 'model="eleSheet"']) {
+      assert.ok(text.includes(token), file+' missing '+token);
     }
+    assert.match(text, /Never ask for another upload/i);
+    assert.match(text, /Never guess notes.*raw audio/i);
+    assert.match(text, /custom Claude connection alone cannot transfer attachments/i);
+    assert.match(text, /card is unavailable.*explain the limitation in chat and stop/i);
+    assert.match(text, /musician confirms ownership.*Never attest on their behalf/i);
+    assert.match(text, /Confirming an import never approves a charge/i);
+  }
+});
+
+test('skills and tool workflows never fall back to a web page', () => {
+  for (const file of [...guides, 'reference/capabilities.json', '.antigravity-plugin/plugin.json']) {
+    const text = read(file);
+    assert.doesNotMatch(text, /workspace_url|import_url|record_url|custom_cover_url|\/mcp\/import|\/custom-(instrumental-)?covers|private (?:preview )?link for the|browser upload|open the import link|follow the link returned|create\.elemusiclabs\.com\/#library/i, file);
+    if (!['README.md', '.antigravity-plugin/plugin.json'].includes(file)) {
+      assert.doesNotMatch(text.replaceAll(url, ''), /https?:|mailto:/, file);
+    }
+  }
+  const doc = read('README.md');
+  for (const part of doc.split(/^## /m).filter(s => /^(How do I |When Create blocks|Review an attachment|Custom covers)/.test(s))) {
+    assert.doesNotMatch(part, /https?:|mailto:/, part.slice(0, 50));
   }
 });
 

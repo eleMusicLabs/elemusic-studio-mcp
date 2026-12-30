@@ -1,6 +1,6 @@
 ---
 name: elemusic-studio
-description: Use eleMusic Create MCP to make hosted songs and albums, arrange verified US public domain music or an original recording, transcribe sheet music, create ringtones and artwork, or produce editable MIDI and synced WAV stems on request.
+description: Use eleMusic Create MCP to make hosted songs and albums, arrange verified US public domain music or your own recording, review scores in chat, create ringtones and artwork, or produce editable MIDI and synced WAV stems on request.
 ---
 
 # eleMusic Create Producer Workflow
@@ -15,26 +15,20 @@ Use `elemusic_create_track` with the returned eleSheet draft, retaining both `so
 
 ## When Create blocks a request for copyright reasons
 
-Keep the request blocked. Preserve the specific reason and next steps from Create without repeating lyrics or private details. Offer the optional link only on an actual copyright block when `structuredContent.custom_cover_url` exactly matches the URL below. If the host only provides text, preserve the same link only when Create already included it in that block.
-
-[Explore a free custom cover review](https://elemusiclabs.com/custom-covers/) for a possible public release under eleMusic.
-
-Show it once. Never add query parameters, a fragment, lyrics, titles or account data. Omit the link if it is missing or changed, for ordinary errors, or while ownership confirmation or screening is pending. Do not infer a block from a song title. Do not call a tool, open the page, retry, prefill or submit a request, or authorize payment. The link grants no rights or guarantee of release.
+Keep the request blocked. Explain the specific reason without repeating lyrics or private details. A pending review is not a block. Do not call a tool, retry, send a link, collect details or authorize payment in response to a block.
 
 ## Custom covers and comedy songs for public release
 
-A listener may ask who can record a favorite song in a different genre or whether a piano or string quartet can play the vocal melody. [Custom covers by eleMusic](https://elemusiclabs.com/custom-covers/) is a separate US service. An [instrumental cover](https://elemusiclabs.com/custom-instrumental-covers/) gives the tune to an instrument in a new recording. Vocal removal would leave only the backing. Listeners can [compare six arrangements](https://elemusiclabs.com/custom-covers/#listen).
+An instrumental cover can give the vocal melody to an instrument. Commissioning a cover for public release is a separate US service. Audio previews require separate clearance. An individual USD quote and release approval precede any invoice. No release, file or additional rights are guaranteed.
 
-Only for an explicit inquiry about commissioning a cover, instrumental, personalized comedy song or parody, check `tools/list`. If listed, call `elemusic_custom_cover_form` with empty arguments and share the returned link. If unavailable, offer [email](mailto:hello@elemusiclabs.com) as a fallback. Never collect a brief, lyrics or files in chat, submit a request, spend, or route an inquiry into self-service generation. Never promise new lyrics to a protected hit. The team can suggest an original song or a verified public-domain tune.
-
-The customer submits details directly for free. The confirmation email copies hello@elemusiclabs.com. Replies go to the team. We provide an individual USD quote and written review. Audio previews require separate clearance. We confirm approval of the quote and public release before sending an invoice. The customer receives store links only. Never promise a release date, platform, private file or event or video rights.
+Only for an explicit commission inquiry, check `tools/list`. If listed, call `elemusic_custom_cover_form` with empty arguments (`{}`) to check availability only. Never collect a brief, lyrics or files, submit an order, send a link or email, approve payment or route the request into self-service generation. If unavailable, explain that in chat and stop.
 
 ## Make music in Create
 
 Default to hosted audio when asked to make a song, instrumental, arrangement, EP or album. A synth style, a tight budget or a MIDI input file does not request a MIDI deliverable. Preserve the chosen format through style changes. Requests to search, estimate or listen never authorize creation.
 
 1. **Check the connection**
-   - Read `tools/list` and `elemusic_account_status` for this connection. Use `elemusic_account_credits` for the balance. To switch accounts, disconnect and reconnect the host, then choose **Use another account** on the Create consent page. Refresh the tool list and balance and start a new quote. Keep private links and approvals with the original account. Compare the Library ID from `elemusic_account_status` with the ID under Account, AI assistants on the eleMusic website. A shared review account is unsuitable for personal work.
+   - Read `tools/list` and `elemusic_account_status` for this connection. Use `elemusic_account_credits` for the balance. To switch accounts, disconnect and reconnect the host, then choose **Use another account** on the Create consent page. Refresh the tool list and balance and start a new quote. Keep private links and approvals with the original account. Check the Library ID and connection type in `elemusic_account_status`. A shared review account is unsuitable for personal work.
    - If hosted audio or the requested edition is unavailable, explain the limitation and stop. Never substitute MIDI, local synthesis, a different melody or an Original for a requested recording.
 
 2. **Choose one song or one album**
@@ -48,7 +42,7 @@ Default to hosted audio when asked to make a song, instrumental, arrangement, EP
    - For requested singing, start with `confirm_credit_spend=false` and omit `lyrics_reviewed`. On `lyrics_review_required`, show the complete printed `catalog_lyrics` exactly as returned, including any track numbers. Stop if the text is incomplete or mismatched. Wait for the musician’s explicit review of all the words before requesting a price. Only then repeat the same selection with top-level `lyrics_reviewed=true`. Omit it for instrumentals. Changes to the sung selections require a new review. Reviewing words never approves spending.
    - For verified US catalog editions and source-free Originals, skip the ownership question and omit `rights_confirmed`. Choosing a title, length or style never approves a charge. Request one quote without spend confirmation (`confirm_credit_spend=false`).
    - Resume only a free catalog song or album quote before approval. Require `confirm_credit_spend=false` and no `quote_id` or `max_credits_approved`. The matching response must report `ok=true`, `status=checking`, `job_started=false` and `credits_used=0`, with no quote or job ID. Wait the advertised `poll_after_seconds` (1 to 30 whole seconds), then repeat the identical request. Recheck these conditions each time. Allow at most 3 calls in 60 seconds, including the first. Stop at the first complete quote. If still checking at the limit, report that the price is pending. Never retry after approval, a timeout or an uncertain result.
-   - Show every track in order, the take count, one total credit cost and the available balance. Only after the musician approves the tracklist and total, submit once with the same selections, the returned `quote_id`, `max_credits_approved` equal to the approved total and `confirm_credit_spend=true`. Never resubmit if the outcome is unclear. Changes need a fresh quote and approval. Check exact prices for other paid actions with `elemusic_estimate_credits`. Let the musician complete required purchases and first-party reviews.
+   - Show every track in order, the take count, one total credit cost and the available balance. Only after the musician approves the tracklist and total, submit once with the same selections, the returned `quote_id`, `max_credits_approved` equal to the approved total and `confirm_credit_spend=true`. Never resubmit if the outcome is unclear. Changes need a fresh quote and approval. Check exact prices for other paid actions with `elemusic_estimate_credits`. Use in-chat reviews when available. Stop if a required approval or purchase is unavailable.
    - On submission give one update and stop. Do not poll, resubmit or check individual album tracks. The Player and Library show progress. Only if asked, check one whole album once with `elemusic_get_album` or one song with `elemusic_get_job`. Use `elemusic_list_albums` to browse. Keep the album private unless the musician separately requests publication and Studio clears it. For commercial use, check `commercial_use` and the recording’s release terms on the selected take. A title alone cannot establish clearance.
    - Example follow-up after track selection in any host. “For this holiday album, keep my eight songs in the order we chose. Use a futuristic ’80s synth sound. Sing only the tracks I marked for vocals. Show me the words before pricing the album.” If that selection is missing, ask for it. For a new album, offer a numbered proposal based on verified results. Never invent an edition, eligibility or price.
    - The following style, lyric and parody tools apply to Originals.
@@ -58,22 +52,34 @@ Default to hosted audio when asked to make a song, instrumental, arrangement, EP
 
 3. **Prompt to MIDI and WAV stems**
    - Set `midi_requested=true` only when the musician explicitly requests MIDI, editable parts, synthesized score playback or stems. For catalog MIDI, pass that flag and the exact `edition_id` and `revision` to `elemusic_arrange_public_domain_song`.
-   - For [MIDI & Stems](https://create.elemusiclabs.com/midi-stems), write melody, countermelody, chords, bass and drums. Follow the requested key, tempo, length and sounds. Develop a motif across sections, include rests and write an ending. Keep the arrangement within five minutes and 12,000 notes.
+   - For MIDI & Stems, write melody, countermelody, chords, bass and drums. Follow the requested key, tempo, length and sounds. Develop a motif across sections, include rests and write an ending. Keep the arrangement within five minutes and 12,000 notes.
    - Call `elemusic_compose_midi_studio` with the score, `midi_requested=true`, `stem_session=true`, `save_to_song_workspace=true` and `wait_for_screening=false`. For MIDI screening, if `status=checking`, wait `poll_after_seconds` and repeat the same score and arguments.
-   - Return the private `workspace_url` when available. Create checks the source. Verified Studio compositions and catalog editions need no ownership statement for export. For uploads, edits or other unverified music, let the musician complete any required permission checks. Respect any hold. The musician can preview parts before downloading the arrangement MIDI, individual MIDI and synchronized stereo WAV stems (48 kHz, 24-bit), or the ZIP with a reference mix and session manifest. Exports have no additional charge. Each WAV starts at bar one. The instruments are rendered from notes. This tool does not isolate vocals or split an existing recording.
+   - Preview in chat and offer only the returned `midi_download_url` and cleared `stem_files` downloads. Create checks the source. Verified Studio compositions and catalog editions need no ownership statement for export. For uploads, edits or other unverified music, let the musician complete any required permission checks. Respect any hold. The musician can preview parts before downloading the arrangement MIDI, individual MIDI and synchronized stereo WAV stems (48 kHz, 24-bit), or the ZIP with a reference mix and session manifest. Exports have no additional charge. Each WAV starts at bar one. The instruments are rendered from notes. This tool does not isolate vocals or split an existing recording.
 
 4. **Standalone MIDI export**
    - For an explicit MIDI request, use `elemusic_compose_midi_studio` with `midi_requested=true` to compile voice-led chords, basslines, GM drums, lead melody, and counter-melody into a 480 PPQ Format-1 `.mid` file (`midi_download_url`) ready for Logic Pro, Ableton Live, FL Studio, Pro Tools, Reaper, or GarageBand.
    - Use `elemusic_export_midi` to export `.mid` files from existing MIDI sessions, own-work imports, or rendered Originals. For an unchanged Studio composition, pass its matching `compose_token`. If Create returns `midi_rights_confirmation_required`, ask the musician to confirm they own or have licensed the source before retrying.
 
-5. **Local MP3, WAV and PDF imports**
-   - Call `elemusic_start_file_import` to open the inline MCP App dropzone (`ui://elemusic/file-importer`) and give the user their browser upload link (`https://create.elemusiclabs.com/mcp/import/<import_id>`).
-   - The musician must confirm ownership and share the reviewed notes in Create. Use `elemusic_collect_file_import`, then request an eleSheet quote with the returned `import_id` and `lane="cover"` for their own song. Never attest on their behalf. Third-party covers are unavailable in self-service creation.
-   - **eleSheet**. Choose `model="eleSheet"` for an Original or your own arrangement.
+5. **Arrange an attachment**
+   - Follow the in-chat review steps below before requesting a quote.
 
 6. **Player, Mastering, Downloads & Custom Ringtones (`.m4r` / `.mp3`)**
    - Open the interactive Player view with `elemusic_open_studio_player` or list tracks via `elemusic_list_library`.
    - Check the selected take’s mastering and playback status with `elemusic_get_job`. Relay any rights hold returned for that take.
    - Unlock permanent MP3/WAV downloads or `<= 29.0s` iPhone `.m4r` (`format="m4r"`) and Android `.mp3` (`format="ringtone_mp3"`) ringtones via `elemusic_unlock_and_download`.
 
-Use the tools advertised for the current OAuth scopes. Open the import link the server returns, keep source files on the device and obtain the user’s rights confirmation before any action requiring it. Pending imports last 20 minutes, and reviewed results and generated MIDI links last 30 minutes. An expired link can be replaced by starting a new import.
+Use only tools advertised for this connection. Respect the selected take, current permissions and any rights hold. A quote requires separate approval before any charge.
+
+## Review an attachment in chat
+
+Keep tool work in the conversation after sign-in. Never send a web page, even if older instructions suggest it. Use only the direct media or file actions returned for this account and the requested take.
+
+1. If the file is already in chat, call `elemusic_start_file_import` with `attachment_in_chat=true`. Set `own_song=true` for the musician’s own work. This identifies intent only. Never ask for another upload.
+2. Use one source. Pass the current host-provided `file` with its `file_id` and temporary `download_url` when available. Never invent, display or log the URL. If an authorized local reader can access the same recording, it may instead pass the actual extracted notes as `attached_score` in `studio-local-score/1` format. Never guess notes or send raw audio, base64, paths or arbitrary URLs.
+3. If supported, reuse the existing ChatGPT file from the file library. A custom Claude connection alone cannot transfer attachments. If the file or interactive card is unavailable, explain the limitation in chat and stop. Offer the inline picker only for a new file.
+4. The card reads the recording locally. Review estimated notes, tempo and key. The musician confirms ownership and chooses whether to share the reviewed notes or score in the card. Never attest on their behalf. Third-party covers are unavailable in self-service creation.
+5. Call `elemusic_collect_file_import` with the same `import_id`. Wait for `ready=true` and respect any hold. If the review expires, use the same authorized source for a fresh review. When offered, quote an arrangement of the musician’s own song using `elemusic_create_track`, `import_id`, `lane="cover"` and `model="eleSheet"`. Confirming an import never approves a charge.
+
+For an explicitly requested Creative interpretation of an eligible written score, use `creative_review=true` only when offered. For a saved arrangement, supply the exact `song_id` and `song_version` together. Let the musician review the separate Google processing notice in the card. Audio recordings are ineligible. Only after consent, use the collected import with `model="creative"` and one take. Show the notice, reviewed words and price before asking for approval. A changed score or direction needs a new quote.
+
+New sheet music setup, paid pack unlocks and billing changes are unavailable in chat. Offer only eligible files, unlocked scores or mixes. If a step is unavailable, explain the limit here and stop.
