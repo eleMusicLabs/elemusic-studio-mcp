@@ -4,7 +4,13 @@
 [![npm @elemusic/mcp](https://img.shields.io/npm/v/%40elemusic%2Fmcp?style=flat-square&color=cb3837)](https://www.npmjs.com/package/@elemusic/mcp)
 [![MCP Registry](https://img.shields.io/badge/MCP_Registry-com.elemusiclabs%2Fmcp-0f766e?style=flat-square)](https://registry.modelcontextprotocol.io/v0.1/servers/com.elemusiclabs%2Fmcp/versions/latest)
 
-**eleMusic Create is live.** [Sign up or sign in with Google](https://create.elemusiclabs.com/login), then [connect an assistant](https://create.elemusiclabs.com/mcp-setup). You can use the hosted server directly. A connected assistant uses your Create account and the same credits as the web and mobile apps.
+**eleMusic Create is live.** Start with [Claude setup](https://create.elemusiclabs.com/mcp-setup#claude) or [ChatGPT web setup](https://create.elemusiclabs.com/mcp-setup#chatgpt). Your chat can guide you. You add the connection and approve access in the browser. No terminal, download or API key is needed for web chat.
+
+Use **eleMusic Create**, `https://create.elemusiclabs.com/mcp` and **OAuth**. Sign in to Create when your assistant prompts you. Review access before connecting. If your account doesn’t allow custom connections, you can [use Create directly](https://create.elemusiclabs.com/login). Connected assistants share your Create account and credits.
+
+**Test in a new chat** after selecting eleMusic Create. Look for a successful tool call.
+
+> Call eleMusic Create’s elemusic_account_status. Tell me only whether it worked. If the tool is missing, say so. Spend no credits.
 
 Ask for a song, an EP or an album to get a quote for hosted audio. Ask for MIDI or stems when you want editable parts. **eleMusic Inc.** publishes this Model Context Protocol (MCP) connector. Custom connections depend on your client, plan and workspace policy.
 
@@ -14,9 +20,9 @@ Ask for a song, an EP or an album to get a quote for hosted audio. Ask for MIDI 
 
 | Client | What to do |
 | --- | --- |
-| `npx -y @elemusic/mcp setup` | Automatic CLI installer for Claude Code, Cursor, Windsurf, Codex and workspace `.mcp.json` / `.vscode/mcp.json` (`--open` launches the prefilled Claude connector). |
 | [Add to Claude](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=eleMusic%20Create&connectorUrl=https%3A%2F%2Fcreate.elemusiclabs.com%2Fmcp) | Review the prefilled custom connector, add it and select **Connect**. |
-| [Open ChatGPT Plugins](https://chatgpt.com/plugins) | Choose **+ → Add custom MCP server** and select OAuth. |
+| [ChatGPT setup](https://create.elemusiclabs.com/mcp-setup#chatgpt) | Use a desktop browser for setup. In ChatGPT, look for **Plugins → + → Add custom MCP server**. If that option is missing, [use Create directly](https://create.elemusiclabs.com/login). |
+| `npx -y @elemusic/mcp setup` | Automatic CLI installer for Claude Code, Cursor, Windsurf, Codex and workspace `.mcp.json` / `.vscode/mcp.json` (`--open` launches the prefilled Claude connector). |
 | [LM Studio, Cherry Studio and Raycast](https://elemusiclabs.com/mcp/#desktop) | Open the desktop setup links or download the URL-only JSON for Raycast. Review and sign in with OAuth. |
 | [Open Perplexity Plugins](https://www.perplexity.ai/plugins) | Choose **Add custom → Add MCP connector → Remote**, then OAuth and Streamable HTTP. |
 | [Add to Cursor](https://cursor.com/install-mcp?name=elemusic&config=eyJ1cmwiOiJodHRwczovL2NyZWF0ZS5lbGVtdXNpY2xhYnMuY29tL21jcCJ9) | Open the desktop editor and review the server before installing. |
@@ -146,6 +152,8 @@ In [Claude on the web](https://claude.ai/customize/connectors) or desktop, open 
 https://create.elemusiclabs.com/mcp
 ```
 
+Choose **OAuth**, then **Automatic registration (DCR)** if prompted. Select **Add**, then **Connect**. Sign in to Create and review access. Enable eleMusic Create under **+ → Connectors** in chat. If it’s already listed, connect the existing entry. [Claude’s instructions](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp) cover the one-connector limit on Free and managed workspace permissions.
+
 ### Claude Code CLI
 ```bash
 claude mcp add --transport http elemusic https://create.elemusiclabs.com/mcp
@@ -153,8 +161,18 @@ claude mcp add --transport http elemusic https://create.elemusiclabs.com/mcp
 
 For the optional music workflow skill, choose the [Claude Code plugin route](https://code.claude.com/docs/en/discover-plugins) instead of adding the server twice. Review the repository before running `/plugin marketplace add eleMusicLabs/elemusic-studio-mcp` followed by `/plugin install elemusic-studio@elemusic`.
 
-### OpenAI ChatGPT & Codex CLI
-In ChatGPT, open **Plugins**, select **+**, then **Add custom MCP server**. Enter `https://create.elemusiclabs.com/mcp`, review the permissions, sign in and select the plugin in a chat. See [OpenAI’s connection guide](https://developers.openai.com/plugins/deploy/connect-chatgpt#add-the-mcp-server). The repository also includes a [portable plugin manifest](plugin.json) and [MCP configuration](mcp.json). The [OpenAI submission variant](examples/openai/mcp.json) additionally declares OAuth and dynamic client registration as required by the OpenAI uploader. In Codex CLI, run:
+### ChatGPT on the web
+
+**Set up ChatGPT in a desktop browser only.** Open the [ChatGPT setup guide](https://create.elemusiclabs.com/mcp-setup#chatgpt). In a separate browser tab, type `chatgpt.com` into the address bar and sign in.
+
+1. In **Plugins**, choose **+ → Add custom MCP server**. If **+** or **Add custom MCP server** is missing, custom setup is unavailable in that account or workspace. [Use Create directly](https://create.elemusiclabs.com/login) or ask your workspace admin about access.
+2. Enter **eleMusic Create**. For the description, try “Make songs and export MIDI and WAV stems.” Paste `https://create.elemusiclabs.com/mcp` as the server URL and choose **OAuth**. Review the warning and choose **Create as a plugin** if you agree.
+3. Review the tools and install the plugin from **Personal plugins** or your workspace. Sign in to Create when prompted.
+4. Start a new chat. If Chat and Work are separate, choose **Work**. Type **@**, choose **eleMusic Create**, then try the account check above.
+
+### Codex CLI and plugin configuration
+
+The repository also includes a [portable plugin manifest](plugin.json) and [MCP configuration](mcp.json). The [OpenAI submission variant](examples/openai/mcp.json) additionally declares OAuth and dynamic client registration as required by the OpenAI uploader. In Codex CLI, run:
 ```bash
 codex mcp add elemusic --url https://create.elemusiclabs.com/mcp
 ```

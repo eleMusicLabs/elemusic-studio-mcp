@@ -288,6 +288,16 @@ test('connector customers can go straight to Create and discover eleSheet', () =
 
 test('README install links carry only the public Create endpoint and client metadata', () => {
   const doc = read('README.md');
+  const intro = doc.split('## Connect your assistant')[0];
+  for (const client of ['claude', 'chatgpt']) {
+    assert.ok(intro.includes(url + '-setup#' + client));
+  }
+  assert.ok(intro.includes('elemusic_account_status') && intro.includes('Spend no credits'));
+  const web = doc.split('### ChatGPT on the web')[1].split('### Codex CLI')[0];
+  assert.ok(web.includes(url + '-setup#chatgpt') && web.includes('desktop browser only'));
+  assert.ok(web.includes('custom setup is unavailable') && web.includes('https://create.elemusiclabs.com/login'));
+  assert.ok(web.includes('Create as a plugin') && web.includes('Personal plugins'));
+  assert.doesNotMatch(doc, /https?:\/\/(?:www\.)?chatgpt\.com\/plugins/i);
   const links = [...doc.matchAll(/\]\((https:\/\/[^)]+)\)/g)].map(([, href]) => new URL(href));
   const params = route => {
     const matches = links.filter(link => link.origin + link.pathname === route && link.search);
@@ -307,9 +317,7 @@ test('README install links carry only the public Create endpoint and client meta
   assert.deepEqual(params('https://vscode.dev/redirect'), [
     ['url', 'vscode:mcp/install?' + encodeURIComponent(JSON.stringify(vscode))],
   ]);
-  for (const href of ['https://chatgpt.com/plugins', 'https://www.perplexity.ai/plugins']) {
-    assert.ok(links.some(link => link.href === href));
-  }
+  assert.ok(links.some(link => link.href === 'https://www.perplexity.ai/plugins'));
   assert.doesNotMatch(doc, /Glama.?Verified|Verified_Connector|cursor:\/\//i);
   assert.ok(doc.includes('Save a second MIDI & Stems version'));
 });
