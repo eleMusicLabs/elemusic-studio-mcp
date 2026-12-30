@@ -1,10 +1,10 @@
-# eleMusic Create: Official Remote MCP Server & Connector (`com.elemusiclabs/mcp`)
+# eleMusic Create MCP connector for Claude, ChatGPT and other assistants
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25079225.svg)](https://doi.org/10.5281/zenodo.25079225)
 [![npm @elemusic/mcp](https://img.shields.io/npm/v/%40elemusic%2Fmcp?style=flat-square&color=cb3837)](https://www.npmjs.com/package/@elemusic/mcp)
 [![MCP Registry](https://img.shields.io/badge/MCP_Registry-com.elemusiclabs%2Fmcp-0f766e?style=flat-square)](https://registry.modelcontextprotocol.io/v0.1/servers/com.elemusiclabs%2Fmcp/versions/latest)
 
-**eleMusic Create is live.** Start with [Claude setup](https://create.elemusiclabs.com/mcp-setup#claude) or [ChatGPT web setup](https://create.elemusiclabs.com/mcp-setup#chatgpt). Your chat can guide you. You add the connection and approve access in the browser. No terminal, download or API key is needed for web chat.
+**eleMusic Create is live.** The official eleMusic connector by eleMusic Labs lets you make songs, albums, editable MIDI and WAV stems in chat. Start with the [setup guide](https://create.elemusiclabs.com/mcp-setup) for [Claude](https://create.elemusiclabs.com/mcp-setup#claude) or [ChatGPT](https://create.elemusiclabs.com/mcp-setup#chatgpt). Your chat can guide you. You add the connection and approve access in the browser. No terminal, download or API key is needed for web chat.
 
 Use **eleMusic Create**, `https://create.elemusiclabs.com/mcp` and **OAuth**. Sign in to Create when your assistant prompts you. Review access before connecting. If your account doesn’t allow custom connections, you can [use Create directly](https://create.elemusiclabs.com/login). Connected assistants share your Create account and credits.
 
@@ -12,7 +12,7 @@ Use **eleMusic Create**, `https://create.elemusiclabs.com/mcp` and **OAuth**. Si
 
 > Call eleMusic Create’s elemusic_account_status. Tell me only whether it worked. If the tool is missing, say so. Spend no credits.
 
-Ask for a song, an EP or an album to get a quote for hosted audio. Ask for MIDI or stems when you want editable parts. **eleMusic Inc.** publishes this Model Context Protocol (MCP) connector. Custom connections depend on your client, plan and workspace policy.
+Ask for a song, an EP or an album to get a quote for hosted audio. Ask for MIDI or stems when you want editable parts. **eleMusic Inc.** publishes this remote Model Context Protocol (MCP) server as `com.elemusiclabs/mcp`. Custom connections depend on your client, plan and workspace policy.
 
 ## Connect your assistant
 
@@ -20,9 +20,9 @@ Ask for a song, an EP or an album to get a quote for hosted audio. Ask for MIDI 
 
 | Client | What to do |
 | --- | --- |
-| [Add to Claude](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=eleMusic%20Create&connectorUrl=https%3A%2F%2Fcreate.elemusiclabs.com%2Fmcp) | Review the prefilled custom connector, add it and select **Connect**. |
-| [ChatGPT setup](https://create.elemusiclabs.com/mcp-setup#chatgpt) | Use a desktop browser for setup. In ChatGPT, look for **Plugins → + → Add custom MCP server**. If that option is missing, [use Create directly](https://create.elemusiclabs.com/login). |
-| `npx -y @elemusic/mcp setup` | Configures detected coding tools (Claude Code, Cursor, Windsurf and Codex). Add `--workspace` for both project files, or choose `--client workspace` for `.mcp.json` or `--client vscode` for `.vscode/mcp.json`. Use `--client claude --open` to open only Claude’s prefilled form for review. You still approve the connection yourself. |
+| [Add to Claude](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=eleMusic%20Create&connectorUrl=https%3A%2F%2Fcreate.elemusiclabs.com%2Fmcp) | Check the prefilled address. Select **Continue**, keep the detected OAuth settings, then choose **Confirm and add → Connect**. |
+| [ChatGPT setup](https://create.elemusiclabs.com/mcp-setup#chatgpt) | Sign in on a desktop browser. In the sidebar, open **Plugins → Add or + → Add custom MCP server**. From **Settings → Plugins**, choose **Browse directory** first. If the option is missing, try Claude or [use Create directly](https://create.elemusiclabs.com/login). |
+| `npx -y @elemusic/mcp setup` | Configures detected coding tools (Claude Code, Cursor, Windsurf and Codex). Add `--workspace` for both project files, or choose `--client workspace` for `.mcp.json` or `--client vscode` for `.vscode/mcp.json`. Use `--client claude --open` to open only Claude’s prefilled form for review. Use `--client chatgpt --open` for the desktop browser guide. You still approve the connection yourself. |
 | [LM Studio, Cherry Studio and Raycast](https://elemusiclabs.com/mcp/#desktop) | Open the desktop setup links or download the URL-only JSON for Raycast. Review and sign in with OAuth. |
 | [Open Perplexity Plugins](https://www.perplexity.ai/plugins) | Choose **Add custom → Add MCP connector → Remote**, then OAuth and Streamable HTTP. |
 | [Add to Cursor](https://cursor.com/install-mcp?name=elemusic&config=eyJ1cmwiOiJodHRwczovL2NyZWF0ZS5lbGVtdXNpY2xhYnMuY29tL21jcCJ9) | Open the desktop editor and review the server before installing. |
@@ -139,12 +139,12 @@ Connect over Streamable HTTP with OAuth 2.1 and PKCE (`S256`). No local server o
 
 ### Anthropic Claude
 
-In [Claude on the web](https://claude.ai/customize/connectors) or desktop, open **Customize → Connectors → Add custom connector**. Name it **eleMusic Create** and paste the following address.
+If the prefilled form does not open, go to [Claude Connectors](https://claude.ai/customize/connectors) under **Plugins** or **Customize**. Connect the existing entry if listed. Otherwise choose **Add custom connector** and paste the server URL.
 ```text
 https://create.elemusiclabs.com/mcp
 ```
 
-Choose **OAuth**, then **Automatic registration (DCR)** if prompted. Select **Add**, then **Connect**. Sign in to Create and review access. Enable eleMusic Create under **+ → Connectors** in chat. If it’s already listed, connect the existing entry. [Claude’s instructions](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp) cover the one-connector limit on Free and managed workspace permissions.
+Select **Continue** and check the name **eleMusic Create**. Keep **OAuth** and **Claude’s OAuth client (CIMD)** when detected. Try **Automatic registration (DCR)** only if Claude needs another registration method. Choose **Confirm and add → Connect**, sign in to Create and review access. Enable eleMusic Create under **+ → Connectors** in chat. [Claude’s instructions](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp) cover the one-connector limit on Free and managed workspace permissions.
 
 ### Claude Code CLI
 ```bash
@@ -155,11 +155,11 @@ For the optional music workflow skill, choose the [Claude Code plugin route](htt
 
 ### ChatGPT on the web
 
-**Set up ChatGPT in a desktop browser only.** Open the [ChatGPT setup guide](https://create.elemusiclabs.com/mcp-setup#chatgpt). In a separate browser tab, type `chatgpt.com` into the address bar and sign in.
+Open the [ChatGPT setup guide](https://create.elemusiclabs.com/mcp-setup#chatgpt) in a **desktop browser**. Type `chatgpt.com` in a separate tab and sign in. Stay in the browser if a link opens the app.
 
-1. In **Plugins**, choose **+ → Add custom MCP server**. If **+** or **Add custom MCP server** is missing, custom setup is unavailable in that account or workspace. [Use Create directly](https://create.elemusiclabs.com/login) or ask your workspace admin about access.
-2. Enter **eleMusic Create**. For the description, try “Make songs and export MIDI and WAV stems.” Paste `https://create.elemusiclabs.com/mcp` as the server URL and choose **OAuth**. Review the warning and choose **Create as a plugin** if you agree.
-3. Review the tools and install the plugin from **Personal plugins** or your workspace. Sign in to Create when prompted.
+1. In the sidebar, open **Plugins → Add or + → Add custom MCP server**. From **Settings → Plugins**, choose **Browse directory** first. If the option is missing, ask your workspace admin, try Claude or [use Create directly](https://create.elemusiclabs.com/login).
+2. Enter **eleMusic Create** and paste `https://create.elemusiclabs.com/mcp` as the server URL. Choose **OAuth**. Review the warning, check the trust box if you agree and choose **Create as a plugin**.
+3. Select **Continue to eleMusic Create** when offered. Sign in to Create and review access. If you see **Install**, review the tools and install the plugin from **Personal plugins** or your workspace.
 4. Start a new chat. If Chat and Work are separate, choose **Work**. Type **@**, choose **eleMusic Create**, then try the account check above.
 
 ### Codex CLI and plugin configuration
@@ -291,6 +291,7 @@ Keep tool work in the conversation after sign-in. Never send a web page, even if
 3. If supported, reuse the existing ChatGPT file from the file library. A custom Claude connection alone cannot transfer attachments. If the file or interactive card is unavailable, explain the limitation in chat and stop. Offer the inline picker only for a new file.
 4. The card reads the recording locally. Review estimated notes, tempo and key. The musician confirms ownership and chooses whether to share the reviewed notes or score in the card. Never attest on their behalf. Third-party covers are unavailable in self-service creation.
 5. Call `elemusic_collect_file_import` with the same `import_id`. Wait for `ready=true` and respect any hold. If the review expires, use the same authorized source for a fresh review. When offered, quote an arrangement of the musician’s own song using `elemusic_create_track`, `import_id`, `lane="cover"` and `model="eleSheet"`. Confirming an import never approves a charge.
+6. Keep the requested genre in the quote. Show the exact price and ask for approval before starting one private hosted take. Poll that job and return its playback and download actions here. If the request times out, check the existing job before retrying to avoid a second charge. Offer a free instrumental from the reviewed notes only when available and explicitly requested. Explain how it differs from a full genre performance. Never promise a specific result or a copy of a voice.
 
 For an explicitly requested Creative interpretation of an eligible written score, use `creative_review=true` only when offered. For a saved arrangement, supply the exact `song_id` and `song_version` together. Let the musician review the separate Google processing notice in the card. Audio recordings are ineligible. Only after consent, use the collected import with `model="creative"` and one take. Show the notice, reviewed words and price before asking for approval. A changed score or direction needs a new quote.
 

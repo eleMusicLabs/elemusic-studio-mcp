@@ -1,7 +1,7 @@
 {
   "name": "@elemusic/mcp",
-  "version": "1.6.1",
-  "description": "Make hosted songs and albums in eleMusic Create, revise Library Originals, arrange your music or verified public domain tunes with eleSheet, and request editable MIDI and synced WAV stems.",
+  "version": "1.6.2",
+  "description": "Official eleMusic Create MCP connector for Claude and ChatGPT. Make hosted songs and albums, revise Library Originals, arrange your music or verified public domain tunes with eleSheet, and export editable MIDI and synced WAV stems.",
   "mcpName": "com.elemusiclabs/mcp",
   "license": "MIT",
   "bin": {
@@ -20,6 +20,12 @@
     "mcp",
     "model-context-protocol",
     "mcp-server",
+    "mcp-connector",
+    "remote-mcp",
+    "music-mcp",
+    "elemusic-create",
+    "claude-connector",
+    "chatgpt-plugin",
     "music-generation",
     "ai-music",
     "midi",

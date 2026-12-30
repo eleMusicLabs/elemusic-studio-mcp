@@ -33,7 +33,7 @@ export const CURSOR_ONE_CLICK_URL =
 export const VSCODE_ONE_CLICK_URL =
   'https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522elemusic%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fcreate.elemusiclabs.com%252Fmcp%2522%257D';
 
-const VALID_CLIENTS = new Set(['all', 'claude', 'claude-code', 'cursor', 'vscode', 'windsurf', 'codex', 'workspace']);
+const VALID_CLIENTS = new Set(['all', 'claude', 'chatgpt', 'claude-code', 'cursor', 'vscode', 'windsurf', 'codex', 'workspace']);
 const VALID_COMMANDS = new Set(['info', 'help', 'setup', 'install', 'print-config']);
 
 export function stripJsonCommentsAndTrailingCommas(raw) {
@@ -346,16 +346,22 @@ export function snippetFor(client) {
   }
 }
 
+const CHATGPT_GUIDE = SETUP_URL + '#chatgpt';
+const CHATGPT_STEPS = 'Sign in on desktop web. Open sidebar Plugins > Add or + > Add custom MCP server. From Settings > Plugins, choose Browse directory first. Enter eleMusic Create, the server URL and OAuth.';
+const CLAUDE_STEPS = 'Check the prefilled address, choose Continue, keep the detected OAuth settings, then select Confirm and add > Connect.';
+const VERIFY = 'After you approve access, ask for elemusic_account_status to check the connection without spending credits.';
+
 function buildHelpText() {
   return [
     `eleMusic Create MCP (${REGISTRY_ID})`,
     `Remote Streamable HTTP Endpoint: ${MCP_URL}`,
     '',
     'Usage:',
-    '  npx -y @elemusic/mcp setup [--client all|claude-code|cursor|vscode|windsurf|codex|claude|workspace] [--workspace] [--open] [--dry-run] [--json]',
+    '  npx -y @elemusic/mcp setup [--client all|claude-code|cursor|vscode|windsurf|codex|claude|chatgpt|workspace] [--workspace] [--open] [--dry-run] [--json]',
     '  npx -y @elemusic/mcp print-config [cursor|vscode|codex|windsurf|claude-code]',
     '',
-    'One-click browser installs (no manual typing):',
+    'Browser setup requires your approval. Use --open to open the form or guide.',
+    `  ChatGPT desktop web:    ${CHATGPT_GUIDE}`,
     `  Claude (Web & Desktop): ${CLAUDE_ONE_CLICK_URL}`,
     `  Cursor:                 ${CURSOR_ONE_CLICK_URL}`,
     `  VS Code:                ${VSCODE_ONE_CLICK_URL}`,
@@ -558,20 +564,24 @@ export function runCli(argv = process.argv.slice(2), opts = {}) {
       }));
     }
 
-    // 6. Claude Web / Desktop one-click prefilled connector
-    if (want('claude')) {
+    // Web clients require user approval. Never open a second tab for the default local setup.
+    if (want('claude') || client === 'chatgpt') {
+      const isChatGPT = client === 'chatgpt';
+      const url = isChatGPT ? CHATGPT_GUIDE : CLAUDE_ONE_CLICK_URL;
       let opened = false;
       if (openUrl && !dryRun) {
         try {
-          opened = (opts.openBrowser || openBrowserUrl)(CLAUDE_ONE_CLICK_URL);
+          opened = (opts.openBrowser || openBrowserUrl)(url);
         } catch {
           opened = false;
         }
       }
       actions.push({
-        client: 'claude-web-and-desktop',
-        status: opened ? 'opened_prefilled_connector' : 'one_click_url_ready',
-        url: CLAUDE_ONE_CLICK_URL,
+        client: isChatGPT ? 'chatgpt-web' : 'claude-web-and-desktop',
+        status: isChatGPT ? (opened ? 'opened_setup_guide' : 'setup_guide_ready')
+          : (opened ? 'opened_prefilled_connector' : 'one_click_url_ready'),
+        url,
+        note: isChatGPT ? CHATGPT_STEPS : CLAUDE_STEPS,
       });
     }
 
@@ -587,15 +597,17 @@ export function runCli(argv = process.argv.slice(2), opts = {}) {
     for (const act of actions) {
       const loc = act.filePath || act.command || act.url || '';
       const note = act.note ? ` (${act.note})` : '';
-      out.push(`  [${act.status}] ${act.client}${loc ? ': ' + loc : ''}${note}`);
+      const label = act.status === 'one_click_url_ready' ? 'prefilled_form_ready' : act.status;
+      out.push(`  [${label}] ${act.client}${loc ? ': ' + loc : ''}${note}`);
     }
     out.push('');
     out.push('Next: Sign in with your eleMusic Create account (OAuth 2.1) when prompted by your assistant.');
-    out.push(`Full setup & zero-credit 5-part MIDI test prompt: ${HUB_MCP_URL}`);
+    out.push(VERIFY);
+    out.push(`Setup guide: ${SETUP_URL}`);
     return { exitCode: 0, stdout: out.join('\n') + '\n', actions };
   }
 
-  // Default `npx -y @elemusic/mcp` (read-only info + exact 1-command & 1-click paths)
+  // Default `npx -y @elemusic/mcp` (read-only information and setup paths)
   const summary = [
     `eleMusic Create MCP (${REGISTRY_ID})`,
     `Hosted Streamable HTTP Server (OAuth 2.1 + PKCE): ${MCP_URL}`,
@@ -605,8 +617,11 @@ export function runCli(argv = process.argv.slice(2), opts = {}) {
     '  npx -y @elemusic/mcp setup --workspace',
     `  claude mcp add --transport http ${SERVER_NAME} ${MCP_URL}`,
     '',
-    'One-click prefilled browser install (Claude Web & Desktop, zero manual typing):',
+    `ChatGPT: ${CHATGPT_STEPS}`,
+    `  ${CHATGPT_GUIDE}`,
+    `Claude: ${CLAUDE_STEPS}`,
     `  ${CLAUDE_ONE_CLICK_URL}`,
+    VERIFY,
     '',
     `Guides & zero-credit 5-part MIDI prompt: ${HUB_MCP_URL} | ${SETUP_URL}`,
   ].join('\n');

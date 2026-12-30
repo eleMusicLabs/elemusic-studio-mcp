@@ -1,7 +1,7 @@
 {
   "name": "elemusic-studio",
-  "version": "1.6.1",
-  "description": "Make hosted songs and albums in eleMusic Create. Revise Library Originals with eleSheet. Arrange your music or verified public domain tunes, review MP3s in supported chats, create ringtones and artwork or request editable MIDI and synced WAV stems.",
+  "version": "1.6.2",
+  "description": "Use the eleMusic Create MCP connector in Claude to make hosted songs and albums. Revise Library Originals with eleSheet, arrange your music or verified public domain tunes, create ringtones and artwork or export editable MIDI and synced WAV stems.",
   "author": {
     "name": "eleMusic Inc.",
     "url": "https://elemusiclabs.com"

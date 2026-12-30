@@ -1,8 +1,8 @@
 {
   "name": "elemusic-studio",
   "displayName": "eleMusic Create",
-  "version": "1.6.1",
-  "description": "Plan original songs, albums and bulk catalogs with vocals or instrumentals. Revise Library Originals with eleSheet. Arrange eligible public domain music and export editable MIDI and synced WAV stems. Review credit quotes before paid work.",
+  "version": "1.6.2",
+  "description": "Use the eleMusic Create MCP connector in Cursor to plan hosted songs and albums or bulk catalogs. Revise Library Originals with eleSheet, arrange eligible public domain music or export MIDI and synced WAV stems. Review quotes before paid work.",
   "author": {
     "name": "eleMusic Inc.",
     "email": "hello@elemusiclabs.com"

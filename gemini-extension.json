@@ -1,7 +1,7 @@
 {
   "name": "elemusic-studio",
-  "version": "1.6.1",
-  "description": "Make hosted songs and albums in eleMusic Create from Gemini CLI or Antigravity. Revise Library Originals with eleSheet. Arrange verified public domain tunes, review recordings in supported chats, make ringtones and artwork or request editable MIDI and synced WAV stems.",
+  "version": "1.6.2",
+  "description": "Use the eleMusic Create MCP connector in Gemini CLI or Antigravity to make hosted songs and albums. Revise Library Originals, arrange verified public domain tunes, review recordings in supported chats or export editable MIDI and synced WAV stems.",
   "contextFileName": "GEMINI.md",
   "mcpServers": {
     "elemusic": {

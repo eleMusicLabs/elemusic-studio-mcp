@@ -12,7 +12,7 @@ test('release metadata, registry identity and existing host match', () => {
   assert.match(pkg.version, /^\d+\.\d+\.\d+$/);
   for (const name of ['plugin.json','.claude-plugin/plugin.json','.antigravity-plugin/plugin.json','.cursor-plugin/plugin.json','gemini-extension.json']) assert.equal(json(name).version, pkg.version, name);
   // The hosted server and the connector package have independent release versions.
-  assert.equal(json('server.json').version, '1.5.0');
+  assert.equal(json('server.json').version, '1.5.1');
   assert.equal(json('server.json').name, pkg.mcpName);
   assert.equal(pkg.mcpName, 'com.elemusiclabs/mcp');
   assert.deepEqual(json('server.json').remotes, [{type:'streamable-http',url}]);
@@ -21,17 +21,23 @@ test('release metadata, registry identity and existing host match', () => {
 test('registry, installer listings and guides surface the saved MIDI and WAV workflow', () => {
   const server = json('server.json');
   assert.ok(server.description.length <= 100);
+  assert.deepEqual(server.icons, [
+    {src: 'https://create.elemusiclabs.com/apple-touch-icon.png', mimeType: 'image/png', sizes: ['180x180']},
+  ]);
+  assert.equal(server.description, 'eleMusic MCP connector for Claude and ChatGPT. Make songs, albums, MIDI, WAV stems and ringtones.');
   const pkg = json('package.json');
-  for (const tag of ['prompt-to-midi', 'multitrack-midi', 'wav-stems']) {
+  assert.match(pkg.description, /Official eleMusic Create MCP connector for Claude and ChatGPT/);
+  for (const tag of ['elemusic-create', 'music-mcp', 'mcp-connector', 'claude-connector', 'chatgpt-plugin', 'prompt-to-midi', 'multitrack-midi', 'wav-stems']) {
     assert.ok(pkg.keywords.includes(tag), tag);
   }
   const listings = [
-    server, pkg, json('plugin.json'), json('gemini-extension.json'),
+    pkg, json('plugin.json'), json('gemini-extension.json'),
     json('.claude-plugin/marketplace.json').plugins[0],
-    json('.claude-plugin/plugin.json'), json('.antigravity-plugin/plugin.json'),
+    json('.claude-plugin/plugin.json'), json('.antigravity-plugin/plugin.json'), json('.cursor-plugin/plugin.json'),
   ];
   for (const listing of listings) {
     assert.match(listing.description, /hosted songs and albums.*MIDI.*WAV stems/i, listing.name);
+    assert.match(listing.description, /eleMusic Create MCP connector/, listing.name);
   }
   const cap = json('reference/capabilities.json');
   const session = cap.midiAndStems;
@@ -292,12 +298,17 @@ test('README install links carry only the public Create endpoint and client meta
   for (const client of ['claude', 'chatgpt']) {
     assert.ok(intro.includes(url + '-setup#' + client));
   }
+  assert.ok(intro.includes('eleMusic Create MCP connector') && intro.includes('eleMusic Labs'));
+  assert.ok(intro.includes('](' + url + '-setup)') && intro.includes(json('package.json').mcpName));
   assert.ok(intro.includes('elemusic_account_status') && intro.includes('Spend no credits'));
+  const claude = doc.split('### Anthropic Claude')[1].split('### Claude Code CLI')[0];
+  assert.match(claude, /Continue.*OAuth client \(CIMD\).*when detected.*Confirm and add → Connect/);
   const web = doc.split('### ChatGPT on the web')[1].split('### Codex CLI')[0];
-  assert.ok(web.includes(url + '-setup#chatgpt') && web.includes('desktop browser only'));
-  assert.ok(web.includes('custom setup is unavailable') && web.includes('https://create.elemusiclabs.com/login'));
-  assert.ok(web.includes('Create as a plugin') && web.includes('Personal plugins'));
-  assert.doesNotMatch(doc, /https?:\/\/(?:www\.)?chatgpt\.com\/plugins/i);
+  assert.match(web, /desktop browser.*sign in.*sidebar.*Plugins → Add or \+ → Add custom MCP server/s);
+  assert.match(web, /Settings → Plugins.*Browse directory.*use Create directly/i);
+  assert.ok(web.includes(url + '-setup#chatgpt') && web.includes('https://create.elemusiclabs.com/login'));
+  assert.match(web, /OAuth.*Create as a plugin.*Continue to eleMusic Create.*Install.*Personal plugins/s);
+  assert.doesNotMatch(doc, /https?:\/\/(?:www\.)?chatgpt\.com\//i);
   const links = [...doc.matchAll(/\]\((https:\/\/[^)]+)\)/g)].map(([, href]) => new URL(href));
   const params = route => {
     const matches = links.filter(link => link.origin + link.pathname === route && link.search);
@@ -367,6 +378,8 @@ test('existing attachments stay in the conversation and only the musician approv
       assert.ok(text.includes(token), file+' missing '+token);
     }
     assert.match(text, /Never ask for another upload/i);
+    assert.match(text, /requested genre.*exact price.*approval.*one private hosted take/i);
+    assert.match(text, /existing job before retrying.*free instrumental.*explicitly requested/i);
     assert.match(text, /Never guess notes.*raw audio/i);
     assert.match(text, /custom Claude connection alone cannot transfer attachments/i);
     assert.match(text, /card is unavailable.*explain the limitation in chat and stop/i);
@@ -548,4 +561,31 @@ test('npx @elemusic/mcp CLI configures local MCP clients idempotently without cl
   } finally {
     rmSync(resolve(tmp), { recursive: true, force: true });
   }
+});
+
+test('web setup explains consent and only opens the requested form or guide', async () => {
+  const cli = await import('../bin/elemusic-mcp.mjs');
+  const opened = [];
+  const opts = { openBrowser: link => { opened.push(link); return true; } };
+  const guide = url + '-setup#chatgpt';
+  for (const args of [[], ['--help'], ['setup', '--client', 'chatgpt'], ['setup', '--client', 'chatgpt', '--open', '--dry-run']]) {
+    const res = cli.runCli(args, opts);
+    assert.equal(res.exitCode, 0);
+    assert.ok(res.stdout.includes(guide));
+    assert.doesNotMatch(res.stdout, /chatgpt\.com\/plugins|one.click|installed successfully/i);
+  }
+  assert.deepEqual(opened, []);
+  const gpt = cli.runCli(['setup', '--client', 'chatgpt', '--open', '--json'], opts);
+  const parsed = JSON.parse(gpt.stdout);
+  assert.equal(parsed.endpoint, url);
+  assert.equal(parsed.actions.length, 1);
+  assert.equal(parsed.actions[0].status, 'opened_setup_guide');
+  assert.match(parsed.actions[0].note, /Add custom MCP server.*Browse directory/);
+  const claude = cli.runCli(['setup', '--client', 'claude', '--open'], opts);
+  assert.match(claude.stdout, /Continue.*OAuth.*Confirm and add.*Connect/);
+  assert.match(claude.stdout, /elemusic_account_status/);
+  assert.deepEqual(opened, [guide, cli.CLAUDE_ONE_CLICK_URL]);
+  const blocked = cli.runCli(['setup', '--client', 'chatgpt', '--open'], {openBrowser: () => { throw Error('blocked'); }});
+  assert.equal(blocked.actions[0].status, 'setup_guide_ready');
+  assert.ok(blocked.stdout.includes(guide));
 });
