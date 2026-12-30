@@ -1,18 +1,20 @@
 # eleMusic Create MCP connector for Claude, ChatGPT and other assistants
 
+Looking for **eleMusic MCP**? **eleMusic Create is live** as a custom connector for [ChatGPT](https://create.elemusiclabs.com/mcp-setup#chatgpt) and [Claude](https://create.elemusiclabs.com/mcp-setup#claude). Built by eleMusic Labs and published by [eleMusic Inc.](https://elemusic.io/mcp), it lets you make songs, albums, editable MIDI and WAV stems in chat.
+
+[Open the setup guide](https://create.elemusiclabs.com/mcp-setup). Enter **eleMusic Create** and verify the server URL `https://create.elemusiclabs.com/mcp`. Choose **OAuth**. Your chat can guide you. You sign in to Create and approve access in the browser. No terminal, download or API key is needed for web chat.
+
+**Check the connection** in a new chat with eleMusic Create selected. Look for a successful tool call.
+
+> Call only `elemusic_account_status` from eleMusic Create. Tell me only whether it worked. If the tool is missing, say so. Spend no credits.
+
+Connected assistants share your Create account and credits. Ask for a quote before recording a song, an EP or an album. If your plan or workspace cannot add custom connections, [use Create directly](https://create.elemusiclabs.com/login).
+
+The Model Context Protocol (MCP) registry ID is `com.elemusiclabs/mcp`.
+
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25079225.svg)](https://doi.org/10.5281/zenodo.25079225)
 [![npm @elemusic/mcp](https://img.shields.io/npm/v/%40elemusic%2Fmcp?style=flat-square&color=cb3837)](https://www.npmjs.com/package/@elemusic/mcp)
 [![MCP Registry](https://img.shields.io/badge/MCP_Registry-com.elemusiclabs%2Fmcp-0f766e?style=flat-square)](https://registry.modelcontextprotocol.io/v0.1/servers/com.elemusiclabs%2Fmcp/versions/latest)
-
-**eleMusic Create is live.** The official eleMusic connector by eleMusic Labs lets you make songs, albums, editable MIDI and WAV stems in chat. Start with the [setup guide](https://create.elemusiclabs.com/mcp-setup) for [Claude](https://create.elemusiclabs.com/mcp-setup#claude) or [ChatGPT](https://create.elemusiclabs.com/mcp-setup#chatgpt). Your chat can guide you. You add the connection and approve access in the browser. No terminal, download or API key is needed for web chat.
-
-Use **eleMusic Create**, `https://create.elemusiclabs.com/mcp` and **OAuth**. Sign in to Create when your assistant prompts you. Review access before connecting. If your account doesn’t allow custom connections, you can [use Create directly](https://create.elemusiclabs.com/login). Connected assistants share your Create account and credits.
-
-**Test in a new chat** after selecting eleMusic Create. Look for a successful tool call.
-
-> Call eleMusic Create’s elemusic_account_status. Tell me only whether it worked. If the tool is missing, say so. Spend no credits.
-
-Ask for a song, an EP or an album to get a quote for hosted audio. Ask for MIDI or stems when you want editable parts. **eleMusic Inc.** publishes this remote Model Context Protocol (MCP) server as `com.elemusiclabs/mcp`. Custom connections depend on your client, plan and workspace policy.
 
 ## Connect your assistant
 
@@ -161,6 +163,8 @@ Open the [ChatGPT setup guide](https://create.elemusiclabs.com/mcp-setup#chatgpt
 2. Enter **eleMusic Create** and paste `https://create.elemusiclabs.com/mcp` as the server URL. Choose **OAuth**. Review the warning, check the trust box if you agree and choose **Create as a plugin**.
 3. Select **Continue to eleMusic Create** when offered. Sign in to Create and review access. If you see **Install**, review the tools and install the plugin from **Personal plugins** or your workspace.
 4. Start a new chat. If Chat and Work are separate, choose **Work**. Type **@**, choose **eleMusic Create**, then try the account check above.
+
+**Already added the plugin?** If ChatGPT says “No tools available for this app” or your sign-in link expired, open the existing plugin’s **Settings**. Verify the URL above and choose **Connect → Continue to eleMusic Create** when offered. If Connect stays disabled after expiry, sign in to the same ChatGPT account in a new private browser window and reconnect that plugin. After approval, wait for **Connected**. [See the recovery steps](https://elemusiclabs.com/mcp/#q-find-elemusic).
 
 ### Codex CLI and plugin configuration
 
