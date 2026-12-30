@@ -1,7 +1,7 @@
 {
   "name": "elemusic-studio",
   "displayName": "eleMusic Create",
-  "version": "1.6.2",
+  "version": "1.6.3",
   "description": "Use the eleMusic Create MCP connector in Cursor to plan hosted songs and albums or bulk catalogs. Revise Library Originals with eleSheet, arrange eligible public domain music or export MIDI and synced WAV stems. Review quotes before paid work.",
   "author": {
     "name": "eleMusic Inc.",

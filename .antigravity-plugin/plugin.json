@@ -1,7 +1,7 @@
 {
   "name": "elemusic-studio",
   "displayName": "eleMusic Create",
-  "version": "1.6.2",
+  "version": "1.6.3",
   "description": "Use the eleMusic Create MCP connector to make hosted songs and albums. Revise Library Originals with eleSheet, arrange verified public domain tunes, review MP3s in supported chats, make ringtones and artwork or export MIDI and synced WAV stems.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [

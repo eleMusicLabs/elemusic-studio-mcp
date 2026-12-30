@@ -378,8 +378,9 @@ test('existing attachments stay in the conversation and only the musician approv
       assert.ok(text.includes(token), file+' missing '+token);
     }
     assert.match(text, /Never ask for another upload/i);
-    assert.match(text, /requested genre.*exact price.*approval.*one private hosted take/i);
-    assert.match(text, /existing job before retrying.*free instrumental.*explicitly requested/i);
+    assert.match(text, /requested genre.*one private hosted take.*exact price.*approval.*quote_id.*max_credits_approved/i);
+    assert.match(text, /player track progress.*Do not poll.*existing job.*elemusic_get_job/i);
+    assert.match(text, /free instrumental.*explicitly requested/i);
     assert.match(text, /Never guess notes.*raw audio/i);
     assert.match(text, /custom Claude connection alone cannot transfer attachments/i);
     assert.match(text, /card is unavailable.*explain the limitation in chat and stop/i);

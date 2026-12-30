@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "elemusic-studio",
-  "version": "1.6.2",
+  "version": "1.6.3",
   "description": "Use the eleMusic Create MCP connector to make hosted songs and albums. Revise Library Originals with eleSheet, arrange public domain tunes, review notes from recordings in supported chats or export editable MIDI and synced WAV stems.",
   "author": {
     "name": "eleMusic Inc.",
