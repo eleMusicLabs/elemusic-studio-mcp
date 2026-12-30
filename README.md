@@ -22,7 +22,7 @@ Ask for a song, an EP or an album to get a quote for hosted audio. Ask for MIDI 
 | --- | --- |
 | [Add to Claude](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=eleMusic%20Create&connectorUrl=https%3A%2F%2Fcreate.elemusiclabs.com%2Fmcp) | Review the prefilled custom connector, add it and select **Connect**. |
 | [ChatGPT setup](https://create.elemusiclabs.com/mcp-setup#chatgpt) | Use a desktop browser for setup. In ChatGPT, look for **Plugins → + → Add custom MCP server**. If that option is missing, [use Create directly](https://create.elemusiclabs.com/login). |
-| `npx -y @elemusic/mcp setup` | Automatic CLI installer for Claude Code, Cursor, Windsurf, Codex and workspace `.mcp.json` / `.vscode/mcp.json` (`--open` launches the prefilled Claude connector). |
+| `npx -y @elemusic/mcp setup` | Configures detected coding tools (Claude Code, Cursor, Windsurf and Codex). Add `--workspace` for both project files, or choose `--client workspace` for `.mcp.json` or `--client vscode` for `.vscode/mcp.json`. Use `--client claude --open` to open only Claude’s prefilled form for review. You still approve the connection yourself. |
 | [LM Studio, Cherry Studio and Raycast](https://elemusiclabs.com/mcp/#desktop) | Open the desktop setup links or download the URL-only JSON for Raycast. Review and sign in with OAuth. |
 | [Open Perplexity Plugins](https://www.perplexity.ai/plugins) | Choose **Add custom → Add MCP connector → Remote**, then OAuth and Streamable HTTP. |
 | [Add to Cursor](https://cursor.com/install-mcp?name=elemusic&config=eyJ1cmwiOiJodHRwczovL2NyZWF0ZS5lbGVtdXNpY2xhYnMuY29tL21jcCJ9) | Open the desktop editor and review the server before installing. |
