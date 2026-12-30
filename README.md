@@ -18,7 +18,7 @@ The Model Context Protocol (MCP) registry ID is `com.elemusiclabs/mcp`.
 
 ## Connect your assistant
 
-[Browse the tool list](#tools) or jump to [MIDI and WAV stems](#can-i-start-with-my-own-midi-riff) or [bulk catalogs](#how-do-i-create-a-bulk-catalog-of-original-songs).
+[Browse the tool list](#tools) or jump to [an in-chat cover preview](#preview-a-creative-cover-in-chat), [MIDI and WAV stems](#can-i-start-with-my-own-midi-riff) or [bulk catalogs](#how-do-i-create-a-bulk-catalog-of-original-songs).
 
 | Client | What to do |
 | --- | --- |
@@ -263,7 +263,7 @@ These are the tools in the [bundled US catalog and artwork reference](https://gi
 - `elemusic_open_studio_player` - Open the Library player in a compatible client.
 - `elemusic_get_stream_link` - Request a private playback link for an available take.
 - `elemusic_rename_track` - Rename a selected song or one take in your Library.
-- `elemusic_manage_job` - Resume a paused job or stop an active recording after confirmation.
+- `elemusic_manage_job` - Resume a paused job, stop an active recording after confirmation, or confirm Keep or Pass on an eligible Creative cover.
 - `elemusic_delete_unmastered_takes` - Preview eligible unfinished takes and confirm before permanent deletion.
 - `elemusic_unlock_and_download` - Review any unlock cost before downloading eligible audio or a ringtone.
 - `elemusic_get_purchase_receipt` - Read the receipt and applicable release terms for an unlocked take.
@@ -303,7 +303,7 @@ Keep tool work in the conversation after sign-in. Never send a web page, even if
 3. If supported, reuse the existing ChatGPT file from the file library. A custom Claude connection alone cannot transfer attachments. If the file or interactive card is unavailable, explain the limitation in chat and stop. Offer the inline picker only for a new file.
 4. The card reads the recording locally. For MP3s, leave `extract_lyrics=false`. The reader estimates notes only. Review estimated notes, tempo and key. Singing requires separately reviewed words. The musician confirms ownership and chooses whether to share the reviewed notes or score in the card. Never attest on their behalf. Third-party covers are unavailable in self-service creation.
 5. Call `elemusic_collect_file_import` with the same `import_id`. Wait for `ready=true` and respect any hold. If the review expires, use the same authorized source for a fresh review. If `key_needed=true`, ask for the key and pass `song_key` on the quote with the same `import_id`. Do not collect or upload again for this choice. When offered, quote an arrangement of the musician’s own song using `elemusic_create_track`, `import_id`, `lane="cover"` and `model="eleSheet"`. Confirming an import never approves a charge.
-6. Keep the requested genre in `ask`. Use the returned `performance_quote` details when offered. Request one private hosted take with `confirm_credit_spend=false`. Show the exact price, style, voice and balance. After explicit approval, repeat the unchanged quote once with its `quote_id`, `confirm_credit_spend=true` and `max_credits_approved` set to the approved amount. Requote changes.
+6. Keep the requested genre in `ask`. When eligible, offer the Creative cover preview below before requesting payment. For Faithful (default), use the returned `performance_quote` details when offered. Request one private hosted take with `confirm_credit_spend=false`. Show the exact price, style, voice and balance. After explicit approval, repeat the unchanged quote once with its `quote_id`, `confirm_credit_spend=true` and `max_credits_approved` set to the approved amount. Requote changes.
 7. Let the player track progress. Do not poll or restart the recording. If asked about status, check the existing job with `elemusic_get_job`. Offer the in-chat playback or download action when ready. Offer a free instrumental from the reviewed notes only when available and explicitly requested. Explain how it differs from a full genre performance. Never promise a specific result or a copy of a voice.
 
 For an explicitly requested Creative interpretation of an eligible written score, use `creative_review=true` only when offered. For a saved arrangement, supply the exact `song_id` and `song_version` together. Let the musician review the separate Google processing notice in the card. Audio recordings are ineligible. Only after consent, use the collected import with `model="creative"` and one take. Show the notice, reviewed words and price before asking for approval. A changed score or direction needs a new quote.
@@ -313,6 +313,19 @@ New sheet music setup, paid pack unlocks and billing changes are unavailable in 
 > Arrange the MP3 I already attached. It’s my own song. Let me review the melody here and show me the price before recording.
 
 Pass the selected take number for playback or download. Where supported, use the in-chat player. If a recording is held, explain why. Confirm a charge only after the user approves the quoted action and amount.
+
+### Preview a Creative cover in chat
+
+> Use my attached MP3 for a bluegrass cover with fiddle. I’m open to changes in the melody. If a free Creative preview is available, show me the Keep price and ask before you start.
+
+**Faithful** follows the reviewed melody closely and uses the regular recording quote. **Creative** allows more melodic variation in the requested genre. Its preview is free. The musician needs enough credits for the Keep price to start and pays only if they choose **Keep**. **Pass** is free.
+
+Offer this choice for one take of the musician’s own reviewed import, including notes from an MP3. Singing requires reviewed words. Albums, catalog editions, Library revisions, separate backing tracks and advanced guides are ineligible. Check `tools/list` for `cover_mode`, `confirm_preview` and both decision actions. Omit unsupported fields in regular quotes. Look for `cover_mode_options` or `can_preview_cover=true` on the current import or quote. If a requested preview is unavailable, explain why in chat and stop. Never switch to a paid recording automatically.
+
+1. Only on explicit request, quote `elemusic_create_track` with the same `import_id`, requested genre in `ask`, `lane="cover"`, `model="eleSheet"`, `takes=1`, `cover_mode="creative"` and `confirm_credit_spend=false`. On `preview_confirmation_required`, show the style, voice, preview terms, balance and exact Keep price. After preview approval, repeat the unchanged request once with that `quote_id`, `confirm_preview=true` and `max_credits_approved=0`. This never approves Keep.
+2. Use the player or check the same `job_id` with `elemusic_get_job` on request. When `cover_review.status` is `ready`, share its message and play up to 20 seconds with `elemusic_get_stream_link` in chat. Label the preview. Ask whether to Keep at the stated price or Pass free.
+3. Use `elemusic_manage_job` only after an explicit decision on that recording. For Keep, send the same `job_id`, `action="keep"`, the fresh `cover_review.quote_id` as `quote_id`, `confirm_credit_spend=true` and `max_credits_approved` equal to the approved `cover_review.credits`. For Pass, send only `job_id`, `action="pass"`, `confirm=true` and `review_revision` from `cover_review.revision`.
+4. After `kept`, request playback again for the full take. Respect any access limits. After `passed`, stop. If a quote expires, the recording changes or a response is unclear, check the existing job. Never repeat a decision automatically. A new offer needs new approval.
 
 ---
 

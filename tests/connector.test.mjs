@@ -389,6 +389,41 @@ test('existing attachments stay in the conversation and only the musician approv
   }
 });
 
+test('optional Creative covers separate preview approval from Keep and Pass in every guide', () => {
+  const {creativeCover: flow, fullTools, readOnlyTools} = json('reference/capabilities.json');
+  assert.equal(flow.defaultMode, 'faithful');
+  assert.ok(flow.requiresListing && flow.requiresUserReview);
+  assert.deepEqual(flow.quote, {
+    lane:'cover', model:'eleSheet', takes:1, cover_mode:'creative', confirm_credit_spend:false,
+  });
+  assert.deepEqual(flow.preview, {
+    requires:'preview_confirmation_required', confirm_preview:true, max_credits_approved:0, maxSeconds:20,
+    statusTool:'elemusic_get_job', playTool:'elemusic_get_stream_link',
+  });
+  assert.deepEqual([flow.quoteTool, flow.decisionTool], ['elemusic_create_track', 'elemusic_manage_job']);
+  for (const name of [flow.quoteTool, flow.decisionTool]) {
+    assert.ok(fullTools.includes(name) && !readOnlyTools.includes(name));
+  }
+  for (const name of [flow.preview.statusTool, flow.preview.playTool]) assert.ok(readOnlyTools.includes(name));
+  assert.match(flow.approval, /explicit approval.*Only Keep spends credits/);
+  assert.match(flow.decision, /cover_review.quote_id.*cover_review.credits.*review_revision from cover_review.revision/);
+  for (const path of guides) {
+    const guide = read(path).replaceAll('`', '');
+    assert.match(guide, /Faithful \(default\).*performance_quote.*confirm_credit_spend=true/, path);
+    const flowText = guide.split('### Preview a Creative cover in chat')[1]?.split('\n---')[0];
+    assert.ok(flowText, path);
+    assert.match(flowText, /own reviewed import.*Singing requires reviewed words.*tools\/list.*Omit unsupported fields.*preview is unavailable.*stop/, path);
+    assert.match(flowText, /Only on explicit request.*elemusic_create_track.*same import_id.*model="eleSheet".*takes=1.*cover_mode="creative".*confirm_credit_spend=false/, path);
+    assert.match(flowText, /preview_confirmation_required.*Keep price.*preview approval.*quote_id.*confirm_preview=true.*max_credits_approved=0/, path);
+    assert.match(flowText, /elemusic_get_job.*cover_review.status.*ready.*20 seconds.*elemusic_get_stream_link/, path);
+    assert.match(flowText, /elemusic_manage_job.*explicit decision.*action="keep".*cover_review.quote_id.*confirm_credit_spend=true.*max_credits_approved.*cover_review.credits/, path);
+    assert.match(flowText, /For Pass, send only job_id, action="pass", confirm=true and review_revision from cover_review.revision/, path);
+    assert.match(flowText, /Never repeat a decision automatically/, path);
+    assert.doesNotMatch(flowText, /creative_review=true|model="creative"|https?:/i, path);
+    assert.match(guide, /eligible written score.*creative_review=true.*Audio recordings are ineligible.*model="creative"/, path);
+  }
+});
+
 test('skills and tool workflows never fall back to a web page', () => {
   for (const file of [...guides, 'reference/capabilities.json', '.antigravity-plugin/plugin.json']) {
     const text = read(file);

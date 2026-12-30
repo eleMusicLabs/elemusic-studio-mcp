@@ -212,6 +212,31 @@
       "stem_files"
     ]
   },
+  "creativeCover": {
+    "requiresListing": true,
+    "requiresUserReview": true,
+    "defaultMode": "faithful",
+    "eligibility": "Only when offered for one take from the musician’s own reviewed import. Singing requires reviewed words. Exclude catalog editions, albums, Library revisions, backing tracks and advanced guides.",
+    "quoteTool": "elemusic_create_track",
+    "quote": {
+      "lane": "cover",
+      "model": "eleSheet",
+      "takes": 1,
+      "cover_mode": "creative",
+      "confirm_credit_spend": false
+    },
+    "preview": {
+      "requires": "preview_confirmation_required",
+      "confirm_preview": true,
+      "max_credits_approved": 0,
+      "maxSeconds": 20,
+      "statusTool": "elemusic_get_job",
+      "playTool": "elemusic_get_stream_link"
+    },
+    "decisionTool": "elemusic_manage_job",
+    "approval": "Use the same import_id and requested genre in ask. Show the style, voice, balance and exact Keep price. Require explicit approval of the free preview before repeating the quote once with its quote_id. The available balance must cover the Keep price. Only Keep spends credits. Never substitute a paid recording.",
+    "decision": "Wait for cover_review.status to be ready and an explicit decision on that recording. For Keep, send job_id, action=keep, quote_id from cover_review.quote_id, confirm_credit_spend=true and max_credits_approved equal to the approved cover_review.credits. For Pass, send only job_id, action=pass, confirm=true and review_revision from cover_review.revision. Check the existing job after an unclear result. Never repeat a decision automatically."
+  },
   "attachmentReview": {
     "start": "elemusic_start_file_import",
     "collect": "elemusic_collect_file_import",
