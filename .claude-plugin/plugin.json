@@ -1,11 +1,12 @@
 {
   "name": "elemusic-studio",
-  "version": "1.6.3",
-  "description": "Use the eleMusic Create MCP connector in Claude to make hosted songs and albums. Revise Library Originals with eleSheet, arrange your music or verified public domain tunes, create ringtones and artwork or export editable MIDI and synced WAV stems.",
+  "version": "1.6.4",
+  "description": "Use the eleMusic Create MCP connector to make hosted songs and albums. Revise Library Originals with eleSheet, arrange public domain tunes, review notes from recordings in supported chats or export editable MIDI and synced WAV stems.",
   "author": {
     "name": "eleMusic Inc.",
     "url": "https://elemusiclabs.com"
   },
   "homepage": "https://create.elemusiclabs.com/mcp-setup",
-  "repository": "https://github.com/eleMusicLabs/elemusic-studio-mcp"
+  "repository": "https://github.com/eleMusicLabs/elemusic-studio-mcp",
+  "privacyPolicyUrl": "https://create.elemusiclabs.com/privacy"
 }

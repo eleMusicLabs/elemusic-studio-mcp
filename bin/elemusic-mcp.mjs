@@ -33,7 +33,7 @@ export const CURSOR_ONE_CLICK_URL =
 export const VSCODE_ONE_CLICK_URL =
   'https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522elemusic%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fcreate.elemusiclabs.com%252Fmcp%2522%257D';
 
-const VALID_CLIENTS = new Set(['all', 'claude', 'chatgpt', 'claude-code', 'cursor', 'vscode', 'windsurf', 'codex', 'workspace']);
+const VALID_CLIENTS = new Set(['all', 'claude', 'chatgpt', 'claude-code', 'cursor', 'grok', 'vscode', 'windsurf', 'codex', 'workspace']);
 const VALID_COMMANDS = new Set(['info', 'help', 'setup', 'install', 'print-config']);
 
 export function stripJsonCommentsAndTrailingCommas(raw) {
@@ -185,16 +185,28 @@ function mergeJsonServer(filePath, rootKey, entry, dryRun = false, writeOpts = {
   if (existsSync(filePath)) {
     const raw = stripJsonCommentsAndTrailingCommas(readFileSync(filePath, 'utf8')).trim();
     if (raw) {
-      doc = JSON.parse(raw);
+      try {
+        doc = JSON.parse(raw);
+      } catch {
+        throw new Error(`Invalid JSON in ${filePath}. Existing settings were left unchanged.`);
+      }
       if (typeof doc !== 'object' || doc === null || Array.isArray(doc)) {
         throw new Error(`Refusing to overwrite non-object JSON at ${filePath}`);
       }
     }
   }
-  const container =
-    typeof doc[rootKey] === 'object' && doc[rootKey] !== null && !Array.isArray(doc[rootKey])
-      ? { ...doc[rootKey] }
-      : {};
+  const servers = doc[rootKey];
+  if (servers !== undefined && (!servers || typeof servers !== 'object' || Array.isArray(servers))) {
+    throw new Error(`Expected an object for ${rootKey}. Existing settings were left unchanged.`);
+  }
+  const container = { ...servers };
+  if ((writeOpts.isWorkspace || writeOpts.preserveExisting) && Object.hasOwn(container, SERVER_NAME)) {
+    const current = container[SERVER_NAME];
+    if (current?.url !== MCP_URL || current.command || (current.type && current.type !== 'http' && current.type !== 'streamable-http')) {
+      return { filePath, status: 'needs_review', note: `An existing ${SERVER_NAME} entry differs. Check it against ${MCP_URL} before connecting. No changes made.` };
+    }
+    return { filePath, status: 'already_configured' };
+  }
   const unchanged = JSON.stringify(container[SERVER_NAME]) === JSON.stringify(entry);
   container[SERVER_NAME] = entry;
   const next = { ...doc, [rootKey]: container };
@@ -357,8 +369,9 @@ function buildHelpText() {
     `Remote Streamable HTTP Endpoint: ${MCP_URL}`,
     '',
     'Usage:',
-    '  npx -y @elemusic/mcp setup [--client all|claude-code|cursor|vscode|windsurf|codex|claude|chatgpt|workspace] [--workspace] [--open] [--dry-run] [--json]',
-    '  npx -y @elemusic/mcp print-config [cursor|vscode|codex|windsurf|claude-code]',
+    '  npx -y @elemusic/mcp setup [--client all|claude-code|cursor|grok|vscode|windsurf|codex|claude|chatgpt|workspace] [--workspace] [--open] [--dry-run] [--json]',
+    '  npx -y @elemusic/mcp print-config [cursor|grok|vscode|codex|windsurf|claude-code]',
+    '  Use --client cursor --workspace or --client grok --workspace for project .cursor/mcp.json.',
     '',
     'Browser setup requires your approval. Use --open to open the form or guide.',
     `  ChatGPT desktop web:    ${CHATGPT_GUIDE}`,
@@ -493,12 +506,12 @@ export function runCli(argv = process.argv.slice(2), opts = {}) {
             (() => spawnClaudeBinary(['mcp', 'add', '--scope', scope, '--transport', 'http', SERVER_NAME, MCP_URL], { cwd, env }))
           )();
           const combined = `${run.stdout || ''}${run.stderr || ''}`;
-          if (run.status === 0 || /already exists/i.test(combined)) {
-            actions.push({
-              client: 'claude-code',
-              status: /already exists/i.test(combined) ? 'already_configured' : 'configured',
-              command: claudeCmd,
-            });
+          if (/already exists/i.test(combined)) {
+            // A duplicate name does not tell us which endpoint Claude will contact.
+            actions.push({ client: 'claude-code', status: 'needs_review',
+              note: `Claude Code already has an entry named ${SERVER_NAME}. Check the address in /mcp against ${MCP_URL} before approving access.` });
+          } else if (run.status === 0) {
+            actions.push({ client: 'claude-code', status: 'configured', command: claudeCmd });
           } else {
             actions.push({ client: 'claude-code', status: 'skipped', note: `Run manually: ${claudeCmd}` });
           }
@@ -513,13 +526,16 @@ export function runCli(argv = process.argv.slice(2), opts = {}) {
       }
     }
 
-    // 2. Cursor (~/.cursor/mcp.json when ~/.cursor exists or --client cursor without --workspace)
+    // 2. Cursor and the Grok Build Agents Window share one editor configuration.
     const cursorDir = join(home, '.cursor');
-    if (want('cursor') && !(client === 'cursor' && workspace) && (client === 'cursor' || existsSync(cursorDir))) {
-      const p = join(cursorDir, 'mcp.json');
-      runStep('cursor', p, () => ({
-        client: 'cursor',
-        ...mergeJsonServer(p, 'mcpServers', { url: MCP_URL }, dryRun),
+    const editor = client === 'cursor' || client === 'grok';
+    if (editor || (client === 'all' && existsSync(cursorDir))) {
+      const project = editor && workspace;
+      const p = project ? resolve(cwd, '.cursor', 'mcp.json') : join(cursorDir, 'mcp.json');
+      const label = editor ? client : 'cursor';
+      runStep(label, p, () => ({
+        client: label,
+        ...mergeJsonServer(p, 'mcpServers', { url: MCP_URL }, dryRun, { isWorkspace: project, preserveExisting: true, cwd }),
       }));
     }
 
@@ -546,7 +562,7 @@ export function runCli(argv = process.argv.slice(2), opts = {}) {
     // 5. Workspace .mcp.json and .vscode/mcp.json respecting --client filtering
     const wantWorkspaceMcp =
       !wroteWorkspaceMcpJson &&
-      (client === 'workspace' || (workspace && (client === 'all' || client === 'cursor')));
+      (client === 'workspace' || (workspace && client === 'all'));
     if (wantWorkspaceMcp) {
       const wsPath = resolve(cwd, '.mcp.json');
       runStep('workspace (.mcp.json)', wsPath, () => ({
@@ -601,8 +617,10 @@ export function runCli(argv = process.argv.slice(2), opts = {}) {
       out.push(`  [${label}] ${act.client}${loc ? ': ' + loc : ''}${note}`);
     }
     out.push('');
-    out.push('Next: Sign in with your eleMusic Create account (OAuth 2.1) when prompted by your assistant.');
-    out.push(VERIFY);
+    if (actions.some(a => a.status !== 'needs_review' && a.status !== 'skipped')) {
+      out.push('Sign in with your eleMusic Create account (OAuth 2.1) when prompted by your assistant.');
+      out.push(VERIFY);
+    }
     out.push(`Setup guide: ${SETUP_URL}`);
     return { exitCode: 0, stdout: out.join('\n') + '\n', actions };
   }

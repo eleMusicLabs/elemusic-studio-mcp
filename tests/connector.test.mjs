@@ -534,7 +534,10 @@ test('npx @elemusic/mcp CLI configures local MCP clients idempotently without cl
     });
     const parsed2 = JSON.parse(second.stdout);
     for (const act of parsed2.actions) {
-      if (act.client !== 'claude-web-and-desktop') {
+      if (act.client === 'claude-code') {
+        assert.equal(act.status, 'needs_review');
+        assert.match(act.note, /check the address/i);
+      } else if (act.client !== 'claude-web-and-desktop') {
         assert.equal(act.status, 'already_configured', act.client);
       }
     }
@@ -562,6 +565,86 @@ test('npx @elemusic/mcp CLI configures local MCP clients idempotently without cl
   } finally {
     rmSync(resolve(tmp), { recursive: true, force: true });
   }
+});
+
+test('Cursor and Grok Build use only the selected editor scope and preserve existing servers', async t => {
+  const { existsSync, mkdtempSync, mkdirSync, rmSync, writeFileSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const { join } = await import('node:path');
+  const { runCli } = await import('../bin/elemusic-mcp.mjs');
+  const root = mkdtempSync(join(tmpdir(), 'elemusic-editor-'));
+  t.after(() => rmSync(root, {recursive:true, force:true}));
+  for (const client of ['cursor', 'grok']) {
+    const cwd = join(root, client);
+    const homeDir = join(root, client + '-home');
+    const project = join(cwd, '.cursor', 'mcp.json');
+    const global = join(homeDir, '.cursor', 'mcp.json');
+    const setup = (...flags) => runCli(['setup', '--client', client, '--json', ...flags], {cwd, homeDir}).actions;
+    mkdirSync(cwd);
+    assert.deepEqual(setup('--workspace','--dry-run'), [{client, filePath:project, status:'would_configure'}]);
+    assert.equal(existsSync(join(cwd,'.cursor')), false);
+    mkdirSync(join(cwd,'.cursor'));
+    writeFileSync(project, '{"mcpServers":{"other":{"url":"https://example.com"}}, "enabled":true}');
+    assert.deepEqual(setup('--workspace'), [{client, filePath:project, status:'configured'}]);
+    const result = readFileSync(project,'utf8');
+    assert.deepEqual(JSON.parse(result), {mcpServers:{other:{url:'https://example.com'},elemusic:{url}},enabled:true});
+    assert.equal(setup('--workspace')[0].status,'already_configured');
+    assert.equal(readFileSync(project,'utf8'),result);
+    for (const f of [global, join(cwd,'.mcp.json'), join(cwd,'.vscode','mcp.json')]) assert.equal(existsSync(f),false);
+    assert.deepEqual(setup(), [{client, filePath:global, status:'configured'}]);
+    assert.deepEqual(JSON.parse(readFileSync(global,'utf8')),json('examples/cursor/mcp.json'));
+    assert.equal(readFileSync(project,'utf8'),result);
+  }
+});
+
+test('editor setup refuses unsafe paths, broken settings and conflicting names', async t => {
+  const { mkdtempSync, mkdirSync, rmSync, symlinkSync, unlinkSync, writeFileSync, existsSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const { join } = await import('node:path');
+  const { runCli } = await import('../bin/elemusic-mcp.mjs');
+  const cwd = mkdtempSync(join(tmpdir(), 'elemusic-editor-safety-'));
+  t.after(() => rmSync(cwd, {recursive:true, force:true}));
+  const homeDir = join(cwd,'home');
+  const project = join(cwd,'.cursor');
+  const target = join(project,'mcp.json');
+  const setup = () => runCli(['setup','--client','cursor','--workspace','--json'], {cwd,homeDir});
+  mkdirSync(homeDir);
+  symlinkSync(homeDir,project,'dir');
+  assert.equal(setup().actions[0].status,'skipped');
+  assert.ok(!existsSync(join(homeDir,'mcp.json')));
+  unlinkSync(project);
+  mkdirSync(project);
+  for (const [raw, status] of [
+    ['{"mcpServers": ["private-value"]}', 'skipped'],
+    ['{"mcpServers": private-value}', 'skipped'],
+    ['{"mcpServers":{"elemusic":{"url":"https://example.com/private-value"}}}', 'needs_review'],
+    [JSON.stringify({mcpServers:{elemusic:{url, headers:{example:'private-value'}}}}), 'already_configured'],
+  ]) {
+    writeFileSync(target,raw);
+    const result=setup();
+    assert.equal(result.actions[0].status,status);
+    assert.doesNotMatch(result.stdout,/private-value/);
+    assert.equal(readFileSync(target,'utf8'),raw);
+  }
+});
+
+test('Claude Code name collisions never certify an unverified address', async () => {
+  const { runCli } = await import('../bin/elemusic-mcp.mjs');
+  const r=runCli(['setup','--client','claude-code'], {hasClaudeCli:true,
+    execClaude:()=>({status:1,stderr:'MCP server elemusic already exists: private-value'})});
+  assert.equal(r.actions[0].status,'needs_review');
+  assert.match(r.stdout,/Check the address in \/mcp/);
+  assert.doesNotMatch(r.stdout,/private-value|already_configured|Sign in with/);
+});
+
+test('distributed instructions match the recording and country fields offered by the host', () => {
+  for (const path of guides) {
+    const doc=read(path);
+    for (const term of ['extract_lyrics=false','key_needed=true','song_key','user_region','same `import_id`']) {
+      assert.ok(doc.includes(term),path+' '+term);
+    }
+  }
+  for (const client of ['cursor','grok']) assert.ok(read('README.md').includes('--client '+client+' --workspace'));
 });
 
 test('web setup explains consent and only opens the requested form or guide', async () => {

@@ -208,11 +208,17 @@ Merge the [VS Code configuration](examples/vscode/mcp.json) into `.vscode/mcp.js
 
 ### Cursor
 
+For one project, run `npx -y @elemusic/mcp setup --client cursor --workspace` from its root. Add `--dry-run` to preview the change. Omit `--workspace` to use `~/.cursor/mcp.json` for this user. If another server already uses the name `elemusic`, check its address before approving access.
+
 Merge the [Cursor configuration](examples/cursor/mcp.json) into `.cursor/mcp.json`. Its top-level key is `mcpServers`.
 
 ```json
 {"mcpServers":{"elemusic":{"url":"https://create.elemusiclabs.com/mcp"}}}
 ```
+
+### Grok Build
+
+The [Grok Build Agents Window](https://cursor.com/docs/context/mcp) and Cursor share the project file `.cursor/mcp.json`. Run `npx -y @elemusic/mcp setup --client grok --workspace` in the project root, or use the Cursor configuration above. Choose one installation method. For the Terminal UI or hosted agents, follow the configuration instructions for that client. Check the server address, approve OAuth yourself, then ask for `elemusic_account_status` without spending credits.
 
 The [Codex TOML example](examples/codex/config.toml), [Gemini extension](gemini-extension.json), [Claude plugin](.claude-plugin/plugin.json), and [Antigravity configuration](mcp_config.json) use the same remote endpoint. Existing Studio connections can continue using `https://studio.elemusiclabs.com/mcp`. Sign in on the same host your client connects to. Tokens from the two hosts have distinct audiences.
 
@@ -282,6 +288,8 @@ The [current tool inventory on GitHub](https://github.com/eleMusicLabs/elemusic-
 
 For one catalog, pass its `catalog_id` on every download request. Omit it only when the musician explicitly requests the whole Library. If the download tool is missing, explain the limitation and stop.
 
+For Auto instrumentals, use the optional `user_region` only when the musician has confirmed their current country and the tool offers the field. Use the same two-letter country code for the estimate, quote and approval. Never infer it from language or account settings.
+
 ## Review an attachment in chat
 
 Keep tool work in the conversation after sign-in. Never send a web page, even if older instructions suggest it. Use only the direct media or file actions returned for this account and the requested take.
@@ -289,8 +297,8 @@ Keep tool work in the conversation after sign-in. Never send a web page, even if
 1. If the file is already in chat, call `elemusic_start_file_import` with `attachment_in_chat=true`. Set `own_song=true` for the musician’s own work. This identifies intent only. Never ask for another upload.
 2. Use one source. Pass the current host-provided `file` with its `file_id` and temporary `download_url` when available. Never invent, display or log the URL. If an authorized local reader can access the same recording, it may instead pass the actual extracted notes as `attached_score` in `studio-local-score/1` format. Never guess notes or send raw audio, base64, paths or arbitrary URLs.
 3. If supported, reuse the existing ChatGPT file from the file library. A custom Claude connection alone cannot transfer attachments. If the file or interactive card is unavailable, explain the limitation in chat and stop. Offer the inline picker only for a new file.
-4. The card reads the recording locally. Review estimated notes, tempo and key. The musician confirms ownership and chooses whether to share the reviewed notes or score in the card. Never attest on their behalf. Third-party covers are unavailable in self-service creation.
-5. Call `elemusic_collect_file_import` with the same `import_id`. Wait for `ready=true` and respect any hold. If the review expires, use the same authorized source for a fresh review. When offered, quote an arrangement of the musician’s own song using `elemusic_create_track`, `import_id`, `lane="cover"` and `model="eleSheet"`. Confirming an import never approves a charge.
+4. The card reads the recording locally. For MP3s, leave `extract_lyrics=false`. The reader estimates notes only. Review estimated notes, tempo and key. Singing requires separately reviewed words. The musician confirms ownership and chooses whether to share the reviewed notes or score in the card. Never attest on their behalf. Third-party covers are unavailable in self-service creation.
+5. Call `elemusic_collect_file_import` with the same `import_id`. Wait for `ready=true` and respect any hold. If the review expires, use the same authorized source for a fresh review. If `key_needed=true`, ask for the key and pass `song_key` on the quote with the same `import_id`. Do not collect or upload again for this choice. When offered, quote an arrangement of the musician’s own song using `elemusic_create_track`, `import_id`, `lane="cover"` and `model="eleSheet"`. Confirming an import never approves a charge.
 6. Keep the requested genre in `ask`. Use the returned `performance_quote` details when offered. Request one private hosted take with `confirm_credit_spend=false`. Show the exact price, style, voice and balance. After explicit approval, repeat the unchanged quote once with its `quote_id`, `confirm_credit_spend=true` and `max_credits_approved` set to the approved amount. Requote changes.
 7. Let the player track progress. Do not poll or restart the recording. If asked about status, check the existing job with `elemusic_get_job`. Offer the in-chat playback or download action when ready. Offer a free instrumental from the reviewed notes only when available and explicitly requested. Explain how it differs from a full genre performance. Never promise a specific result or a copy of a voice.
 
